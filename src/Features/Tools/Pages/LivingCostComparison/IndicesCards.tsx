@@ -83,6 +83,7 @@ export default function IndicesCards({
       >
         {main === null ? "We don’t have overall figures for this pair, but you can compare the prices below." : rows[1].diff !== null ? "That is for everyday costs with rent." : "That is for everyday costs, without rent."}
       </Verdict>
+      {rows.some((r) => r.diff !== null) && (
       <ul className="c-diff" aria-label={`Prices in ${to} compared with ${from}`}>
         {rows.map((r) => (
           <li key={r.label}>
@@ -96,6 +97,7 @@ export default function IndicesCards({
           </li>
         ))}
       </ul>
+      )}
     </>
   );
 }

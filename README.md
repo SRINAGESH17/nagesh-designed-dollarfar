@@ -28,9 +28,10 @@ The finished site is written to `dist`.
 - `src/site/MeetingPlan.tsx` and `src/site/sessions.ts`: what the paid sessions include, and the questions suggested beside each result
 - `src/site/answers.ts`: the prepared answers in Ask DollarFar. It is not a live chat or AI
 - `src/site/personas.ts`: the example people. DollarFar and RetireHow each have their own list
+- `src/site/planner.ts`: the four home page questions and the replies to them
+- `src/site/GrowingGap.tsx`: the cost-of-waiting example on the home page (prices rise 3% a year, no investment growth)
 - `src/site/guide.css`: the visual style, on top of `site.css`
 - `src/site/site.css`: the design system. Text sizes (`--t1` to `--t7`) and spacing (`--s1` to `--s7`) are set once at the top
-- `src/site/planner.ts`: the four questions and the plan they build
 - `src/site/ToolTiles.tsx`: the small sample tools on the home page
 - `src/site/seo.ts`: page titles and descriptions
 - `src/Features/Tools`: the calculators. Their formulas are unchanged from the previous site

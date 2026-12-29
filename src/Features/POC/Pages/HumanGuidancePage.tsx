@@ -28,11 +28,11 @@ export default function HumanGuidancePage() {
           <GuidePath current={3} />
           <div className="m-head-in">
             <div>
-              <h1>Two meetings with Rao, to make sense of your numbers</h1>
+              <h1>Ready to make sense of your retirement numbers?</h1>
               <p className="s-lead">
-                Rao Movva spent more than 24 years in Canadian banking. He goes
-                through your results with you, in plain words, and helps you
-                see your choices.
+                In two online meetings, Rao Movva goes through your results with
+                you, in plain words, and helps you see your choices. He spent
+                more than 24 years in Canadian banking.
               </p>
               <Link className="s-link" to="/about">Who is Rao Movva?</Link>
             </div>

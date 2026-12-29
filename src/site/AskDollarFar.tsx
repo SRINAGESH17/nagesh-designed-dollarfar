@@ -59,6 +59,15 @@ export default function AskDollarFar() {
   const button = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLElement>(null);
 
+  // On a phone the button waits until the first questions have scrolled away, so it never covers them.
+  const [early, setEarly] = useState(true);
+  useEffect(() => {
+    const look = () => setEarly(window.scrollY < window.innerHeight);
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    return () => window.removeEventListener("scroll", look);
+  }, []);
+
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
@@ -73,7 +82,7 @@ export default function AskDollarFar() {
   }, [open]);
 
   return (
-    <div className="q-float no-print">
+    <div className={`q-float no-print${early && !open && pathname === "/" ? " is-early" : ""}`}>
       {open && (
         <section ref={box} id="ask-box" tabIndex={-1} aria-label="Ask DollarFar" className="q-box">
           <h2>Ask DollarFar</h2>

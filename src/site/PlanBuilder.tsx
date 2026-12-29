@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { TOOLS } from "./config";
-import { Answers, makePlan, POINTS, QUESTIONS } from "./planner";
+import { Answers, makePlan, POINTS, QUESTIONS, triedLine } from "./planner";
 
 /** Four questions, then the problem in words, the tool to open first, and what follows. */
 export default function PlanBuilder() {
@@ -22,6 +22,13 @@ export default function PlanBuilder() {
     setStep(next);
   };
 
+  const tried = answers.tried ?? [];
+  // "Nothing yet" can't be true together with the others.
+  const toggle = (value: string) => setAnswers({
+    ...answers,
+    tried: tried.includes(value) ? tried.filter((t) => t !== value) : value === "none" ? ["none"] : [...tried.filter((t) => t !== "none"), value],
+  });
+
   const plan = done ? makePlan(answers).map((p) => ({ ...p, tool: TOOLS.find((t) => t.path === p.path)! })) : [];
   const point = POINTS[answers.worry ?? "last"];
 
@@ -34,30 +41,48 @@ export default function PlanBuilder() {
       {!done ? (
         <div key={step} className="p-in">
           <h2 ref={heading} tabIndex={-1}>{question.ask}</h2>
-          <div className="p-options">
-            {question.options.map((o) => (
-              <button
-                key={o.value} type="button" className={answers[question.key] === o.value ? "is-picked" : undefined}
-                onClick={() => { setAnswers({ ...answers, [question.key]: o.value }); go(step + 1); }}
-              >
-                {o.label} <ArrowRight aria-hidden="true" size={20} />
-              </button>
-            ))}
-          </div>
+          {question.many ? (
+            <>
+              <p className="p-hint" id="p-hint">Choose any that apply.</p>
+              <div className="p-options" role="group" aria-label={question.ask} aria-describedby="p-hint">
+                {question.options.map((o) => {
+                  const on = tried.includes(o.value);
+                  return (
+                    <button key={o.value} type="button" aria-pressed={on} className={on ? "is-many is-picked" : "is-many"} onClick={() => toggle(o.value)}>
+                      <i aria-hidden="true">{on && <Check size={18} />}</i> {o.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <button type="button" className="s-btn s-btn-main p-go" disabled={!tried.length} onClick={() => go(step + 1)}>Show my next step</button>
+            </>
+          ) : (
+            <div className="p-options">
+              {question.options.map((o) => (
+                <button
+                  key={o.value} type="button" className={answers[question.key] === o.value ? "is-picked" : undefined}
+                  onClick={() => { setAnswers({ ...answers, [question.key]: o.value }); go(step + 1); }}
+                >
+                  {o.label} <ArrowRight aria-hidden="true" size={20} />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <div className="p-in">
           <h2 ref={heading} tabIndex={-1}>{point[0]}</h2>
           <p>{point[1]}</p>
+          <p className="p-tried">{triedLine(tried)}</p>
           <div className="p-first">
             <p><strong>{plan[0].tool.name}</strong>{plan[0].reason}</p>
             <Link className="s-btn s-btn-main" to={plan[0].path}>{plan[0].tool.action}</Link>
           </div>
-          <p className="p-then">After that</p>
-          <ul className="p-result">
-            {plan.slice(1).map(({ path, tool }) => <li key={path}><Link className="s-link" to={path}>{tool.name}</Link></li>)}
-            <li><Link className="s-link" to="/human-guidance">Talk it through with Rao</Link> (C$199 for two sessions)</li>
-          </ul>
+          <div className="p-talk">
+            <p>Would you like someone to go through it with you?</p>
+            <Link className="s-btn s-btn-line" to="/human-guidance">See meetings with Rao, C$199</Link>
+          </div>
+          <p className="p-then">Useful after that: {plan.slice(1).map(({ path, tool }, i) => <span key={path}>{i > 0 && " and "}<Link className="s-link" to={path}>{tool.name}</Link></span>)}</p>
         </div>
       )}
       <div className="p-foot">

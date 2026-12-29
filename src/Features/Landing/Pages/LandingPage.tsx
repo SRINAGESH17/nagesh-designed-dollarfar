@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import couple from "../../../site/img/couple-planning.webp";
 import stay from "../../../site/img/personas/trial-movers.webp";
 import { AskPanel } from "../../../site/AskDollarFar";
+import GrowingGap from "../../../site/GrowingGap";
 import GuidePath from "../../../site/GuidePath";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
@@ -26,11 +27,12 @@ export default function LandingPage() {
       <section className="a-hero">
         <div className="s-wrap a-in">
           <div>
-            <h1>Will your retirement money last?</h1>
+            <h1>Tired of guessing whether your retirement money will last?</h1>
+            <p className="a-ask">How long could your retirement money last?</p>
             <p className="s-lead">
-              DollarFar gives you six free calculators to find out, and Rao
-              Movva to help you understand the answer. He spent more than 24
-              years in Canadian banking.
+              Find out with six free calculators. Then, if you’d like, go
+              through the answer with Rao Movva, who spent more than 24 years
+              in Canadian banking.
             </p>
             <img src={couple} width={1200} height={675} alt="A couple looking at their retirement numbers together at home" />
           </div>
@@ -59,11 +61,15 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section className="s-sec">
+        <div className="s-wrap"><GrowingGap /></div>
+      </section>
+
       <section className="s-sec m-dark">
         <div className="s-wrap">
           <div className="h-head">
-            <h2 className="s-h2">Then go through it with Rao</h2>
-            <p className="s-lead">The calculators show you a number. In two online meetings, Rao helps you understand it and see your choices.</p>
+            <h2 className="s-h2">Ready to know where you stand?</h2>
+            <p className="s-lead">Bring your number to Rao. In two online meetings, he helps you understand it and see your choices.</p>
           </div>
           <div className="m-offer">
             <MeetingPlan />
@@ -147,7 +153,7 @@ export default function LandingPage() {
 
       <section className="z-end">
         <div className="s-wrap">
-          <h2 className="s-h2">Start with one question</h2>
+          <h2 className="s-h2">Ready to stop guessing?</h2>
           <div className="s-row">
             <Link className="s-btn s-btn-main" to="/retirement-simulator">Start my free check</Link>
             <Link className="s-btn s-btn-line" to="/human-guidance">Book a meeting with Rao</Link>
