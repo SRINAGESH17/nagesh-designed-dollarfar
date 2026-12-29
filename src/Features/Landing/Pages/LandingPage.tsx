@@ -7,7 +7,7 @@ import StartQuestion from "../../../site/StartQuestion";
 import SunriseHero from "../../../site/SunriseHero";
 import ToolTiles from "../../../site/ToolTiles";
 import { PERSONAS } from "../../../site/personas";
-import VideoCard from "../../../site/VideoCard";
+import VideoTheatre from "../../../site/VideoTheatre";
 import { SESSION_PRICE, VIDEOS } from "../../../site/config";
 
 const TODAY = 75000;
@@ -102,11 +102,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="s-sec">
+      <section className="s-sec h-night">
         <div className="s-wrap">
           <h2 className="s-h2">Watch before you plan</h2>
-          <div className="s-videos">{VIDEOS.slice(0, 3).map((v) => <VideoCard key={v.id} video={v} />)}</div>
-          <Link className="s-btn s-btn-line" to="/resources">See all seven videos</Link>
+          <VideoTheatre videos={VIDEOS.slice(0, 4)} />
+          <Link className="s-btn s-btn-main" to="/resources">See all seven videos</Link>
         </div>
       </section>
 

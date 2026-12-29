@@ -83,15 +83,17 @@ export const MENU = {
   ],
 };
 
-export const SONG = { id: "iFOWSJOMBEs", title: "Cost Escape™: From Retirement Anxiety to Clarity" };
+export type Video = { id: string; title: string; label?: string };
 
-export type Video = { id: string; title: string; photo?: "money" | "home" | "place" };
+export const SONG: Video = { id: "iFOWSJOMBEs", label: "Music video", title: "Cost Escape™: From Retirement Anxiety to Clarity" };
+
+/** Thumbnails are in img/videos, named by YouTube id. */
 export const VIDEOS: Video[] = [
-  { id: "Bfp7ibaWvsI", title: "How Long Does Your Retirement Money Last?", photo: "money" },
-  { id: "ezx-9vvaLlk", title: "Can Your Home Help Support Your Retirement?", photo: "home" },
-  { id: "x2qgIbo0m44", title: "The Place You Live Changes What Retirement Costs", photo: "place" },
-  { id: "_q0iS0_YNGw", title: "The Retirement Shift: Why Retirement Planning Has Changed" },
-  { id: "ne5yfiHwb9M", title: "Could Travel Help Your Retirement Money Go Further?" },
-  { id: "om8FOb87EZ8", title: "Connecting West to East, for a Richer Life at a Lower Cost" },
-  { id: "cQMDwx_KuOk", title: "Cost Escape™ Explained: How to Make Your Retirement Money Go Further" },
+  { id: "_q0iS0_YNGw", label: "Episode 1", title: "The Retirement Shift: Why Retirement Planning Has Changed" },
+  { id: "Bfp7ibaWvsI", label: "Episode 2", title: "How Long Does Your Retirement Money Last?" },
+  { id: "x2qgIbo0m44", label: "Episode 3", title: "The Place You Live Changes What Retirement Costs" },
+  { id: "ezx-9vvaLlk", label: "Episode 5", title: "Can Your Home Help Support Your Retirement?" },
+  { id: "ne5yfiHwb9M", label: "Founder interview", title: "Could Travel Help Your Retirement Money Go Further?" },
+  { id: "cQMDwx_KuOk", label: "Cost Escape™", title: "Cost Escape™ Explained: How to Make Your Retirement Money Go Further" },
+  { id: "om8FOb87EZ8", label: "DollarFar and RetireHow", title: "Connecting West to East, for a Richer Life at a Lower Cost" },
 ];

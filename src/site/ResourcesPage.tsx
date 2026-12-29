@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 import book from "./img/retire-how-book.webp";
 import PageHead from "./PageHead";
-import VideoCard from "./VideoCard";
+import VideoTheatre from "./VideoTheatre";
 import { VIDEOS } from "./config";
 
 export default function ResourcesPage() {
   return (
     <>
       <PageHead title="Videos and book">Learn at your own pace before you look at your own numbers.</PageHead>
-      <section className="s-sec">
+      <section className="s-sec h-night">
         <div className="s-wrap">
-          <h2 className="s-h2">Videos</h2>
+          <h2 className="s-h2">Seven videos from Rao</h2>
           <p className="s-note">Videos play from YouTube, which may collect information when you press play.</p>
-          <div className="s-videos">{VIDEOS.map((v) => <VideoCard key={v.id} video={v} />)}</div>
+          <VideoTheatre videos={VIDEOS} wide />
         </div>
       </section>
       <section className="s-sec s-sec-soft">
