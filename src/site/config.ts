@@ -76,7 +76,7 @@ export const MENU = {
   ],
   learn: [
     { path: "/about", name: "About Rao Movva", note: "His career and credentials" },
-    { path: "/resources", name: "Video series", note: "Seven short videos from Rao" },
+    { path: "/resources", name: "Video series", note: "Short videos from Rao" },
     { path: "/book-landing", name: "Retire How? the book", note: "Canadian and U.S. benefits compared" },
     { path: "/ecosystem", name: "DollarFar and RetireHow", note: "How the two services fit together" },
     { path: "/listen", name: "Listen to our song", note: "From retirement anxiety to clarity" },
@@ -92,6 +92,7 @@ export const VIDEOS: Video[] = [
   { id: "_q0iS0_YNGw", label: "Episode 1", title: "The Retirement Shift: Why Retirement Planning Has Changed" },
   { id: "Bfp7ibaWvsI", label: "Episode 2", title: "How Long Does Your Retirement Money Last?" },
   { id: "x2qgIbo0m44", label: "Episode 3", title: "The Place You Live Changes What Retirement Costs" },
+  { id: "Az9BuWX06mY", label: "Episode 4", title: "How the Cost Escape™ Dividend Makes Your Money Go Further" },
   { id: "ezx-9vvaLlk", label: "Episode 5", title: "Can Your Home Help Support Your Retirement?" },
   { id: "ne5yfiHwb9M", label: "Founder interview", title: "Could Travel Help Your Retirement Money Go Further?" },
   { id: "cQMDwx_KuOk", label: "Cost Escape™", title: "Cost Escape™ Explained: How to Make Your Retirement Money Go Further" },

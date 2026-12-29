@@ -27,3 +27,17 @@ export function quickLook(savings: number, yearly: number, startAge: number) {
   }
   return { points, runsOut };
 }
+
+/** The yearly amount, to the nearest $500, that makes savings last to about the given age. */
+export function yearlyToReach(savings: number, startAge: number, target: number, min: number, max: number) {
+  let low = min;
+  let high = max;
+  for (let i = 0; i < 24; i++) {
+    const middle = (low + high) / 2;
+    const { points, runsOut } = quickLook(savings, middle, startAge);
+    const reached = runsOut === null ? LAST_AGE : points[points.length - 1].age;
+    if (reached >= target) low = middle;
+    else high = middle;
+  }
+  return Math.min(max, Math.max(min, Math.round(low / 500) * 500));
+}

@@ -1,6 +1,6 @@
-import { Icon } from "@iconify/react/dist/iconify.js";
+import PageHead from "../../../site/PageHead";
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useTitle from "../../../hooks/useTitle";
 
 export default function POCBridgePage() {
@@ -8,28 +8,13 @@ export default function POCBridgePage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-  const navigate = useNavigate();
   return (
+    <>
+      <PageHead title="Check Fit First — Then Decide Your Next Step" />
     <div
-      className="py-8
+      className="s-legacy py-8
       dark:bg-gray-950 dark:text-gray-100 md:px-10 px-3 text-xl"
     >
-      {/* Brand Bar */}
-      <div className="mb-[16px] flex flex-wrap items-center justify-between gap-[14px] dark:text-gray-400">
-        <div className="font-extrabold whitespace-nowrap dark:text-blue-100">
-          <button
-            onClick={() => navigate(-1)}
-            className="hover:bg-brand-navy hover:text-text-white border-[1px]  active:scale-95 rounded-button px-6 py-3 transition font-bold flex items-center gap-3"
-          >
-            <Icon icon="ep:back" width="24" height="24" />
-            <span>Go Back</span>
-          </button>
-        </div>
-        <div className="text-right">
-          Plan · Retire · Travel · Live Better for Less
-        </div>
-      </div>
-
       {/* Card */}
       <section
         className="card bg-white rounded-[18px]
@@ -54,11 +39,6 @@ export default function POCBridgePage() {
             />
             Proof-of-Concept — Bridge
           </div>
-
-          {/* H1 */}
-          <h1 className="text-3xl tracking-[-.4px] text-[#12304a] mb-[10px] dark:text-teal-400 font-bold">
-            Check Fit First — Then Decide Your Next Step
-          </h1>
 
           <p className="subhead max-w-[82ch] mb-[16px] dark:text-gray-400">
             This page helps you assess whether the Proof-of-Concept is worth
@@ -236,5 +216,6 @@ export default function POCBridgePage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

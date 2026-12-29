@@ -1,6 +1,6 @@
-import { Icon } from "@iconify/react/dist/iconify.js";
+import PageHead from "../../../site/PageHead";
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useTitle from "../../../hooks/useTitle";
 
 export default function HowPOCWorksPage() {
@@ -8,33 +8,16 @@ export default function HowPOCWorksPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-  const navigate = useNavigate();
   return (
-    <div className="min-h-screen  dark:bg-[#0f1720] dark:text-gray-200 py-8 print:bg-white print:py-0 md:px-10 px-3 text-xl">
+    <>
+      <PageHead title="How the Proof-of-Concept Works" />
+    <div className="s-legacy min-h-screen  dark:bg-[#0f1720] dark:text-gray-200 py-8 print:bg-white print:py-0 md:px-10 px-3 text-xl">
       <div>
-        {/* Brand Bar */}
-        <div className="mb-[16px] flex flex-wrap items-center justify-between gap-[14px] dark:text-gray-400">
-          <div className="font-extrabold whitespace-nowrap dark:text-teal-100">
-            <button
-              onClick={() => navigate(-1)}
-              className="hover:bg-brand-navy hover:text-text-white border-[1px]  active:scale-95 rounded-button px-6 py-3 transition font-bold flex items-center gap-3"
-            >
-              <Icon icon="ep:back" width="24" height="24" />
-              <span>Go Back</span>
-            </button>
-          </div>
-          <div>Plan · Retire · Travel · Live Better for Less</div>
-        </div>
-
         {/* Card */}
         <section className="bg-white dark:bg-[#1a2430] border border-[rgba(18,48,74,.14)] dark:border-gray-700 rounded-[18px] print:shadow-none overflow-hidden">
           <div className="h-2 bg-gradient-to-r from-[#1ca8a8] to-[rgba(28,168,168,.55)]" />
 
           <div className="md:px-10 px-3 md:py-8 py-3">
-            {/* Header */}
-            <h1 className="text-3xl font-bold dark:text-white mb-2">
-              How the Proof-of-Concept Works
-            </h1>
 
             <p className="font-medium max-w-[95ch] mb-4">
               The Proof-of-Concept is a small, real-world test of comfort-first
@@ -295,5 +278,6 @@ export default function HowPOCWorksPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

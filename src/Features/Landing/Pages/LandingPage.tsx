@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import book from "../../../site/img/retire-how-book.webp";
 import rao from "../../../site/img/rao-movva.webp";
 import seasonal from "../../../site/img/seasonal.webp";
-import StartQuestion from "../../../site/StartQuestion";
+import PersonaPicker from "../../../site/PersonaPicker";
+import PlanBuilder from "../../../site/PlanBuilder";
+import Slider from "../../../site/Slider";
 import SunriseHero from "../../../site/SunriseHero";
 import ToolTiles from "../../../site/ToolTiles";
-import { PERSONAS } from "../../../site/personas";
 import VideoTheatre from "../../../site/VideoTheatre";
 import { SESSION_PRICE, VIDEOS } from "../../../site/config";
 
@@ -19,16 +20,12 @@ function RisingCost() {
   return (
     <div className="s-wrap h-rise">
       <div>
-        <h2 className="s-h2">A {money(TODAY)} life won’t cost {money(TODAY)} for long</h2>
+        <h2 className="s-h2">The same life will cost more later</h2>
         <p className="s-lead">
-          If prices rise 3% a year, this is what the same year of living would
-          cost later.
+          If you spend {money(TODAY)} a year now and prices rise 3% a year, this
+          is what you would need.
         </p>
-        <div className="h-slide">
-          <label htmlFor="rise-years">Years from now</label>
-          <output htmlFor="rise-years">{years}</output>
-          <input id="rise-years" type="range" min={0} max={30} value={years} onChange={(e) => setYears(Number(e.target.value))} style={{ backgroundSize: `${(years / 30) * 100}% 100%` }} />
-        </div>
+        <Slider id="rise-years" label="Years from now" value={years} min={0} max={30} text={String(years)} onChange={setYears} />
       </div>
       <div>
         <p className="h-big" role="status">{money(TODAY * 1.03 ** years)}</p>
@@ -52,17 +49,62 @@ const FAQ = [
 
 export default function LandingPage() {
   return (
-    <>
+    <div className="h-home">
       <SunriseHero />
 
-      <section id="start" className="s-sec"><div className="s-wrap"><StartQuestion /></div></section>
-
-      <section className="s-sec h-night"><RisingCost /></section>
+      <section id="start" className="p-sec"><PlanBuilder /></section>
 
       <section className="s-sec">
         <div className="s-wrap">
-          <h2 className="s-h2">Six questions, six free tools</h2>
+          <div className="h-head">
+            <h2 className="s-h2">Try all six tools right here</h2>
+            <p className="s-lead">These are small examples. Move them, then open the real tool for your own numbers.</p>
+          </div>
           <ToolTiles />
+        </div>
+      </section>
+
+      <section className="s-sec h-dayl"><RisingCost /></section>
+
+      <section className="s-sec h-cream">
+        <div className="s-wrap">
+          <h2 className="s-h2 h-head">Do you see yourself here?</h2>
+          <PersonaPicker />
+        </div>
+      </section>
+
+      <section className="s-sec">
+        <div className="s-wrap h-duo">
+          <article className="h-trip">
+            <img src={seasonal} width={1600} height={711} loading="lazy" alt="A couple planning together at a laptop" />
+            <div>
+              <h2>Thinking about winters somewhere warmer?</h2>
+              <p>Check the numbers here first. If they work for you, our sister service RetireHow helps with supported seasonal living.</p>
+              <div className="s-row">
+                <Link className="s-btn s-btn-main" to="/money-stretch">Calculate my money stretch</Link>
+                <Link className="s-link" to="/ecosystem">How RetireHow fits in</Link>
+              </div>
+            </div>
+          </article>
+          <article className="h-read-book">
+            <img src={book} width={420} height={347} loading="lazy" alt="Cover of the book Retire How? by Rao Movva" />
+            <div>
+              <h2>Canada or the U.S.: which benefits are yours?</h2>
+              <p>Rao’s book <em>Retire How?</em> compares them in plain English.</p>
+              <div className="s-row"><Link className="s-btn s-btn-dark" to="/book-landing">Get the free eBook</Link></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="s-sec" style={{ paddingTop: 0 }}>
+        <div className="s-wrap h-faq">
+          <h2 className="s-h2">Common questions</h2>
+          <div className="s-faq">
+            {FAQ.map(([q, a]) => (
+              <details key={q}><summary>{q}</summary><p>{a}</p></details>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -86,65 +128,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="s-sec h-aqua">
+      <section className="s-sec h-dusk">
         <div className="s-wrap">
-          <h2 className="s-h2">Do you see yourself here?</h2>
-          <ul className="h-people is-short">
-            {[0, 3, 1, 6].map((n) => PERSONAS[n]).map((p) => (
-              <li key={p.name}>
-                <img src={p.photo} alt="" loading="lazy" />
-                <h3>“{p.thought}”</h3>
-              </li>
-            ))}
-          </ul>
-          <p className="s-note">Example situations with illustrative pictures.</p>
-          <Link className="s-btn s-btn-dark" to="/personas">Meet all eight</Link>
+          <h2 className="s-h2 h-head">Watch before you plan</h2>
+          <VideoTheatre videos={VIDEOS.slice(0, 5)} />
+          <Link className="s-btn s-btn-main" to="/resources">See all videos</Link>
         </div>
       </section>
-
-      <section className="s-sec h-night">
-        <div className="s-wrap">
-          <h2 className="s-h2">Watch before you plan</h2>
-          <VideoTheatre videos={VIDEOS.slice(0, 4)} />
-          <Link className="s-btn s-btn-main" to="/resources">See all seven videos</Link>
-        </div>
-      </section>
-
-      <section className="s-sec h-book">
-        <div className="s-wrap">
-          <img src={book} width={420} height={347} loading="lazy" alt="Cover of the book Retire How? by Rao Movva" />
-          <div>
-            <h2 className="s-h2">Canada or the U.S.: which benefits are yours?</h2>
-            <p className="s-lead">Rao’s book <em>Retire How?</em> compares CPP, OAS and GIS with U.S. Social Security in plain English.</p>
-            <Link className="s-btn s-btn-main" to="/book-landing">Get the free eBook</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="h-season">
-        <img src={seasonal} width={1600} height={711} loading="lazy" alt="A couple planning together at a laptop" />
-        <div className="s-wrap">
-          <div>
-            <h2 className="s-h2">Thinking about winters somewhere warmer?</h2>
-            <p>Check the numbers here first. If they work for you, our sister service RetireHow helps with supported seasonal living.</p>
-            <div className="s-row">
-              <Link className="s-btn s-btn-main" to="/money-stretch">Calculate my money stretch</Link>
-              <Link className="s-link" to="/ecosystem">How RetireHow fits in</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="s-sec">
-        <div className="s-wrap h-faq">
-          <h2 className="s-h2">Common questions</h2>
-          <div className="s-faq">
-            {FAQ.map(([q, a]) => (
-              <details key={q}><summary>{q}</summary><p>{a}</p></details>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

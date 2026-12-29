@@ -869,7 +869,7 @@ const RetirementSimulator: React.FC = () => {
 
               {/* Streamlined Retirement Status */}
               {isCalculated && results.length > 0 && retirementSummary && (
-                <div className="md:p-6 lg:w-1/3 lg:border-b-0">
+                <div className="md:p-6 lg:w-[42%] lg:border-b-0">
                   <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2 md:mt-0 mt-3 md:pl-0 pl-2">
                     Your Retirement Readiness
                   </h3>
@@ -878,8 +878,8 @@ const RetirementSimulator: React.FC = () => {
                     {/* Consolidated Status Indicator */}
                     <div
                       className={`p-4 rounded-lg mb-6 ${retirementSummary.isOnTrack
-                        ? " dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600"
-                        : " dark:bg-gray-800 border-2 border-gray-400 dark:border-gray-500"
+                        ? " dark:bg-gray-800 border-0 dark:border-gray-600"
+                        : " dark:bg-gray-800 border-0 dark:border-gray-500"
                         }`}
                     >
                       <div className="flex items-start gap-3">

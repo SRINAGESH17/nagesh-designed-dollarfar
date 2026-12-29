@@ -1,6 +1,6 @@
-import { Icon } from "@iconify/react/dist/iconify.js";
+import PageHead from "../../../site/PageHead";
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useTitle from "../../../hooks/useTitle";
 
 export default function VijayawadaBasePage() {
@@ -8,26 +8,11 @@ export default function VijayawadaBasePage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-  const navigate = useNavigate();
   return (
-    <div className="min-h-screen dark:bg-[#0f1720] dark:text-gray-200 py-8 print:bg-white md:px-10 px-3 text-xl">
+    <>
+      <PageHead title="Why Vijayawada Works as a Base for Seasonal Living" />
+    <div className="s-legacy min-h-screen dark:bg-[#0f1720] dark:text-gray-200 py-8 print:bg-white md:px-10 px-3 text-xl">
       <div>
-        {/* Brand Bar */}
-        <div className="mb-[16px] flex flex-wrap items-center justify-between gap-[14px] dark:text-gray-400">
-          <div className="font-extrabold whitespace-nowrap dark:text-blue-100">
-            <button
-              onClick={() => navigate(-1)}
-              className="hover:bg-brand-navy hover:text-text-white border-[1px]  active:scale-95 rounded-button px-6 py-3 transition font-bold flex items-center gap-3"
-            >
-              <Icon icon="ep:back" width="24" height="24" />
-              <span>Go Back</span>
-            </button>
-          </div>
-          <div className="text-right">
-            Plan · Retire · Travel · Live Better for Less
-          </div>
-        </div>
-
         {/* Card Section */}
         <section
           className="card dark:bg-gray-800 rounded-[18px] border border-[rgba(18,48,74,0.1)] overflow-hidden"
@@ -35,9 +20,6 @@ export default function VijayawadaBasePage() {
         >
           <div className="h-2 bg-gradient-to-r from-[#1ca8a8] to-[rgba(28,168,168,.55)]" />
           <div className="card-body p-3 md:p-9">
-            <h1 className="text-3xl font-semibold dark:text-teal-400 mb-3 leading-tight">
-              Why Vijayawada Works as a Base for Seasonal Living
-            </h1>
 
             <p className="subhead text-gray-600 dark:text-gray-300 mb-4"></p>
 
@@ -300,5 +282,6 @@ export default function VijayawadaBasePage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

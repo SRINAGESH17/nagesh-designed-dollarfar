@@ -1,6 +1,6 @@
-import { Icon } from "@iconify/react/dist/iconify.js";
+import PageHead from "../../../site/PageHead";
 import { useState, useMemo, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import RedStar from "../../../components/UI/RedStar";
 import { toast } from "react-toastify";
 import useTitle from "../../../hooks/useTitle";
@@ -37,7 +37,6 @@ export default function ReadinessChecklistPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-  const navigate = useNavigate();
   const [showError, setShowError] = useState(false);
   const [answers, setAnswers] = useState<AnswerMap>(
     Object.fromEntries(questions.map((_, i) => [`q${i + 1}`, null])),
@@ -123,6 +122,7 @@ export default function ReadinessChecklistPage() {
 
   return (
     <>
+      <PageHead title="Readiness Checklist" />
       {isSticky && (
         <div
           className="border rounded-xl bg-white p-4 mb-6 border-[rgba(18,48,74,0.12)] dark:bg-slate-700 dark:border-slate-600 fixed top-109"
@@ -157,26 +157,10 @@ export default function ReadinessChecklistPage() {
       )}
 
       <div
-        className="min-h-screen py-8
+        className="s-legacy min-h-screen py-8
       dark:bg-slate-900 md:px-10 px-3 text-xl"
       >
         <div>
-          {/* Brand Bar */}
-          <div className="mb-[16px] flex flex-wrap items-center justify-between gap-[14px] dark:text-gray-400">
-            <div className="font-extrabold whitespace-nowrap dark:text-blue-100">
-              <button
-                onClick={() => navigate(-1)}
-                className="hover:bg-brand-navy hover:text-text-white border-[1px]  active:scale-95 rounded-button px-6 py-3 transition font-bold flex items-center gap-3"
-              >
-                <Icon icon="ep:back" width="24" height="24" />
-                <span>Go Back</span>
-              </button>
-            </div>
-            <div className="text-right">
-              Plan · Retire · Travel · Live Better for Less
-            </div>
-          </div>
-
           {/* Card */}
           <div
             className="dark:bg-slate-800 rounded-[18px]
@@ -185,10 +169,6 @@ export default function ReadinessChecklistPage() {
             <div className="h-2 bg-gradient-to-r from-[#1ca8a8] to-teal-300" />
 
             <div className="px-3 md:px-11 md:py-8 py-3">
-              {/* Header */}
-              <h1 className="text-3xl font-bold dark:text-white mb-2">
-                Readiness Checklist
-              </h1>
 
               <p className="dark:text-gray-300 mb-4">
                 Practical readiness — documents, flexibility, and support — to

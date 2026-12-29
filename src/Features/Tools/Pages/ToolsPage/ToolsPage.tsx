@@ -10,7 +10,7 @@ export default function ToolsPage() {
       </PageHead>
       <section className="s-sec">
         <div className="s-wrap">
-          <h2 className="s-h2">What would you like to know?</h2>
+          <h2 className="s-h2 h-head">What would you like to know?</h2>
           <ToolTiles />
         </div>
       </section>

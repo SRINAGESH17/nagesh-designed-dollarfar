@@ -1,6 +1,7 @@
+import PageHead from "../../../site/PageHead";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import RedStar from "../../../components/UI/RedStar";
 import { toast } from "react-toastify";
 import { useCreatePOCFitMutation } from "../../../redux/features/APIEndpoints/POCFit/POCFitApi";
@@ -27,8 +28,6 @@ export default function FitFormPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
-
-  const navigate = useNavigate();
   const [formData, setFormData] = useState<FormDataType>({
     name: "",
     email: "",
@@ -145,30 +144,15 @@ export default function FitFormPage() {
   ];
 
   return (
+    <>
+      <PageHead title="Proof-of-Concept — Fit Check" />
     <div
-      className="
-      min-h-screen
+      className="s-legacy min-h-screen
       dark:bg-slate-900
        dark:text-gray-200
       py-8 md:px-10 px-3 text-xl"
     >
       <div>
-        {/* Brand Bar */}
-        <div className="mb-[16px] flex flex-wrap items-center justify-between gap-[14px] dark:text-gray-400">
-          <div className="font-extrabold whitespace-nowrap dark:text-blue-100">
-            <button
-              onClick={() => navigate(-1)}
-              className="hover:bg-brand-navy hover:text-text-white border-[1px]  active:scale-95 rounded-button px-6 py-3 transition font-bold flex items-center gap-3"
-            >
-              <Icon icon="ep:back" width="24" height="24" />
-              <span>Go Back</span>
-            </button>
-          </div>
-          <div className="text-right">
-            Plan · Retire · Travel · Live Better for Less
-          </div>
-        </div>
-
         {/* Card */}
         <section
           aria-label="POC Fit — Short Form"
@@ -177,10 +161,6 @@ export default function FitFormPage() {
           <div className="h-2 bg-gradient-to-r from-[#1ca8a8] to-teal-300" />
 
           <div className="md:px-11 px-3 md:py-10 py-3">
-            {/* Header */}
-            <h1 className="text-2xl sm:text-3xl tracking-tight mb-2 text-[#12304a] dark:text-white font-bold leading-tight">
-              Proof-of-Concept — Fit Check
-            </h1>
 
             <p className="mb-5 text-[15.5px] text-gray-600 dark:text-gray-400 ">
               A short, exploratory form to assess timing and alignment. If there
@@ -606,5 +586,6 @@ export default function FitFormPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }
