@@ -65,24 +65,6 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-/** The other pages on the site, grouped the way the menu shows them. */
-export const MENU = {
-  seasonal: [
-    { path: "/how-poc-works", name: "How the Proof of Concept works", note: "The scope, the limits and the aim" },
-    { path: "/poc-fit", name: "Proof of Concept fit check", note: "See if it could suit you" },
-    { path: "/readiness-checklist", name: "Readiness checklist", note: "What to have in place first" },
-    { path: "/vijayawada-base", name: "Why Vijayawada is the base", note: "Where seasonal stays begin" },
-    { path: "/personas", name: "Eight retirement personas", note: "Do you see yourself here?" },
-  ],
-  learn: [
-    { path: "/about", name: "About Rao Movva", note: "His career and credentials" },
-    { path: "/resources", name: "Video series", note: "Short videos from Rao" },
-    { path: "/book-landing", name: "Retire How? the book", note: "Canadian and U.S. benefits compared" },
-    { path: "/ecosystem", name: "DollarFar and RetireHow", note: "How the two services fit together" },
-    { path: "/listen", name: "Listen to our song", note: "From retirement anxiety to clarity" },
-  ],
-};
-
 export type Video = { id: string; title: string; label?: string };
 
 export const SONG: Video = { id: "iFOWSJOMBEs", label: "Music video", title: "Cost Escape™: From Retirement Anxiety to Clarity" };

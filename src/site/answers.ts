@@ -18,7 +18,7 @@ export const ANSWERS: Answer[] = [
   { q: "What is the difference between a HELOC and a reverse mortgage?", a: "With a home equity line of credit you usually pay the interest each month, so the debt grows more slowly. With a reverse mortgage you make no regular payments, and the interest is added to the debt.", words: "heloc reverse mortgage home equity loan difference house", on: "/equity-access-comparison" },
   { q: "What if my costs change every month?", a: "Use an average. Add up the last three months and divide by three, or enter a yearly amount and set the frequency to yearly.", words: "budget change month average frequency irregular", on: "/budget-calculator" },
   { q: "Should I count my home?", a: "Yes, enter what it could sell for today, and put the mortgage under what you owe. Remember that you can’t spend home value until you sell or borrow against it.", words: "home house property mortgage net worth count", on: "/net-worth-calculator" },
-  { q: "What is seasonal living?", a: "Spending part of the year somewhere with lower costs. Check whether the numbers work here first. Our sister service, RetireHow, helps with supported stays.", words: "seasonal retirehow india vijayawada abroad winter travel snowbird", to: ["/ecosystem", "How the two fit together"] },
+  { q: "What is seasonal living?", a: "Spending part of the year somewhere with lower costs. Check whether the numbers work here first. Our sister service, RetireHow, helps with supported stays.", words: "seasonal retirehow india vijayawada abroad winter travel snowbird", to: ["/#seasonal", "About seasonal living"] },
 ];
 
 /** Best matches first. Every shared word counts; words in the question count double. */

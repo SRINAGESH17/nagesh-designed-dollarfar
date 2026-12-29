@@ -27,6 +27,7 @@ The finished site is written to `dist`.
 - `src/site/calc.tsx`: the screen parts all six calculators share. It only displays figures; formulas stay in each tool
 - `src/site/MeetingPlan.tsx` and `src/site/sessions.ts`: what the paid sessions include, and the questions suggested beside each result
 - `src/site/answers.ts`: the prepared answers in Ask DollarFar. It is not a live chat or AI
+- `src/site/personas.ts`: the example people. DollarFar and RetireHow each have their own list
 - `src/site/guide.css`: the visual style, on top of `site.css`
 - `src/site/site.css`: the design system. Text sizes (`--t1` to `--t7`) and spacing (`--s1` to `--s7`) are set once at the top
 - `src/site/planner.ts`: the four questions and the plan they build

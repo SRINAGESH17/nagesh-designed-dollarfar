@@ -88,9 +88,6 @@ const RHCandidateApplications = lazy(() => import("../Dashboard/Pages/RH/RHCandi
 const RHCandidateApplicationDetails = lazy(() => import("../Dashboard/Pages/RH/RHCandidateApplicationDetails"));
 const AboutPage = lazy(() => import("../../site/AboutPage"));
 const ResourcesPage = lazy(() => import("../../site/ResourcesPage"));
-const PersonasPage = lazy(() => import("../../site/PersonasPage"));
-const EcosystemPage = lazy(() => import("../../site/EcosystemPage"));
-const ListenPage = lazy(() => import("../../site/ListenPage"));
 const AccessibilityPage = lazy(() => import("../../site/AccessibilityPage"));
 
 const routes: RouteObject[] = [
@@ -362,9 +359,9 @@ const routes: RouteObject[] = [
       },
       { path: "/about", element: <AboutPage /> },
       { path: "/resources", element: <ResourcesPage /> },
-      { path: "/personas", element: <PersonasPage /> },
-      { path: "/ecosystem", element: <EcosystemPage /> },
-      { path: "/listen", element: <ListenPage /> },
+      { path: "/personas", element: <Navigate to="/#people" replace /> },
+      { path: "/ecosystem", element: <Navigate to="/#seasonal" replace /> },
+      { path: "/listen", element: <Navigate to="/resources" replace /> },
       { path: "/accessibility", element: <AccessibilityPage /> },
       { path: "*", element: <PageNotFound /> },
     ],

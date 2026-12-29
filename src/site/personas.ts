@@ -1,20 +1,28 @@
-import a from "./img/personas/savings-couple.webp";
+import savers from "./img/cost-of-living.webp";
+import owners from "./img/home-equity.webp";
+import solo from "./img/net-worth.webp";
+import comfort from "./img/seasonal.webp";
 import b from "./img/personas/roots-returners.webp";
 import c from "./img/personas/cultural-traveller.webp";
 import d from "./img/personas/teacher-friends.webp";
 import e from "./img/personas/wellness-couple.webp";
 import f from "./img/personas/professionals.webp";
 import g from "./img/personas/trial-movers.webp";
-import h from "./img/personas/comfort-seekers.webp";
 
-/** From Rao's "Eight Retirement Personas" presentation. */
-export const PERSONAS = [
-  { photo: a, name: "The careful savers", thought: "We did the right things, but will it be enough?", about: "A couple with moderate savings who see living costs rising." },
-  { photo: b, name: "Returning to their roots", thought: "We want to spend time in India, without uncertainty.", about: "Families of Indian origin who would like support on the ground." },
-  { photo: c, name: "The immersive traveller", thought: "We want to live somewhere, not just visit it.", about: "People who want daily life abroad, with a comfortable base." },
-  { photo: d, name: "Retired teacher friends", thought: "We don’t want another winter feeling isolated.", about: "A group of friends who would rather spend the cold season together." },
-  { photo: e, name: "The wellness-focused couple", thought: "Staying well is now our priority.", about: "Couples looking for a calmer season and steady routines." },
-  { photo: f, name: "The working professional", thought: "Work travels easily. Life setup doesn’t.", about: "People on India-linked projects who lose time to daily logistics." },
-  { photo: g, name: "The trial movers", thought: "We’re interested, but cautious.", about: "Retirees who want to try one to three months before deciding." },
-  { photo: h, name: "The comfort seekers", thought: "We want comfort, just not at any cost.", about: "People used to living well who want to spend more wisely." },
+/** DollarFar: people at home with a money question. Each leads to the tool that answers it. */
+export const MONEY_PEOPLE = [
+  { photo: savers, name: "The careful savers", thought: "We did the right things, but will it be enough?", about: "They have moderate savings and see living costs rising.", tool: "/retirement-simulator" },
+  { photo: comfort, name: "The comfort seekers", thought: "We want comfort, just not at any cost.", about: "They live well and want to spend more wisely.", tool: "/budget-calculator" },
+  { photo: owners, name: "The homeowners", thought: "Our home is worth a lot. Our income isn’t.", about: "Most of what they own is in their house.", tool: "/equity-access-comparison" },
+  { photo: solo, name: "The fresh starter", thought: "I have accounts everywhere. Where do I really stand?", about: "She needs one clear picture before she decides anything.", tool: "/net-worth-calculator" },
+];
+
+/** RetireHow: people looking for a supported stay. From Rao's personas presentation. */
+export const STAY_PEOPLE = [
+  { photo: g, name: "Trial movers" },
+  { photo: b, name: "Returning to their roots" },
+  { photo: d, name: "Friends who winter together" },
+  { photo: e, name: "Wellness-focused couples" },
+  { photo: c, name: "Immersive travellers" },
+  { photo: f, name: "Working professionals" },
 ];

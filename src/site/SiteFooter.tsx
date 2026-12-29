@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import logo from "./img/dollarfar-logo.png";
 import {
-  CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, MENU, RETIREHOW_URL, TOOLS,
+  CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, RETIREHOW_URL, TOOLS,
 } from "./config";
 import { OPEN_CONSENT_EVENT } from "./consent";
 
@@ -34,22 +34,20 @@ export default function SiteFooter() {
             <h2>Free tools</h2>
             <ul>{TOOLS.map((t) => <li key={t.path}><Link to={t.path}>{t.name}</Link></li>)}</ul>
           </nav>
-          <nav aria-label="Seasonal living">
-            <h2>Seasonal living</h2>
-            <ul>
-              {MENU.seasonal.map((i) => <li key={i.path}><Link to={i.path}>{i.name}</Link></li>)}
-              <li><a href={RETIREHOW_URL}>Visit RetireHow</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Learn">
-            <h2>Learn</h2>
-            <ul>{MENU.learn.map((i) => <li key={i.path}><Link to={i.path}>{i.name}</Link></li>)}</ul>
-          </nav>
-          <nav aria-label="Help and policies">
-            <h2>Help</h2>
+          <nav aria-label="DollarFar">
+            <h2>DollarFar</h2>
             <ul>
               <li><Link to="/human-guidance">Book a meeting</Link></li>
+              <li><Link to="/about">About Rao Movva</Link></li>
+              <li><Link to="/resources">Learn</Link></li>
+              <li><Link to="/book-landing">Retire How? the book</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><a href={RETIREHOW_URL}>RetireHow, for seasonal living</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Policies">
+            <h2>Policies</h2>
+            <ul>
               <li><Link to="/privacy-policy">Privacy</Link></li>
               <li><Link to="/terms-and-condition">Terms of use</Link></li>
               <li><Link to="/refund-policy">Refunds</Link></li>
