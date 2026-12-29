@@ -28,6 +28,7 @@ The finished site is written to `dist`.
 - `src/site/MeetingPlan.tsx` and `src/site/sessions.ts`: what the paid sessions include, and the questions suggested beside each result
 - `src/site/answers.ts`: the prepared answers in Ask DollarFar. It is not a live chat or AI
 - `src/site/personas.ts`: the example people. DollarFar and RetireHow each have their own list
+- `src/site/rao.ts`: the facts about Rao, with their sources. Never name a client there
 - `src/site/planner.ts`: the four home page questions and the replies to them
 - `src/site/GrowingGap.tsx`: the cost-of-waiting example on the home page (prices rise 3% a year, no investment growth)
 - `src/site/guide.css`: the visual style, on top of `site.css`

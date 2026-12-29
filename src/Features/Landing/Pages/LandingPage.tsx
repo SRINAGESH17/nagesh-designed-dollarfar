@@ -31,7 +31,7 @@ export default function LandingPage() {
             <p className="a-ask">How long could your retirement money last?</p>
             <p className="s-lead">
               Find out with six free calculators. Then, if you’d like, go
-              through the answer with Rao Movva, who spent more than 24 years
+              through the answer with Rao Movva, who spent 24 years
               in Canadian banking.
             </p>
             <img src={couple} width={1200} height={675} alt="A couple looking at their retirement numbers together at home" />
