@@ -1,19 +1,47 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import couple from "../../../site/img/couple-planning.webp";
+import book from "../../../site/img/retire-how-book.webp";
 import rao from "../../../site/img/rao-movva.webp";
 import seasonal from "../../../site/img/seasonal.webp";
 import StartQuestion from "../../../site/StartQuestion";
-import ToolList from "../../../site/ToolList";
+import SunriseHero from "../../../site/SunriseHero";
+import ToolTiles from "../../../site/ToolTiles";
+import { PERSONAS } from "../../../site/personas";
 import VideoCard from "../../../site/VideoCard";
-import { RETIREHOW_URL, SESSION_PRICE, VIDEOS } from "../../../site/config";
+import { SESSION_PRICE, VIDEOS } from "../../../site/config";
 
-/** $75,000 a year growing at 3% inflation. */
 const TODAY = 75000;
-const COSTS = [0, 10, 20].map((years) => ({
-  years,
-  cost: Math.round(TODAY * 1.03 ** years),
-}));
-const money = (n: number) => `$${n.toLocaleString("en-CA")}`;
+const money = (n: number) => `$${Math.round(n).toLocaleString("en-CA")}`;
+
+/** The same yearly spending after prices rise 3% a year. */
+function RisingCost() {
+  const [years, setYears] = useState(20);
+  return (
+    <div className="s-wrap h-rise">
+      <div>
+        <h2 className="s-h2">A {money(TODAY)} life won’t cost {money(TODAY)} for long</h2>
+        <p className="s-lead">
+          If prices rise 3% a year, this is what the same year of living would
+          cost later.
+        </p>
+        <div className="h-slide">
+          <label htmlFor="rise-years">Years from now</label>
+          <output htmlFor="rise-years">{years}</output>
+          <input id="rise-years" type="range" min={0} max={30} value={years} onChange={(e) => setYears(Number(e.target.value))} style={{ backgroundSize: `${(years / 30) * 100}% 100%` }} />
+        </div>
+      </div>
+      <div>
+        <p className="h-big" role="status">{money(TODAY * 1.03 ** years)}</p>
+        <div className="h-columns" aria-hidden="true">
+          {Array.from({ length: 31 }, (_, i) => (
+            <i key={i} className={i <= years ? "is-on" : undefined} style={{ height: `${(1.03 ** i / 1.03 ** 30) * 100}%` }} />
+          ))}
+        </div>
+        <p className="s-note">An example, not a forecast.</p>
+      </div>
+    </div>
+  );
+}
 
 const FAQ = [
   ["Are the tools really free?", "Yes. All six tools are free and show your results on the page without an account. We ask for your name, email and phone number only if you choose to print or save a report."],
@@ -25,107 +53,90 @@ const FAQ = [
 export default function LandingPage() {
   return (
     <>
-      <section className="s-hero">
-        <div className="s-wrap s-hero-in">
-          <div>
-            <h1>How long will your retirement money last?</h1>
-            <p className="s-lead">
-              Prices rise, plans change, and it is hard to know if you have
-              enough. See a year-by-year estimate, free, using your own numbers.
-            </p>
-            <div className="s-row">
-              <Link className="s-btn s-btn-main" to="/retirement-simulator">Start my free check</Link>
-              <a className="s-link" href="#start">Help me choose a tool</a>
-            </div>
-            <p className="s-note">No account needed to see your results.</p>
-          </div>
-          <img src={couple} width={1100} height={733} alt="A retired couple looking at their plans together at a kitchen table" />
-        </div>
-      </section>
+      <SunriseHero />
 
       <section id="start" className="s-sec"><div className="s-wrap"><StartQuestion /></div></section>
 
-      <section className="s-sec s-sec-aqua">
-        <div className="s-wrap s-two s-two-mid">
-          <div>
-            <h2 className="s-h2">Why it helps to look early</h2>
-            <p className="s-lead">
-              If you live on {money(TODAY)} a year today and prices rise 3% a
-              year, the same life costs {money(COSTS[2].cost)} in 20 years.
-            </p>
-            <p className="s-note">
-              This is an example, not a forecast. The simulator lets you choose
-              your own inflation rate.
-            </p>
-          </div>
-          <ul className="s-bars" aria-label="Yearly cost of the same lifestyle at 3% inflation">
-            {COSTS.map((c) => (
-              <li key={c.years}>
-                <span>{c.years ? `In ${c.years} years` : "Today"} <strong>{money(c.cost)}</strong></span>
-                <i style={{ width: `${(c.cost / COSTS[2].cost) * 100}%` }} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <section className="s-sec h-night"><RisingCost /></section>
 
       <section className="s-sec">
         <div className="s-wrap">
           <h2 className="s-h2">Six questions, six free tools</h2>
-          <ToolList />
+          <ToolTiles />
         </div>
       </section>
 
-      <section className="s-sec s-sec-soft">
-        <div className="s-wrap s-two s-two-mid">
-          <img className="s-portrait" src={rao} width={720} height={968} loading="lazy" alt="Rao Movva" />
+      <section className="h-rao">
+        <div className="s-wrap h-rao-in">
+          <img src={rao} width={720} height={968} loading="lazy" alt="Rao Movva" />
           <div>
-            <h2 className="s-h2">Talk your results through with Rao</h2>
+            <h2 className="s-h2">Numbers are easier with someone beside you</h2>
             <p className="s-lead">
               Rao Movva worked in Canadian banking for more than 24 years, at
-              Scotiabank, RBC and TD. He can help you understand what your numbers mean and what
-              to look at next.
+              Scotiabank, RBC and TD. Bring him your results and go through what
+              they mean together.
             </p>
-            <ul className="s-ticks">
-              <li>Two 30-minute online sessions</li>
-              <li>{SESSION_PRICE} for both, used any time within 12 months</li>
-              <li>Education only, with no products to sell</li>
-            </ul>
+            <p className="h-deal"><strong>{SESSION_PRICE}</strong> Two 30-minute online sessions, used any time within 12 months</p>
+            <p>Education only. He has no products to sell you.</p>
             <div className="s-row">
-              <Link className="s-btn s-btn-main" to="/human-guidance">See how sessions work</Link>
-              <Link className="s-link" to="/about" style={{ marginTop: "1.5rem" }}>About Rao</Link>
+              <Link className="s-btn s-btn-dark" to="/human-guidance">Book time with Rao</Link>
+              <Link className="s-link" to="/about">About Rao</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="s-sec">
+      <section className="s-sec h-aqua">
         <div className="s-wrap">
-          <h2 className="s-h2">Short videos from Rao</h2>
-          <div className="s-videos">{VIDEOS.slice(0, 3).map((v) => <VideoCard key={v.id} video={v} />)}</div>
-          <Link className="s-btn s-btn-line" to="/resources">More videos and the book</Link>
+          <h2 className="s-h2">Do you see yourself here?</h2>
+          <ul className="h-people is-short">
+            {[0, 3, 1, 6].map((n) => PERSONAS[n]).map((p) => (
+              <li key={p.name}>
+                <img src={p.photo} alt="" loading="lazy" />
+                <h3>“{p.thought}”</h3>
+              </li>
+            ))}
+          </ul>
+          <p className="s-note">Example situations with illustrative pictures.</p>
+          <Link className="s-btn s-btn-dark" to="/personas">Meet all eight</Link>
         </div>
       </section>
 
-      <section className="s-sec s-sec-aqua">
-        <div className="s-wrap s-two s-two-mid">
+      <section className="s-sec">
+        <div className="s-wrap">
+          <h2 className="s-h2">Watch before you plan</h2>
+          <div className="s-videos">{VIDEOS.slice(0, 3).map((v) => <VideoCard key={v.id} video={v} />)}</div>
+          <Link className="s-btn s-btn-line" to="/resources">See all seven videos</Link>
+        </div>
+      </section>
+
+      <section className="s-sec h-book">
+        <div className="s-wrap">
+          <img src={book} width={420} height={347} loading="lazy" alt="Cover of the book Retire How? by Rao Movva" />
+          <div>
+            <h2 className="s-h2">Canada or the U.S.: which benefits are yours?</h2>
+            <p className="s-lead">Rao’s book <em>Retire How?</em> compares CPP, OAS and GIS with U.S. Social Security in plain English.</p>
+            <Link className="s-btn s-btn-main" to="/book-landing">Get the free eBook</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-season">
+        <img src={seasonal} width={1600} height={711} loading="lazy" alt="A couple planning together at a laptop" />
+        <div className="s-wrap">
           <div>
             <h2 className="s-h2">Thinking about winters somewhere warmer?</h2>
-            <p className="s-lead">
-              Check the numbers here first. If they work for you, our sister
-              service RetireHow helps with supported seasonal living.
-            </p>
+            <p>Check the numbers here first. If they work for you, our sister service RetireHow helps with supported seasonal living.</p>
             <div className="s-row">
-              <Link className="s-btn s-btn-line" to="/money-stretch">Calculate my money stretch</Link>
-              <a className="s-link" href={RETIREHOW_URL} style={{ marginTop: "1.5rem" }}>Visit RetireHow</a>
+              <Link className="s-btn s-btn-main" to="/money-stretch">Calculate my money stretch</Link>
+              <Link className="s-link" to="/ecosystem">How RetireHow fits in</Link>
             </div>
           </div>
-          <img className="s-photo" src={seasonal} width={900} height={400} loading="lazy" alt="A couple planning together at a laptop" />
         </div>
       </section>
 
       <section className="s-sec">
-        <div className="s-wrap">
+        <div className="s-wrap h-faq">
           <h2 className="s-h2">Common questions</h2>
           <div className="s-faq">
             {FAQ.map(([q, a]) => (

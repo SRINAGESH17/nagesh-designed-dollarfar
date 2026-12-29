@@ -65,12 +65,33 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-export type Video = { id: string; title: string };
+/** The other pages on the site, grouped the way the menu shows them. */
+export const MENU = {
+  seasonal: [
+    { path: "/how-poc-works", name: "How the Proof of Concept works", note: "The scope, the limits and the aim" },
+    { path: "/poc-fit", name: "Proof of Concept fit check", note: "See if it could suit you" },
+    { path: "/readiness-checklist", name: "Readiness checklist", note: "What to have in place first" },
+    { path: "/vijayawada-base", name: "Why Vijayawada is the base", note: "Where seasonal stays begin" },
+    { path: "/personas", name: "Eight retirement personas", note: "Do you see yourself here?" },
+  ],
+  learn: [
+    { path: "/about", name: "About Rao Movva", note: "His career and credentials" },
+    { path: "/resources", name: "Video series", note: "Seven short videos from Rao" },
+    { path: "/book-landing", name: "Retire How? the book", note: "Canadian and U.S. benefits compared" },
+    { path: "/ecosystem", name: "DollarFar and RetireHow", note: "How the two services fit together" },
+    { path: "/listen", name: "Listen to our song", note: "From retirement anxiety to clarity" },
+  ],
+};
+
+export const SONG = { id: "iFOWSJOMBEs", title: "Cost Escape™: From Retirement Anxiety to Clarity" };
+
+export type Video = { id: string; title: string; photo?: "money" | "home" | "place" };
 export const VIDEOS: Video[] = [
-  { id: "Bfp7ibaWvsI", title: "How Long Does Your Retirement Money Last?" },
-  { id: "ezx-9vvaLlk", title: "Can Your Home Help Support Your Retirement?" },
-  { id: "x2qgIbo0m44", title: "The Place You Live Changes What Retirement Costs" },
+  { id: "Bfp7ibaWvsI", title: "How Long Does Your Retirement Money Last?", photo: "money" },
+  { id: "ezx-9vvaLlk", title: "Can Your Home Help Support Your Retirement?", photo: "home" },
+  { id: "x2qgIbo0m44", title: "The Place You Live Changes What Retirement Costs", photo: "place" },
   { id: "_q0iS0_YNGw", title: "The Retirement Shift: Why Retirement Planning Has Changed" },
   { id: "ne5yfiHwb9M", title: "Could Travel Help Your Retirement Money Go Further?" },
+  { id: "om8FOb87EZ8", title: "Connecting West to East, for a Richer Life at a Lower Cost" },
   { id: "cQMDwx_KuOk", title: "Cost Escape™ Explained: How to Make Your Retirement Money Go Further" },
 ];

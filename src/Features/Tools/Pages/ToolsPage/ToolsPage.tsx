@@ -1,5 +1,5 @@
 import PageHead from "../../../../site/PageHead";
-import ToolList from "../../../../site/ToolList";
+import ToolTiles from "../../../../site/ToolTiles";
 
 export default function ToolsPage() {
   return (
@@ -11,7 +11,7 @@ export default function ToolsPage() {
       <section className="s-sec">
         <div className="s-wrap">
           <h2 className="s-h2">What would you like to know?</h2>
-          <ToolList />
+          <ToolTiles />
         </div>
       </section>
     </>

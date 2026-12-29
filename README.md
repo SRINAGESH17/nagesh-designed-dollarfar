@@ -22,7 +22,8 @@ The finished site is written to `dist`.
 ## Where things are
 
 - `src/site`: header, footer, page styles, consent banner and shared text
-- `src/site/config.ts`: price, contact details, tool list and videos
+- `src/site/config.ts`: price, contact details, menu, tool list, videos and song
+- `src/site/SunriseHero.tsx` and `src/site/quickLook.ts`: the savings picture on the home page. It is a simple estimate, separate from the retirement simulator
 - `src/site/seo.ts`: page titles and descriptions
 - `src/Features/Tools`: the calculators. Their formulas are unchanged from the previous site
 - `src/Features/POC/Components/HumanGuidance.tsx`: guided session payment and booking
