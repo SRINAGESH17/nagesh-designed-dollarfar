@@ -1,15 +1,19 @@
-import { useState, ChangeEvent, useEffect } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { assets } from "../../../../assets/assets";
 import useTitle from "../../../../hooks/useTitle";
 import PageHero from "../../../../components/UI/PageHero";
 import { PrintModal } from "../../../../components/UI/PrintModal";
+import { Bars, Calc, Field, Group, showResult, Stats, TalkLink, Verdict } from "../../../../site/calc";
 
 interface Results {
   savings: number;
   breakeven: number | string;
   equiv: string;
   longevity: string;
+  /** Yearly cost of each choice, for the bars. */
+  home: number;
+  split: number;
 }
 
 const data = {
@@ -70,267 +74,75 @@ export default function MoneyStretch(): JSX.Element {
       longevity = `${(yearsSeasonal - yearsBase).toFixed(1)} yrs`;
     }
 
-    setResults({ savings, breakeven, equiv, longevity });
+    setResults({ savings, breakeven, equiv, longevity, home: baseAnnual, split: seasonalAnnual });
   };
 
-  let line;
+  const box = (id: string, label: string, value: string, set: (v: string) => void, example: string, before?: string, after?: string) => (
+    <Field id={id} label={label} before={before} after={after}>
+      <input id={id} type="text" inputMode="decimal" placeholder={example} value={value} onChange={(e) => set(e.target.value.replace(/[^\d.]/g, ""))} />
+    </Field>
+  );
 
-  if (results?.savings! > 0) {
-    line = (
-      <div className="mt-1">
-        <span>
-          Seasonal living abroad where your currency stretches further reduces
-          your cost of living by approximately {fmt(results?.savings!)} per year
-          under these inputs.
-        </span>
-        <br />
-        <p className="mt-3 italic dark:text-slate-300">
-          This savings boost is called your "Purchasing Power Dividend" — money
-          you gain by earning in a stronger currency, spending part of the year
-          in a lower‑cost country, and actually traveling to capture that
-          advantage.
-        </p>
-      </div>
-    );
-  } else if (results?.savings! < 0) {
-    line = (
-      <p className="mt-1 dark:text-slate-300">
-        Under these inputs, seasonal living increases annual spending by about{" "}
-        {fmt(-results?.savings!)}. Adjust months away, destination costs, or
-        travel assumptions.
-      </p>
-    );
-  } else {
-    line = (
-      <p className="mt-1 dark:text-slate-300">
-        This configuration is cost‑neutral. Small changes in inputs will tilt
-        the result.
-      </p>
-    );
-  }
-
+  const r = results;
   return (
     <>
       <PageHero data={data} />
-      <div className="md:px-10 px-3 text-lg">
-        <div className="min-h-screen dark:bg-dark-800 text-slate-900 dark:text-slate-100">
-          <div className="md:py-10 py-3">
-            <section className="dark:bg-slate-900 rounded-xl shadow-sm dark:shadow-slate-800/30 md:p-6 p-3 mb-6 border dark:border-slate-700">
-              <h2 className="font-semibold mb-4 dark:text-slate-200 text-3xl">
-                Start
-              </h2>
-              <label htmlFor="field-1" className="block  font-bold mb-1 dark:text-slate-300">
-                Home country
-              </label>
-              <select id="field-1"
-                value={region}
-                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                  setRegion(e.target.value as "CA" | "US" | "EU")
-                }
-                className="w-full max-w-xs border rounded-lg px-3 py-2 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-              >
-                <option value="CA">Canada</option>
-                <option value="US">United States</option>
-                <option value="EU">Europe</option>
-              </select>
-            </section>
-
-            <section className=" dark:bg-slate-900 rounded-xl shadow-sm dark:shadow-slate-800/30 md:p-6 p-3 border dark:border-slate-700">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h2 className="font-semibold mb-4 dark:text-slate-200 text-3xl">
-                    Inputs
-                  </h2>
-
-                  <label htmlFor="field-2" className=" font-bold dark:text-slate-300">
-                    Investment portfolio (liquid) — optional
-                  </label>
-                  <input id="field-2"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 400000"
-                    value={portfolio}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setPortfolio(e.target.value)
-                    }
-                  />
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    Used to estimate the "equivalent return" of savings.
-                  </p>
-
-                  <label htmlFor="field-3" className=" font-bold mt-4 block dark:text-slate-300">
-                    Planned withdrawal rate on portfolio (%) — optional
-                  </label>
-                  <input id="field-3"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 4"
-                    value={withdrawal}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setWithdrawal(e.target.value)
-                    }
-                  />
-
-                  <label htmlFor="field-4" className=" font-bold mt-6 block dark:text-slate-300">
-                    Estimated cost of living in your home country (monthly)
-                  </label>
-                  <input id="field-4"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 3800"
-                    value={homeEssentials}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setHomeEssentials(e.target.value)
-                    }
-                  />
-                  <div className="flex gap-2 mt-2">
-                    <Link to="/budget-calculator">
-                      <button className="hover:bg-brand-navy hover:text-text-white border-[1px] border-gray-300  active:scale-95 rounded-button px-4 py-2 transition font-bold text-sm">
-                        Open Budget Calculator
-                      </button>
-                    </Link>
-                    <Link to="/cost-of-living-comparison">
-                      <button className="hover:bg-brand-navy hover:text-text-white border-[1px] border-gray-300  active:scale-95 rounded-button px-4 py-2 transition font-bold text-sm">
-                        Open Cost-of-Living Comparison
-                      </button>
-                    </Link>
-                  </div>
-
-                  <label htmlFor="field-5" className=" font-bold mt-6 block dark:text-slate-300">
-                    Estimated cost of living / budget in your destination
-                    country (monthly)
-                  </label>
-                  <input id="field-5"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 2200"
-                    value={destEssentials}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setDestEssentials(e.target.value)
-                    }
-                  />
-                  <div className="flex gap-2 mt-2">
-                    <Link to="/budget-calculator">
-                      <button className="hover:bg-brand-navy hover:text-text-white border-[1px] border-gray-300  active:scale-95 rounded-button px-4 py-2 transition font-bold text-sm">
-                        Open Budget Calculator
-                      </button>
-                    </Link>
-                    <Link to="/cost-of-living-comparison">
-                      <button className="hover:bg-brand-navy hover:text-text-white border-[1px] border-gray-300  active:scale-95 rounded-button px-4 py-2 transition font-bold text-sm">
-                        Open Cost-of-Living Comparison
-                      </button>
-                    </Link>
-                  </div>
-
-                  <label htmlFor="field-6" className=" font-bold mt-6 block dark:text-slate-300">
-                    Travel + travel insurance + permits/visas (annual total)
-                  </label>
-                  <input id="field-6"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 2400"
-                    value={travelAnnual}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setTravelAnnual(e.target.value)
-                    }
-                  />
-
-                  <label htmlFor="field-7" className=" font-bold mt-4 block dark:text-slate-300">
-                    Months away per year
-                  </label>
-                  <input id="field-7"
-                    className="w-full border rounded-lg px-3 py-2 mt-1 dark:bg-slate-800 dark:border-slate-600 dark:text-white"
-                    placeholder="e.g., 3"
-                    value={monthsAway}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setMonthsAway(e.target.value)
-                    }
-                  />
-
-                  <div className="flex gap-3 mt-6">
-                    <button
-                      onClick={run}
-                      className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold w-full"
-                    >
-                      Calculate Scenario
-                    </button>
-                    <PrintModal title="Money Stretch Calculator Report" />
-                  </div>
-                </div>
-
-                <div>
-                  <h2 className="dark:text-slate-200 text-3xl font-bold mb-5">
-                    Results
-                  </h2>
-
-                  {results && (
-                    <div className="border-l-4 border-teal-600 dark:border-teal-500 bg-teal-50 dark:bg-teal-900/20 p-4 rounded mb-4  leading-6">
-                      <strong className="dark:text-slate-200">
-                        Scenario summary
-                      </strong>
-                      {line}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="border rounded-lg p-4 dark:border-slate-700 dark:bg-slate-800/50">
-                      <p className=" font-bold dark:text-slate-300">
-                        Money you keep each year:
-                      </p>
-                      <p className="font-bold text-lg dark:text-white">
-                        {results ? `${results.savings >= 0 ? "+" : ""}${fmt(results.savings)}` : "—"}
-                      </p>
-                    </div>
-                    <div className="border rounded-lg p-4 dark:border-slate-700 dark:bg-slate-800/50">
-                      <p className=" font-bold dark:text-slate-300">
-                        Months until you come out ahead:
-                      </p>
-                      <p className="font-bold text-lg dark:text-white">
-                        {results ? results.breakeven : "—"}
-                      </p>
-                    </div>
-                    <div className="border rounded-lg p-4 dark:border-slate-700 dark:bg-slate-800/50">
-                      <p className=" font-bold dark:text-slate-300">
-                        What investment return this equals:
-                      </p>
-                      <p className="font-bold text-lg dark:text-white">
-                        {results ? results.equiv : "—"}
-                      </p>
-                    </div>
-                    <div className="border rounded-lg p-4 dark:border-slate-700 dark:bg-slate-800/50">
-                      <p className=" font-bold dark:text-slate-300">
-                        How long your savings could last with this plan:
-                      </p>
-                      <p className="font-bold text-lg dark:text-white">
-                        {results ? `+${results.longevity}` : "—"}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-lg text-slate-500 dark:text-slate-400 mt-3">
-                      Notes: "Equivalent return" shows the annual portfolio
-                      return needed to match these savings. Longevity uses a
-                      simple zero‑real‑return model for intuition, not forecast.
-                    </p>
-                    <div className="flex gap-3 mt-4 w-full">
-                      <Link to="/cost-of-living-comparison" className="w-full">
-                        <button className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold w-full">
-                          Compare Cities
-                        </button>
-                      </Link>
-                      <Link className="w-full" to="/budget-calculator">
-                        <button className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold w-full">
-                          Plan a budget
-                        </button>
-                      </Link>
-                    </div>
-                    <p className="mt-4">
-                      These numbers don’t include health care access, time away from
-                      family, or how much you would enjoy it. Consider those too.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
+      <Calc
+        form={
+          <form onSubmit={(e: FormEvent) => { e.preventDefault(); run(); showResult(); }}>
+            <Group title="At home">
+              <Field id="field-1" label="Home country">
+                <select id="field-1" value={region} onChange={(e) => setRegion(e.target.value as "CA" | "US" | "EU")}>
+                  <option value="CA">Canada</option>
+                  <option value="US">United States</option>
+                  <option value="EU">Europe</option>
+                </select>
+              </Field>
+              {box("field-4", "What you spend each month at home", homeEssentials, setHomeEssentials, "3800", "$")}
+            </Group>
+            <Group title="Away">
+              {box("field-7", "Months away each year", monthsAway, setMonthsAway, "3")}
+              {box("field-5", "What you’d spend each month there", destEssentials, setDestEssentials, "2200", "$")}
+              {box("field-6", "Travel, insurance and visas for the year", travelAnnual, setTravelAnnual, "2400", "$")}
+              <p className="c-note">Not sure? <Link className="s-link" to="/budget-calculator">Plan a budget</Link> or <Link className="s-link" to="/cost-of-living-comparison">compare two cities</Link> first.</p>
+            </Group>
+            <Group title="Your savings" note="Optional. Add these to see how much longer they could last.">
+              {box("field-2", "Investments you can draw on", portfolio, setPortfolio, "400000", "$")}
+              {box("field-3", "Share you take out each year", withdrawal, setWithdrawal, "4", undefined, "%")}
+            </Group>
+            <button type="submit" className="s-btn s-btn-main b-wide">Show my result</button>
+          </form>
+        }
+        result={
+          !r ? (
+            <Verdict title="Compare a year at home with a year split in two">Fill in the boxes and we’ll show what each would cost you.</Verdict>
+          ) : (
+            <>
+              <Verdict good={r.savings === 0 ? undefined : r.savings > 0} title={r.savings > 0 ? <>You could keep about <strong>${fmt(r.savings)}</strong> a year</> : r.savings < 0 ? <>This plan costs about <strong>${fmt(-r.savings)}</strong> more a year</> : "Both choices cost the same"}>
+                {r.savings > 0
+                  ? "That is what’s left after travel, insurance and visas."
+                  : r.savings < 0
+                    ? "Try more months away, a less expensive place or lower travel costs."
+                    : "A small change in any box will tip it one way or the other."}
+              </Verdict>
+              <h3 className="c-h3">What a year would cost</h3>
+              <Bars items={[
+                { label: "All year at home", value: r.home, tone: "is-navy" },
+                { label: "Part of the year away", value: r.split, tone: "is-sea" },
+              ]} />
+              <Stats items={[
+                ["Money you keep each year", `${r.savings >= 0 ? "+" : "−"}$${fmt(Math.abs(r.savings))}`],
+                ["Months away until you come out ahead", r.breakeven],
+                ["Investment return this equals", r.equiv, "on the savings you entered"],
+                ["Extra years your savings could last", r.longevity === "—" ? "—" : `+${r.longevity}`, "a simple estimate, not a forecast"],
+              ]} />
+              <p className="c-line">These numbers leave out health care access, time away from family and how much you’d enjoy it. Think about those too.</p>
+              <TalkLink />
+              <div className="c-tools"><PrintModal title="Money Stretch Calculator Report" /></div>
+            </>
+          )
+        }
+      />
     </>
   );
 }

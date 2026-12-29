@@ -24,7 +24,7 @@ export default function PersonaPicker() {
         </ul>
         <p className="s-note">Example situations with illustrative pictures.</p>
         <div className="s-row">
-          <a className="s-btn s-btn-dark" href="#start">Build my own plan</a>
+          <Link className="s-btn s-btn-main" to="/#start">Find my first step</Link>
           <Link className="s-link" to="/personas">Read all eight</Link>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import BudgetPieChart from "./BudgetPieChart";
 import BudgetCalulcationCard from "../BudgetCalulcationCard";
 import Stepper from "../Stepper";
 import { assets } from "../../../../../assets/assets";
@@ -9,9 +8,9 @@ import { previousStep } from "../../../../../redux/features/stepperSlice/stepper
 import PageHero from "../../../../../components/UI/PageHero";
 import { PrintModal } from "../../../../../components/UI/PrintModal";
 const data = {
-  title: "Budget calculator/cash flow calculator",
+  title: "Your budget",
   description:
-    "This calculator aids in managing personal finances by tracking income and expenses. It helps you allocate your funds wisely and ensure you’re living within your means while saving for future goals.",
+    "Here is what comes in, what goes out and what is left.",
   image: assets.budget,
 };
 
@@ -23,29 +22,20 @@ export default function BCSummary() {
     navigate(-1);
   };
   useEffect(() => {
-    window.scrollTo({ top: 200, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
     <div>
       <PageHero data={data} />
-      <section className="md:mx-[5rem] mx-[1rem] md:my-5 my-2">
-        <Stepper steps={[1, 2, 3, 4, 5, 6, 7, 8]} />
-        <div>
-          <h3 className="text-2xl font-bold my-5">Budget Overview</h3>
-          <div className="grid md:grid-cols-2 gap-8">
-            <BudgetPieChart />
-            <BudgetCalulcationCard />
+      <div className="c-under"><Stepper steps={[1, 2, 3, 4, 5, 6, 7, 8]} /></div>
+      <section className="c-calc is-one" aria-label="Your result">
+        <div className="c-result">
+          <BudgetCalulcationCard />
+          <div className="c-tools">
+            <button type="button" className="s-btn s-btn-line" onClick={handleBack}>Back</button>
+            <PrintModal title="Budget Calculator Report" />
           </div>
-        </div>
-        <div className="flex items-center gap-5 mt-5">
-          <button
-          onClick={handleBack}
-           className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold w-full"
-        >
-          Back
-        </button>
-        <PrintModal title="Budget Calculator Report"/>
         </div>
       </section>
     </div>

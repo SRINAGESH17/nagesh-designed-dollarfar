@@ -1,3 +1,4 @@
+import { Verdict } from "../../../../site/calc";
 import { useGetCityIndicesQuery } from "../../../../redux/features/APIEndpoints/numbioApi/numbioApi";
 
 /**
@@ -15,98 +16,6 @@ const getIndexDiff = (
   return Number(indexDifference?.toFixed(2));
 };
 
-/**
- * Format percentage for display
- */
-const formatPercentage = (value: number): string => {
-  const absValue = Math.abs(value).toFixed(1);
-  return `${value >= 0 ? "+" : "-"}${absValue}%`;
-};
-
-/**
- * Check if data is available for a specific index
- */
-const isDataAvailable = (value: number | undefined): boolean => {
-  return value !== undefined && value !== null && !isNaN(value);
-};
-
-interface IndexCardProps {
-  title: string;
-  city1Value: number | undefined;
-  city2Value: number | undefined;
-  toCityName: string;
-}
-
-const IndexCard: React.FC<IndexCardProps> = ({
-  title,
-  city1Value,
-  city2Value,
-  toCityName,
-}) => {
-  const hasData = isDataAvailable(city1Value) && isDataAvailable(city2Value);
-  const diff = hasData ? getIndexDiff(city1Value, city2Value) : 0;
-  const isDestinationCheaper = hasData && diff < 0;
-
-  const textColorClass = hasData
-    ? isDestinationCheaper
-      ? "text-green-800 dark:text-green-400"
-      : "text-red-700 dark:text-red-400"
-    : "text-gray-600 dark:text-gray-500";
-
-  return (
-    <div
-      className="bg-white dark:bg-gray-800 border border-[#e0e8f0] dark:border-gray-700 rounded-xl p-[14px_14px_12px] shadow-[0_2px_8px_rgba(18,48,74,0.06)] dark:shadow-gray-900/30"
-      style={{ borderTop: "4px solid #1ca8a8" }}
-    >
-      <h5 className="text-[0.80rem] font-bold text-[#5b6b7a] dark:text-gray-400 uppercase tracking-wide">
-        {title}
-      </h5>
-
-      {!hasData ? (
-        // Show "Data not available" message
-        <div className="py-1">
-          <div className="text-[0.75rem] font-medium text-gray-600 dark:text-gray-400 flex items-center gap-1">
-            <span>⚠️</span> Data unavailable
-          </div>
-        </div>
-      ) : (
-        // Show percentage difference
-        <div className={`text-[1.4rem] font-extrabold py-1 ${textColorClass}`}>
-          {formatPercentage(diff)}
-        </div>
-      )}
-
-      <div className="text-[0.80rem] font-semibold text-[#5b6b7a] dark:text-gray-400">
-        in {toCityName.split(",")[0]}
-      </div>
-    </div>
-  );
-};
-
-function IndicesCardsSkeleton() {
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <div
-          key={i}
-          className="bg-white dark:bg-gray-800 border border-[#e0e8f0] dark:border-gray-700 rounded-xl p-[14px_14px_12px] shadow-[0_2px_8px_rgba(18,48,74,0.06)] dark:shadow-gray-900/30 animate-pulse"
-          style={{ borderTop: "4px solid #1ca8a8" }}
-        >
-          <div className="text-[0.6rem] font-bold text-[#5b6b7a] dark:text-gray-400 uppercase tracking-wide">
-            <div className="h-3 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
-          </div>
-          <div className="text-[1.4rem] font-extrabold leading-tight mt-1">
-            <div className="h-7 w-16 bg-gray-200 dark:bg-gray-700 rounded"></div>
-          </div>
-          <div className="text-[0.6rem] font-semibold text-[#5b6b7a] dark:text-gray-400 mt-1">
-            <div className="h-3 w-20 bg-gray-200 dark:bg-gray-700 rounded"></div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function IndicesCards({
   fromCity,
   toCity,
@@ -123,7 +32,7 @@ export default function IndicesCards({
 
 
   if (city1IndicesLoading || city2IndicesLoading) {
-    return <IndicesCardsSkeleton />;
+    return <Verdict title="Comparing prices…" />;
   }
 
   // Extract values with proper fallback for missing data
@@ -154,42 +63,39 @@ export default function IndicesCards({
     city2: city2Indices?.groceries_index,
   };
 
+  const rows = [
+    { label: "Everyday costs without rent", ...costOfLivingExclRent },
+    { label: "Everyday costs with rent", ...costOfLivingInclRent },
+    { label: "Rent", ...rentPrices },
+    { label: "Eating out", ...restaurantPrices },
+    { label: "Groceries", ...groceriesPrices },
+  ].map((r) => ({ label: r.label, diff: r.city1 && r.city2 ? getIndexDiff(r.city1, r.city2) : null }));
+  const main = rows[1].diff ?? rows[0].diff;
+  const from = fromCity.split(",")[0];
+  const to = toCity.split(",")[0];
+  const top = Math.max(...rows.map((r) => Math.abs(r.diff ?? 0)), 1);
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
-      <IndexCard
-        title="Cost of Living (excluding rent)"
-        city1Value={costOfLivingExclRent.city1}
-        city2Value={costOfLivingExclRent.city2}
-        toCityName={toCity}
-      />
-
-      <IndexCard
-        title="Cost of Living (including rent)"
-        city1Value={costOfLivingInclRent.city1}
-        city2Value={costOfLivingInclRent.city2}
-        toCityName={toCity}
-      />
-
-      <IndexCard
-        title="Rent Prices"
-        city1Value={rentPrices.city1}
-        city2Value={rentPrices.city2}
-        toCityName={toCity}
-      />
-
-      <IndexCard
-        title="Restaurant Prices"
-        city1Value={restaurantPrices.city1}
-        city2Value={restaurantPrices.city2}
-        toCityName={toCity}
-      />
-
-      <IndexCard
-        title="Groceries"
-        city1Value={groceriesPrices.city1}
-        city2Value={groceriesPrices.city2}
-        toCityName={toCity}
-      />
-    </div>
+    <>
+      <Verdict
+        good={main === null || Math.abs(main) < 0.5 ? undefined : main < 0}
+        title={main === null ? <>{from} and {to}, item by item</> : Math.abs(main) < 0.5 ? <>{to} costs about the same as {from}</> : <>{to} costs about <strong>{Math.abs(main).toFixed(0)}%</strong> {main < 0 ? "less" : "more"} than {from}</>}
+      >
+        {main === null ? "We don’t have overall figures for this pair, but you can compare the prices below." : rows[1].diff !== null ? "That is for everyday costs with rent." : "That is for everyday costs, without rent."}
+      </Verdict>
+      <ul className="c-diff" aria-label={`Prices in ${to} compared with ${from}`}>
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span>{r.label}</span>
+            {r.diff === null ? <em>No data</em> : (
+              <>
+                <i aria-hidden="true"><b className={r.diff < 0 ? "is-less" : "is-more"} style={{ width: `${(Math.abs(r.diff) / top) * 50}%` }} /></i>
+                <strong>{r.diff > 0 ? "+" : r.diff < 0 ? "−" : ""}{Math.abs(r.diff).toFixed(1)}%</strong>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

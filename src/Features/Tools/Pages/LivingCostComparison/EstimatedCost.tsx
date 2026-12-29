@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Stats } from "../../../../site/calc";
 import { useAppSelector } from "../../../../redux/hooks";
 import { useGetEstimatedCostQuery } from "../../../../redux/features/APIEndpoints/numbioApi/numbioApi";
 import { getCurrencySymbol } from "../../../../utils/getCurrencySymbol";
@@ -25,29 +26,6 @@ export interface EstimatedCostData {
 export interface EstimatedCostItem {
   estimate: number;
   category: string;
-}
-
-function EstimatedCostSkeleton() {
-  return (
-    <>
-      <section className="border-[1px] border-gray-300 dark:border-darkModeBorderColor rounded-lg p-5 mb-5 bg-[#FBFBF8] inline-block dark:bg-darkModeBgColor dark:text-darkModeNormalTextColor animate-pulse md:w-[70%] w-full">
-        <div className="mb-4">
-          <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
-        </div>
-
-        <ul className="list-disc ml-8 space-y-[0.5rem] mt-3">
-          <li className="flex flex-col gap-2">
-            <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
-            <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-4/5"></div>
-          </li>
-          <li className="flex flex-col gap-2">
-            <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
-            <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
-          </li>
-        </ul>
-      </section>
-    </>
-  );
 }
 
 export default function EstimatedCost() {
@@ -84,64 +62,24 @@ export default function EstimatedCost() {
   );
 
   if (estimatedCostLoadingMultiplePerson || estimatedCostLoadingSinglePerson) {
-    return <EstimatedCostSkeleton />;
+    return <p className="c-line">Working out a monthly estimate…</p>;
   }
 
+  const family = estimatedCostData?.overall_estimate;
+  const single = estimatedCostDataSinglePerson?.overall_estimate;
+  if (estimatedCostData?.error || typeof family !== "number" || typeof single !== "number") {
+    return <p className="c-line">{estimatedCostData?.error ?? "A monthly estimate is not available for this city right now."}</p>;
+  }
+  const money = (n: number) => `${homeCurrencyCode ? getCurrencySymbol(homeCurrencyCode) : ""} ${numberWithCommas(Number(n.toFixed(2)))}`;
+  const size = { "5": "Family of five", "4": "Family of four", "3": "Family of three", "2": "Two people" }[String(members)] ?? "One person";
   return (
     <>
-      {estimatedCostData?.error || typeof estimatedCostData?.overall_estimate !== "number" || typeof estimatedCostDataSinglePerson?.overall_estimate !== "number" ? (
-        <p className="text-red-700 p-3 border-[1px] mb-4">
-          {estimatedCostData?.error ?? "A monthly estimate is not available for this city right now."}
-        </p>
-      ) : (
-        <section className="border-[1px] border-gray-300 dark:border-darkModeBorderColor rounded-lg md:p-5 p-2 mb-5 inline-block dark:bg-darkModeBgColor dark:text-darkModeNormalTextColor w-full">
-          <p className="text-lg">
-            <span className="font-semibold">Summary</span> of cost of living in{" "}
-            <b>{selectedCityName2}</b>:
-          </p>
-
-          <ul className="list-disc ml-8 space-y-3 mt-3">
-            <li>
-              A family of{" "}
-              {members == "5"
-                ? "five"
-                : members == "4"
-                  ? "four"
-                  : members == "3"
-                    ? "three"
-                    : members == "2"
-                      ? "two"
-                      : "single person"}{" "}
-              estimated monthly costs are
-              <span className="ml-1 font-semibold">
-                {homeCurrencyCode && getCurrencySymbol(homeCurrencyCode)}{" "}
-                {numberWithCommas(
-                  Number(estimatedCostData?.overall_estimate?.toFixed(2)),
-                )}
-              </span>{" "}
-              {isRent == "true" ? "with" : "without"} rent
-              <Link
-                to="/cost-of-living-comparison/estimated-cost-calculator"
-                className="ml-1 text-blue-700 hover:underline"
-              >
-                (using our estimator based on family size).
-              </Link>
-            </li>
-            <li>
-              A single person estimated monthly costs are{" "}
-              <span className="mr-1 font-semibold">
-                {homeCurrencyCode && getCurrencySymbol(homeCurrencyCode)}{" "}
-                {numberWithCommas(
-                  Number(
-                    estimatedCostDataSinglePerson?.overall_estimate?.toFixed(2),
-                  ),
-                )}
-              </span>
-              without rent.
-            </li>
-          </ul>
-        </section>
-      )}
+      <h3 className="c-h3">A month in {selectedCityName2.split(",")[0]}</h3>
+      <Stats items={[
+        ["One person", money(single), "without rent"],
+        [size, money(family), isRent == "true" ? "with rent" : "without rent"],
+      ]} />
+      <p className="c-line"><Link className="s-link" to="/cost-of-living-comparison/estimated-cost-calculator">Estimate it for your own household</Link></p>
     </>
   );
 }

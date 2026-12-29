@@ -40,8 +40,8 @@ export default {
        TYPOGRAPHY SYSTEM
        ===================================== */
       fontFamily: {
-        sans: ["Geist", "system-ui", "sans-serif"],
-        heading: ["Geist", "system-ui", "sans-serif"],
+        sans: ["Figtree", "system-ui", "sans-serif"],
+        heading: ["Figtree", "system-ui", "sans-serif"],
       },
       fontSize: {
         xs: ["0.75rem", { lineHeight: "1rem" }],

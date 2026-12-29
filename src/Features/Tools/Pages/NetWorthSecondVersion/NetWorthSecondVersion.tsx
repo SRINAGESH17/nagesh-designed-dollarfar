@@ -1,11 +1,12 @@
-import { useState, useCallback, useMemo, useEffect } from "react";
-import { NetWorthChart } from "./NetWorthChart";
+import { Fragment, useState, useCallback, useMemo, useEffect } from "react";
 import NWDescription from "./NWDescription";
 import { assets } from "../../../../assets/assets";
 import PageHero from "../../../../components/UI/PageHero";
-import { numberWithCommas } from "../../../../utils/numberWithCommas";
+import { X } from "lucide-react";
 import { PrintModal } from "../../../../components/UI/PrintModal";
 import useTitle from "../../../../hooks/useTitle";
+import { Bars, Calc, dollars, Fold, TalkLink, Verdict } from "../../../../site/calc";
+
 const data = {
   title: "Net Worth Calculator",
   description:
@@ -27,7 +28,6 @@ interface FinancialCategory {
   fields: FinancialField[];
 }
 
-type FinancialType = "assets" | "liabilities";
 
 export default function NetWorthSecondVersion() {
   useTitle("Dollarfar | Net Worth Calculator");
@@ -565,7 +565,7 @@ export default function NetWorthSecondVersion() {
     return netWorth;
   }, [assets, liabilities]);
 
-  // Financial Field Input Component - FIXED: Proper memoization and stable props
+  // One box, with its own remove button
   const FinancialFieldInput = ({
     field,
     categoryId,
@@ -574,43 +574,19 @@ export default function NetWorthSecondVersion() {
   }: {
     field: FinancialField;
     categoryId: string;
-    type: FinancialType;
     onFieldChange: (categoryId: string, fieldId: string, value: string) => void;
     onDelete: (categoryId: string, fieldId: string) => void;
   }) => {
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      onFieldChange(categoryId, field.id, e.target.value);
-    };
-
-    const handleDelete = () => {
-      onDelete(categoryId, field.id);
-    };
-
+    const id = `${categoryId}-${field.id}`.replace(/\s/g, "");
     return (
-      <div className="flex items-center gap-2">
-        <div className="flex-1">
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
-            {field.label}
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <input
-              type="number"
-              value={field.value}
-              onChange={handleChange}
-              onWheel={(e: React.WheelEvent<HTMLInputElement>) =>
-                e.currentTarget.blur()
-              }
-              className="flex-1 rounded-md p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:border-blue-400 dark:focus:ring-blue-400"
-              placeholder="Enter amount"
-            />
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="px-4 py-3 bg-red-100 dark:bg-red-900/30 dark:text-red-300 text-red-700 hover:bg-red-200 dark:hover:bg-red-900/50 rounded-md transition-colors"
-            >
-              Delete
-            </button>
-          </div>
+      <div className="c-field">
+        <div className="c-label">
+          <label htmlFor={id}>{field.label}</label>
+          <button type="button" aria-label={`Remove ${field.label}`} onClick={() => onDelete(categoryId, field.id)}><X size={18} aria-hidden="true" /></button>
+        </div>
+        <div className="c-box">
+          <span aria-hidden="true">$</span>
+          <input id={id} type="number" inputMode="decimal" value={field.value} placeholder="0" onChange={(e) => onFieldChange(categoryId, field.id, e.target.value)} onWheel={(e) => e.currentTarget.blur()} />
         </div>
       </div>
     );
@@ -627,8 +603,6 @@ export default function NetWorthSecondVersion() {
       setNewItem,
       newCategoryName,
       setNewCategoryName,
-      type,
-      totalColor,
     }: {
       title: string;
       data: FinancialCategory[];
@@ -640,165 +614,45 @@ export default function NetWorthSecondVersion() {
       >;
       newCategoryName: string;
       setNewCategoryName: React.Dispatch<React.SetStateAction<string>>;
-      type: FinancialType;
-      totalColor: string;
     }) => {
       const total = useMemo(() => calculateTotal(data), [data, calculateTotal]);
 
       return (
-        <section className="rounded-md md:p-5 bg-surface-card dark:bg-slate-900 dark:border dark:border-gray-700">
-          <div className="flex justify-between md:items-center md:flex-row flex-col mb-6 md:hidden">
-            <h2 className="font-bold text-2xl dark:text-white">{title}</h2>
-            <div
-              className={`text-lg font-semibold ${totalColor} dark:${totalColor === "text-green-800" ? "text-green-800" : "text-red-700"}`}
-            >
-              Total: ${total}
-            </div>
-          </div>
-
-          {/* Categories */}
-          <div className="space-y-8">
-            {data.map((category) => (
-              <div
-                key={category.id}
-                className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 dark:bg-gray-800/50"
-              >
-                {/* Category Header with Total */}
-                <div className="flex justify-between items-center flex-wrap md:mb-5 mb-8">
-                  <div className="flex items-center gap-2">
-                    <h2 className="font-bold text-lg text-gray-800 dark:text-gray-200">
-                      {category.category}
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        deleteCategory(
-                          data,
-                          setData,
-                          category.id,
-                          defaultCategories,
-                        )
-                      }
-                      className="text-sm text-red-700 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
-                      title="Delete Category"
-                    >
-                      ✕
-                    </button>
-                  </div>
-
-                  {/* Category Total Input Field */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Total:
-                    </span>
-                    <input
-                      type="number"
-                      value={category.total}
-                      onChange={(e) =>
-                        handleCategoryTotalChange(
-                          setData,
-                          category.id,
-                          e.target.value,
-                        )
-                      }
-                      onWheel={(e: React.WheelEvent<HTMLInputElement>) =>
-                        e.currentTarget.blur()
-                      }
-                      className="w-32 px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded text-right font-semibold"
-                      placeholder="0.00"
+        <div className="c-side">
+          <h2>{title} <span>{dollars(total)}</span></h2>
+          {data.map((category, n) => (
+            <Fold key={category.id} open={n === 0} title={category.category} side={parseFloat(category.total) ? dollars(parseFloat(category.total)) : undefined}>
+              <div className="c-fields">
+                {category.fields.map((field) => (
+                  <Fragment key={field.id}>
+                    {field.id === "TraditionalIRA&RothIRA" && <h3>U.S. accounts and plans</h3>}
+                    <FinancialFieldInput
+                      field={field}
+                      categoryId={category.id}
+                      onFieldChange={(catId, fieldId, value) => handleFieldChange(setData, catId, fieldId, value)}
+                      onDelete={(catId, fieldId) => deleteField(setData, catId, fieldId)}
                     />
-                  </div>
-                </div>
-
-                {/* Fields in Category */}
-                <div className="md:space-y-5 space-y-8">
-                  {category.fields.map((field) => {
-                    return (
-                      <>
-                        {field.id === "TraditionalIRA&RothIRA" && (
-                          <h3 className="font-bold pt-5 dark:text-white">
-                            U.S. Accounts & Plans
-                          </h3>
-                        )}
-                        <FinancialFieldInput
-                          key={field.id}
-                          field={field}
-                          categoryId={category.id}
-                          type={type}
-                          onFieldChange={(catId, fieldId, value) =>
-                            handleFieldChange(setData, catId, fieldId, value)
-                          }
-                          onDelete={(catId, fieldId) =>
-                            deleteField(setData, catId, fieldId)
-                          }
-                        />
-                      </>
-                    );
-                  })}
-                </div>
-
-                {/* Add New Field to This Category */}
-                <div className="md:mt-5 mt-8 pt-3 border-t border-gray-200 dark:border-gray-700">
-                  <div className="flex flex-wrap gap-2">
-                    <input
-                      type="text"
-                      value={newItem.label}
-                      onChange={(e) =>
-                        setNewItem({ ...newItem, label: e.target.value })
-                      }
-                      onWheel={(e: React.WheelEvent<HTMLInputElement>) =>
-                        e.currentTarget.blur()
-                      }
-                      placeholder={`Add new field to ${category.category}`}
-                      className="flex-1 rounded-md p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        addFieldToCategory(setData, category.id, newItem, () =>
-                          setNewItem({
-                            label: "",
-                            category: "Other " + title,
-                          }),
-                        );
-                      }}
-                      className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold"
-                    >
-                      Add Field
-                    </button>
-                  </div>
+                  </Fragment>
+                ))}
+              </div>
+              <div className="c-total">
+                <label htmlFor={`total-${category.id}`}>Total. Type here if you only know the total.</label>
+                <div className="c-box"><span aria-hidden="true">$</span>
+                  <input id={`total-${category.id}`} type="number" inputMode="decimal" placeholder="0" value={category.total} onChange={(e) => handleCategoryTotalChange(setData, category.id, e.target.value)} onWheel={(e) => e.currentTarget.blur()} />
                 </div>
               </div>
-            ))}
+              <div className="c-add">
+                <input type="text" aria-label={`Name of something else in ${category.category}`} placeholder="Something else" value={newItem.label} onChange={(e) => setNewItem({ ...newItem, label: e.target.value })} />
+                <button type="button" onClick={() => addFieldToCategory(setData, category.id, newItem, () => setNewItem({ label: "", category: "Other " + title }))}>Add</button>
+                {!defaultCategories.includes(category.category) && <button type="button" className="is-plain" onClick={() => deleteCategory(data, setData, category.id, defaultCategories)}>Remove group</button>}
+              </div>
+            </Fold>
+          ))}
+          <div className="c-add">
+            <input type="text" aria-label={`Name of a new group in ${title}`} placeholder="New group" value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} />
+            <button type="button" onClick={() => addNewCategory(setData, newCategoryName, () => setNewCategoryName(""))}>Add group</button>
           </div>
-
-          {/* Add New Category */}
-          <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-            <h3 className="font-bold text-lg mb-3 dark:text-white">
-              Add New Category
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              <input
-                type="text"
-                value={newCategoryName}
-                onChange={(e) => setNewCategoryName(e.target.value)}
-                placeholder="Enter category name"
-                className="flex-1 rounded-md p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  addNewCategory(setData, newCategoryName, () =>
-                    setNewCategoryName(""),
-                  );
-                }}
-                className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold"
-              >
-                Add Category
-              </button>
-            </div>
-          </div>
-        </section>
+        </div>
       );
     },
     [
@@ -813,104 +667,39 @@ export default function NetWorthSecondVersion() {
     ],
   );
 
+  const own = calculateTotal(assets);
+  const owe = calculateTotal(liabilities);
+  const worth = calculateNetWorth();
+  const group = (list: FinancialCategory[]) => list.filter((c) => parseFloat(c.total)).map((c) => ({ label: c.category, value: parseFloat(c.total) }));
+
   return (
     <>
       <PageHero data={data} />
-      <div className="w-full mx-auto md:p-5 p-2 shadow-lg mb-10 dark:shadow-gray-800/30 border-[1px] rounded-xl mt-5 border-[#EAECF0] dark:border-darkModeBorderColor">
-        {/* Net Worth Summary */}
-        <div className="sticky w-full top-24 z-0 grid grid-cols-2 gap-8">
-          <div className="flex md:flex-row flex-col w-full justify-between md:items-center p-5 bg-surface-card dark:bg-slate-900 dark:border dark:border-gray-700">
-            <h2 className="font-bold text-2xl dark:text-white">Assets</h2>
-            <div
-              className={`text-lg font-semibold text-green-800 dark:text-green-400`}
-            >
-              Total: ${numberWithCommas(calculateTotal(assets))}
-            </div>
-          </div>
-
-          <div className="flex md:flex-row flex-col w-full justify-between md:items-center p-5 bg-surface-card dark:bg-slate-900 dark:border dark:border-gray-700">
-            <h2 className="font-bold text-2xl dark:text-white">Liabilities</h2>
-            <div
-              className={`text-lg font-semibold text-red-700 dark:text-red-400`}
-            >
-              Total: ${numberWithCommas(calculateTotal(liabilities))}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Assets Section */}
-          <FinancialCategorySection
-            title="Assets"
-            data={assets}
-            setData={setAssets}
-            defaultCategories={defaultAssetCategories}
-            newItem={newAsset}
-            setNewItem={setNewAsset}
-            newCategoryName={newAssetCategory}
-            setNewCategoryName={setNewAssetCategory}
-            type="assets"
-            totalColor="text-green-800"
-          />
-
-          {/* Liabilities Section */}
-          <FinancialCategorySection
-            title="Liabilities"
-            data={liabilities}
-            setData={setLiabilities}
-            defaultCategories={defaultLiabilityCategories}
-            newItem={newLiability}
-            setNewItem={setNewLiability}
-            newCategoryName={newLiabilityCategory}
-            setNewCategoryName={setNewLiabilityCategory}
-            type="liabilities"
-            totalColor="text-red-700"
-          />
-        </div>
-
-        {/* Result Card  */}
-        <div className="grid md:grid-cols-2 gap-8 mt-10">
-          <NetWorthChart
-            assets={assets}
-            liabilities={liabilities}
-            netWorth={calculateNetWorth()}
-          />
-          <div className="w-full">
-            <div className="bg-surface-card dark:bg-slate-900 rounded-lg border-[1px] border-gray-300 dark:border-gray-700 shadow-md p-[1.5rem] font-bold">
-              <div className="md:text-[1.25rem] text-[1rem] flex items-center justify-between dark:text-white">
-                <p>Assets</p>
-                <p>{numberWithCommas(calculateTotal(assets))}</p>
-              </div>
-              <div className="border-b-[1px] border-b-gray-300 dark:border-b-gray-700 my-[1.5rem]"></div>
-              <div className="md:text-[1.25rem] text-[1rem] flex items-center justify-between mb-[1.6rem] dark:text-white">
-                <p>Liabilities</p>
-                <p>{numberWithCommas(calculateTotal(liabilities))}</p>
-              </div>
-              <div
-                className={`md:text-[1.25rem] text-[1rem] flex items-center justify-between py-[0.6rem] rounded-[10px] ${calculateTotal(liabilities) > calculateTotal(assets) ? "text-red-700 dark:text-red-400" : "text-green-800 dark:text-green-400"}`}
-              >
-                <p>Net Worth</p>
-                <p>{numberWithCommas(calculateNetWorth())}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-[20px] dark:text-gray-300">
-          "Based on the information provided, your total assets are{" "}
-          <strong>{numberWithCommas(calculateTotal(assets))}</strong>, and your
-          total liabilities are{" "}
-          <strong>{numberWithCommas(calculateTotal(liabilities))}</strong>. This
-          gives you a net worth of{" "}
-          <strong>{numberWithCommas(calculateNetWorth())}</strong>."
-        </p>
-
-        <div className="mt-5">
-          <PrintModal title="Net Worth Calculator Report" />
-        </div>
-
-        <NWDescription />
-      </div>
+      <Calc
+        form={
+          <>
+            <FinancialCategorySection title="What you own" data={assets} setData={setAssets} defaultCategories={defaultAssetCategories} newItem={newAsset} setNewItem={setNewAsset} newCategoryName={newAssetCategory} setNewCategoryName={setNewAssetCategory} />
+            <FinancialCategorySection title="What you owe" data={liabilities} setData={setLiabilities} defaultCategories={defaultLiabilityCategories} newItem={newLiability} setNewItem={setNewLiability} newCategoryName={newLiabilityCategory} setNewCategoryName={setNewLiabilityCategory} />
+          </>
+        }
+        result={
+          own || owe ? (
+            <>
+              <Verdict good={worth === 0 ? undefined : worth > 0} title={<>Your net worth is <strong>{dollars(worth)}</strong></>}>
+                {worth >= 0 ? "That is what would be left if you sold everything you listed and paid off every debt." : "You owe more than you own right now. Knowing the number is the first step to changing it."}
+              </Verdict>
+              <Bars items={[{ label: "What you own", value: own, tone: "is-sea" }, { label: "What you owe", value: owe, tone: "is-sun" }]} />
+              {group(assets).length > 1 && <><h3 className="c-h3">Where it is</h3><Bars items={group(assets).map((g) => ({ ...g, tone: "is-sea" }))} /></>}
+              {group(liabilities).length > 1 && <><h3 className="c-h3">Where you owe it</h3><Bars items={group(liabilities).map((g) => ({ ...g, tone: "is-sun" }))} /></>}
+              <TalkLink />
+              <div className="c-tools"><PrintModal title="Net Worth Calculator Report" /></div>
+            </>
+          ) : (
+            <Verdict title="Your net worth appears here">It updates as you type. Rough figures are fine, and you can skip anything you don’t have.</Verdict>
+          )
+        }
+      />
+      <div className="c-under"><Fold title="How net worth works" className="c-read"><NWDescription /></Fold></div>
     </>
   );
 }

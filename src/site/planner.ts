@@ -3,16 +3,16 @@ export type Answers = { stage?: string; worry?: string; home?: string; away?: st
 export type Question = { key: keyof Answers; ask: string; options: { value: string; label: string }[] };
 
 export const QUESTIONS: Question[] = [
-  { key: "stage", ask: "Where are you on the way to retirement?", options: [
-    { value: "far", label: "More than 10 years away" },
-    { value: "near", label: "Within 10 years" },
-    { value: "retired", label: "Already retired" },
-  ] },
-  { key: "worry", ask: "What worries you most?", options: [
+  { key: "worry", ask: "What worries you most about retirement?", options: [
     { value: "last", label: "Running out of money" },
     { value: "bills", label: "Paying my monthly bills" },
     { value: "prices", label: "Living costs where I am now" },
     { value: "unsure", label: "I don’t know where I stand" },
+  ] },
+  { key: "stage", ask: "Where are you on the way to retirement?", options: [
+    { value: "far", label: "More than 10 years away" },
+    { value: "near", label: "Within 10 years" },
+    { value: "retired", label: "Already retired" },
   ] },
   { key: "home", ask: "Do you own your home?", options: [
     { value: "yes", label: "Yes, or partly" },
@@ -36,6 +36,14 @@ const REASONS: Record<string, (a: Answers) => string> = {
   "/equity-access-comparison": () => "You own a home, so compare two ways it could provide income.",
   "/money-stretch": () => "Test what a few months away each year would save after travel.",
   "/net-worth-calculator": () => "List what you own and owe to find your starting point.",
+};
+
+/** Puts the visitor's worry into words before suggesting anything. */
+export const POINTS: Record<string, [string, string]> = {
+  last: ["You need to know how long your money lasts", "The worry usually comes from not having a number. Once you see an age, you can test what moves it."],
+  bills: ["You need to see where each month goes", "A gap that looks small each month adds up over 20 years or more. A budget shows its size."],
+  prices: ["Where you live may be the biggest cost", "Rent, food and utilities rise with prices around you. Comparing places shows how much is down to location."],
+  unsure: ["You need a starting point", "You can’t plan from a guess. List what you own and owe once, and the rest gets easier."],
 };
 
 export function makePlan(a: Answers) {

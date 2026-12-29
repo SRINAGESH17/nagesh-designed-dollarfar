@@ -3,9 +3,11 @@ import { Outlet, useLocation } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../site/site.css";
+import "../site/guide.css";
 import SiteHeader from "../site/SiteHeader";
 import SiteFooter from "../site/SiteFooter";
 import ConsentBanner from "../site/ConsentBanner";
+import AskDollarFar from "../site/AskDollarFar";
 import ToolNext from "../site/ToolNext";
 import useSeo from "../site/useSeo";
 import { SEO } from "../site/seo";
@@ -13,7 +15,7 @@ import { SEO } from "../site/seo";
 const area = (path: string) => (path.startsWith("/budget-calculator") ? "/budget-calculator" : path);
 
 export default function MainLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const path = pathname.replace(/(.)\/$/, "$1");
   const page = SEO[path] ?? SEO[area(path)];
   const content = useRef<HTMLElement>(null);
@@ -38,6 +40,18 @@ export default function MainLayout() {
     content.current?.focus({ preventScroll: true });
   }, [path]);
 
+  // Links such as /human-guidance#book: wait for the page, then go to the part named.
+  useEffect(() => {
+    if (!hash) return;
+    let tries = 0;
+    const find = setInterval(() => {
+      const part = document.getElementById(hash.slice(1));
+      if (part) part.scrollIntoView();
+      if (part || ++tries > 40) clearInterval(find);
+    }, 50);
+    return () => clearInterval(find);
+  }, [hash, key]);
+
   return (
     <div id="report" className="s-site">
       <a className="s-skip" href="#content">Skip to main content</a>
@@ -49,6 +63,7 @@ export default function MainLayout() {
         <ToolNext />
       </main>
       <SiteFooter />
+      <AskDollarFar />
       <ConsentBanner />
       <ToastContainer />
     </div>

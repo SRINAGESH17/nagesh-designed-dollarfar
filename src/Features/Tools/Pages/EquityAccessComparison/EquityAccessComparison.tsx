@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "react-toastify";
 import { assets } from "../../../../assets/assets";
 import useTitle from "../../../../hooks/useTitle";
 import PageHero from "../../../../components/UI/PageHero";
-import RedStar from "../../../../components/UI/RedStar";
 import { PrintModal } from "../../../../components/UI/PrintModal";
+import { Calc, Field, Group, showResult, TalkLink, Verdict } from "../../../../site/calc";
 
 const data = {
   title: "Home-Equity Access Tool",
@@ -45,38 +46,6 @@ type Results = {
 const format = (n: number): string =>
   Number.isNaN(n) ? "—" : new Intl.NumberFormat().format(Math.round(n));
 
-const drawSpark = (
-  canvas: HTMLCanvasElement | null,
-  values: number[],
-): void => {
-  if (!canvas || values.length === 0) return;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const w = (canvas.width = canvas.offsetWidth);
-  const h = (canvas.height = canvas.offsetHeight);
-
-  ctx.clearRect(0, 0, w, h);
-
-  const max = Math.max(...values);
-  const min = Math.min(...values);
-  const scaleX = w / (values.length - 1 || 1);
-  const scaleY = max !== min ? h / (max - min) : 1;
-
-  ctx.beginPath();
-  ctx.moveTo(0, h - (values[0] - min) * scaleY);
-
-  values.forEach((v, i) => {
-    if (i === 0) return;
-    ctx.lineTo(i * scaleX, h - (v - min) * scaleY);
-  });
-
-  ctx.strokeStyle = "#12304a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-};
-
 export default function EquityAccessComparison(): JSX.Element {
   useTitle("Dollarfar | Equity Access Calculator");
   const [showResults, setShowResults] = useState<boolean>(false);
@@ -93,8 +62,6 @@ export default function EquityAccessComparison(): JSX.Element {
 
   const [results, setResults] = useState<Results | null>(null);
 
-  const helocCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rmCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -102,7 +69,7 @@ export default function EquityAccessComparison(): JSX.Element {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { id, value } = e.target;
-    setInputs((prev) => ({ ...prev, [id]: value }));
+    setInputs((prev) => ({ ...prev, [id]: value.replace(/[^\d.-]/g, "") }));
   };
 
   const calculate = (): void => {
@@ -186,134 +153,88 @@ export default function EquityAccessComparison(): JSX.Element {
     setResults(nextResults);
     setShowResults(true);
 
-    requestAnimationFrame(() => {
-      drawSpark(helocCanvasRef.current, helocEqArr);
-      drawSpark(rmCanvasRef.current, rmEqArr);
-    });
   };
+
+  const box = (id: keyof Inputs, label: string, example: string, before?: string, after?: string) => (
+    <Field id={id} label={label} before={before} after={after}>
+      <input id={id} type="text" inputMode="decimal" placeholder={example} value={inputs[id]} onChange={handleChange} />
+    </Field>
+  );
+
+  const r = showResults ? results : null;
+  const years = r ? r.helocEqArr.length - 1 : 0;
+  const gap = r ? r.h_eq - r.r_eq : 0;
+  const compact = (n: number) => (Math.abs(n) >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : `$${Math.round(n / 1000)}K`);
+  const rows: [string, string, string][] = r ? [
+    ["Home value at the end", format(r.h_fv), format(r.r_fv)],
+    ["Home equity you’d have left", format(r.h_eq), format(r.r_eq)],
+    ["Share of the home’s value owed", `${format(r.h_pct)}%`, `${format(r.r_pct)}%`],
+    ["Debt at the end", format(r.h_end), format(r.r_end)],
+    ["Average interest each year", format(r.h_a), format(r.r_a)],
+    ["Total interest", format(r.h_t), format(r.r_t)],
+    ["Total cost over the period", format(r.h_total), format(r.r_total)],
+  ] : [];
 
   return (
     <>
       <PageHero data={data} />
-      <div className="min-h-screen dark:bg-[#0f172a] dark:text-gray-100 md:px-10 px-3 text-lg">
-        <div className="md:py-6 py-3">
-          {/* INPUT CARD */}
-          <section className="rounded-[18px] dark:from-gray-800 dark:to-gray-900 shadow-lg md:p-6 p-3 dark:shadow-gray-900/30 border-[1px] border-[#EAECF0] dark:border-darkModeBorderColor">
-            <div className="flex justify-center gap-3 flex-wrap mb-4">
-              <button
-                disabled
-                className="md:px-4 px-3 py-2 rounded-xl bg-[#12304a] text-white font-semibold opacity-70 dark:bg-gray-700 dark:text-gray-300"
-              >
-                HELOC — Interest-Only
-              </button>
-              <button
-                disabled
-                className="px-4 py-2 rounded-xl bg-[#12304a] text-white font-semibold opacity-70 dark:bg-gray-700 dark:text-gray-300"
-              >
-                Reverse Mortgage — No Payments
-              </button>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                ["homeVal", "Home value today", "e.g., 800000"],
-                ["growth", "Annual home appreciation (%)", "e.g., 3"],
-                ["draw", "Monthly withdrawal", "e.g., 1000"],
-                ["rate", "Interest rate (% annual)", "e.g., 6"],
-                ["fee", "Up-front fee", "e.g., 1500"],
-                ["yrs", "Years (1–20)", "e.g., 10"],
-                ["exist", "Existing mortgage (optional)", "e.g., 0 if none"],
-              ].map(([id, label, placeholder]) => (
-                <div key={id}>
-                  <label htmlFor={id} className="font-semibold  dark:text-gray-300">
-                    {label}
-                  </label>
-                  {id !== "exist" && <RedStar />}
-                  <input
-                    id={id}
-                    value={inputs[id as keyof Inputs]}
-                    onChange={handleChange}
-                    placeholder={placeholder}
-                    className="w-full mt-1 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:focus:ring-blue-400 dark:focus:border-blue-400"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4 mt-5">
-              <button
-                onClick={calculate}
-                className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold"
-              >
-                Calculate
-              </button>
-              <PrintModal title="Equity Access Comparison Calculator Report" />
-            </div>
-          </section>
-
-          {/* RESULTS */}
-          {showResults && results && (
-            <section className="mt-8 grid md:grid-cols-2 gap-6">
-              {(
-                [
-                  ["HELOC — Interest-Only", "h", helocCanvasRef, "(HELOC)"],
-                  ["Reverse Mortgage — No Payments", "r", rmCanvasRef, "(RM)"],
-                ] as const
-              ).map(([title, prefix, canvasRef, suffix]) => (
-                <div
-                  key={prefix}
-                  className="dark:from-gray-800 dark:to-gray-900 rounded-[18px] md:p-6 p-3 shadow dark:shadow-gray-900/30"
-                >
-                  <h2 className="font-bold mb-3 dark:text-gray-200">
-                    {title}
-                  </h2>
-
-                  {[
-                    ["a", "Avg annual interest cost"],
-                    ["t", "Total interest (lifetime)"],
-                    ["end", "Ending debt balance"],
-                    ["fv", "Future home value"],
-                    ["eq", "Ending equity"],
-                    ["pct", "% equity used"],
-                    ["total", "Lifetime total cost"],
-                  ].map(([key, label]) => (
-                    <div
-                      key={key}
-                      className="border rounded-lg p-3 mb-2 dark:border-gray-700 dark:bg-gray-800/50"
-                    >
-                      <div className=" text-gray-600 dark:text-gray-400">
-                        {label}
-                      </div>
-                      <div className="font-bold dark:text-gray-100">
-                        {format(
-                          results[
-                            `${prefix}_${key}` as keyof Results
-                          ] as number,
-                        )}
-                        {key === "pct" && "%"}
-                      </div>
-                    </div>
-                  ))}
-
-                  <div className="mt-3 border rounded-lg p-3 dark:border-gray-700">
-                    <div className=" font-semibold text-gray-600 dark:text-gray-400 mb-1">
-                      Equity over time {suffix}
-                    </div>
-                    <canvas
-                      ref={canvasRef}
-                      className="w-full h-[60px] dark:bg-gray-800/30 rounded"
-                    />
-                  </div>
-                </div>
-              ))}
-            </section>
-          )}
-
-          <p className="text-center text-gray-600 dark:text-gray-400 mt-6">
-            Educational model; excludes inflation and tax effects.
-          </p>
-        </div>
-      </div>
+      <Calc
+        form={
+          <form onSubmit={(e: FormEvent) => { e.preventDefault(); calculate(); showResult(); }}>
+            <Group title="Your home">
+              {box("homeVal", "What it could sell for today", "800000", "$")}
+              {box("growth", "How much its value grows each year", "3", undefined, "%")}
+              {box("exist", "Mortgage you still owe (optional)", "0", "$")}
+            </Group>
+            <Group title="The money you’d take">
+              {box("draw", "Amount each month", "1000", "$")}
+              {box("yrs", "For how many years (1 to 20)", "10")}
+              {box("rate", "Yearly interest rate", "6", undefined, "%")}
+              {box("fee", "Set-up fee", "1500", "$")}
+            </Group>
+            <button type="submit" className="s-btn s-btn-main b-wide">Show my result</button>
+          </form>
+        }
+        result={
+          !r ? (
+            <>
+              <Verdict title="Two ways to use your home’s value">Fill in the boxes to see them side by side.</Verdict>
+              <dl className="c-terms">
+                <div><dt>Home equity line of credit (HELOC)</dt><dd>You borrow as you need it and pay the interest every month.</dd></div>
+                <div><dt>Reverse mortgage</dt><dd>You make no regular payments. The interest is added to what you owe.</dd></div>
+              </dl>
+            </>
+          ) : (
+            <>
+              <Verdict title={<>After {years} {years === 1 ? "year" : "years"}, the {gap >= 0 ? "HELOC" : "reverse mortgage"} leaves you about <strong>${format(Math.abs(gap))}</strong> more in your home</>}>
+                {gap >= 0 && `With the HELOC you’d also need to pay about $${format(r.h_a / 12)} in interest each month on average, from your own income.`}
+              </Verdict>
+              <div className="c-chart" role="img" aria-label={`Chart of home equity over ${years} years. It ends at $${format(r.h_eq)} with the HELOC and $${format(r.r_eq)} with the reverse mortgage.`}>
+                <p className="c-cap">Home equity you’d have left <span className="c-key is-sea">HELOC</span> <span className="c-key is-sun">Reverse mortgage</span></p>
+                <ResponsiveContainer width="100%" height={260}>
+                  <LineChart data={r.helocEqArr.map((h, i) => ({ year: i, heloc: h, rm: r.rmEqArr[i] }))} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid vertical={false} stroke="#dfe8ec" />
+                    <XAxis dataKey="year" tickFormatter={(y) => (y ? `Year ${y}` : "Today")} minTickGap={40} tick={{ fill: "#4d5f6f", fontSize: 15 }} tickLine={false} axisLine={{ stroke: "#8fa3b3" }} />
+                    <YAxis tickFormatter={compact} width={62} domain={["auto", "auto"]} tick={{ fill: "#4d5f6f", fontSize: 15 }} tickLine={false} axisLine={false} />
+                    <Tooltip formatter={(v: number, n: string) => [`$${format(v)}`, n]} labelFormatter={(y) => (y ? `Year ${y}` : "Today")} />
+                    <Line type="monotone" dataKey="heloc" name="HELOC" stroke="#0f6f7c" strokeWidth={3} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="rm" name="Reverse mortgage" stroke="#d9711c" strokeWidth={3} strokeDasharray="7 5" dot={false} isAnimationActive={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="c-scroll" tabIndex={0} role="region" aria-label="Side-by-side table">
+                <table>
+                  <thead><tr><td /><th scope="col">HELOC<small>You pay interest monthly</small></th><th scope="col">Reverse mortgage<small>No regular payments</small></th></tr></thead>
+                  <tbody>{rows.map(([l, a, b]) => <tr key={l}><th scope="row">{l}</th><td>{a.endsWith("%") ? a : `$${a}`}</td><td>{b.endsWith("%") ? b : `$${b}`}</td></tr>)}</tbody>
+                </table>
+              </div>
+              <p className="c-line">This is a teaching model. It leaves out tax and inflation, and lenders’ terms differ.</p>
+              <TalkLink />
+              <div className="c-tools"><PrintModal title="Equity Access Comparison Calculator Report" /></div>
+            </>
+          )
+        }
+      />
     </>
   );
 }

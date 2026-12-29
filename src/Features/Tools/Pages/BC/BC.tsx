@@ -4,6 +4,7 @@ import "./BCDarkmodeStyle.css";
 import { ConfigProvider, theme as antdTheme } from "antd";
 import { assets } from "../../../../assets/assets";
 import useTitle from "../../../../hooks/useTitle";
+import { Fold } from "../../../../site/calc";
 import PageHero from "../../../../components/UI/PageHero";
 
 const data = {
@@ -28,16 +29,8 @@ export default function BC() {
     >
       <>
         <PageHero data={data} />
-        <div className="mb-[5rem] md:px-10 px-3">
-          <section
-            id="NWReport"
-            className="border-[1px] border-[#EAECF0] rounded-[10px] mt-5 md:p-5"
-          >
-            <BudgetCalcLayout />
-          </section>
-
-          <BudgetDescription />
-        </div>
+        <BudgetCalcLayout />
+        <div className="c-under"><Fold title="How budgeting works" className="c-read"><BudgetDescription /></Fold></div>
       </>
     </ConfigProvider>
   );
