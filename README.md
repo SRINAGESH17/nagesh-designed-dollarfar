@@ -1,2 +1,34 @@
-# nagesh-designed-dollarfar
-DollarFar website redesign
+# DollarFar website redesign
+
+The public website, six free retirement tools and admin dashboard for DollarFar.com.
+Built with React, TypeScript, Vite and Tailwind CSS.
+
+## Run it
+
+Use Node.js 20.19 or newer.
+
+    npm ci
+    npm run dev
+
+## Build it
+
+Set `VITE_GOOGLE_RECAPTCHA_SITE_KEY` in the hosting settings or a local `.env` file first.
+Without it, the forms will not send. Never commit `.env`.
+
+    npm run build
+
+The finished site is written to `dist`.
+
+## Where things are
+
+- `src/site`: header, footer, page styles, consent banner and shared text
+- `src/site/config.ts`: price, contact details, tool list and videos
+- `src/site/seo.ts`: page titles and descriptions
+- `src/Features/Tools`: the calculators. Their formulas are unchanged from the previous site
+- `src/Features/POC/Components/HumanGuidance.tsx`: guided session payment and booking
+
+## Before launch
+
+- The local development site also uses the live server and live Stripe key. Do not enter a real card while testing.
+- Test one booking from start to finish on a test server.
+- Confirm tax, refund terms, mailing address and privacy policy wording.

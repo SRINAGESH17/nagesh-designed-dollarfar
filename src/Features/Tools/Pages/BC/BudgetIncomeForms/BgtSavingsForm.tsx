@@ -1,0 +1,174 @@
+import { useNavigate } from "react-router-dom";
+
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../../../../redux/hooks";
+import { calculateCashFlow, calculateTotalExpenses, calculateTotalSavingsExpenses } from "../../../../../redux/features/BgtSlice/BgtSlice";
+import { nextStep, previousStep } from "../../../../../redux/features/stepperSlice/stepperSclie";
+import DFForm from "../../../../../components/Form/DFForm";
+import DFInputWithWatch from "../../../../../components/Form/DFInputWithWatch";
+import DFSelectWithWatch from "../../../../../components/Form/DFSelectWithWatch";
+import BudgetDynamicFieldWithFrequency from "../BudgetDynamicFieldWithFrequency";
+
+export default function BgtSavingsForm() {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const handleNext = () => {
+    dispatch(calculateTotalSavingsExpenses());
+    dispatch(calculateTotalExpenses());
+    dispatch(calculateCashFlow());
+    dispatch(nextStep());
+    navigate("/budget-summary");
+  };
+
+  const handleBack = () => {
+    dispatch(previousStep());
+    navigate(-1);
+  };
+
+  useEffect(() => {
+    window.scrollTo({ top: 300, behavior: "smooth" });
+  }, []);
+
+  const {
+    savings: {
+      vacationFund: { vacationFundAmount, vacationFundFrequency },
+      emergency: { emergencyAmount, emergencyFrequency },
+      retirement: { retirementAmount, retirementFrequency },
+      investments: { investmentsAmount, investmentsFrequency },
+      dynamicInvestments,
+      dynamicMoreInvestments,
+    },
+  } = useAppSelector((state) => state.budgetCalculator);
+
+  return (
+    <div className="space-y-[2rem] flex flex-col justify-between h-full">
+      <div>
+        <h3 className="md:text-[2rem] text-[18px] font-bold mb-[1.25rem]">
+          Savings
+        </h3>
+
+        <DFForm
+          defaultValues={{
+            vacationFund: vacationFundAmount,
+            vacationFundFrequency,
+
+            emergency: emergencyAmount,
+            emergencyFrequency,
+
+            retirement: retirementAmount,
+            retirementFrequency,
+
+            investments: investmentsAmount,
+            investmentsFrequency,
+          }}
+        >
+          <section className="space-y-[2rem]">
+            <div className="flex md:flex-row flex-col md:items-center gap-3">
+              <DFInputWithWatch
+                type="number"
+                name="vacationFund"
+                subField="vacationFundAmount"
+                label="Vacation Fund"
+                stepName="savings"
+                placeholder={` 0.00`}
+                tooltipTitle="Enter the amount you save monthly for vacations or travel plans."
+              />
+              <DFSelectWithWatch
+                name="vacationFundFrequency"
+                field="vacationFund"
+                label="Frequency"
+                stepName="savings"
+              />
+            </div>
+
+            <div className="flex md:flex-row flex-col md:items-center gap-3">
+              <DFInputWithWatch
+                type="number"
+                name="emergency"
+                subField="emergencyAmount"
+                label="Emergency"
+                stepName="savings"
+                placeholder={` 0.00`}
+                tooltipTitle="Provide your monthly contributions to an emergency savings fund."
+              />
+              <DFSelectWithWatch
+                name="emergencyFrequency"
+                field="emergency"
+                label="Frequency"
+                stepName="savings"
+              />
+            </div>
+
+            <div className="flex md:flex-row flex-col md:items-center gap-3">
+              <DFInputWithWatch
+                type="number"
+                name="retirement"
+                subField="retirementAmount"
+                label="Retirement"
+                stepName="savings"
+                placeholder={` 0.00`}
+                tooltipTitle="Include your monthly savings or investments designated for retirement."
+              />
+              <DFSelectWithWatch
+                name="retirementFrequency"
+                field="retirement"
+                label="Frequency"
+                stepName="savings"
+              />
+            </div>
+
+            <div className="border-[1px] border-gray-300 p-4 rounded-lg space-y-[2rem]">
+              <div className="flex md:flex-row flex-col md:items-center gap-3">
+                <DFInputWithWatch
+                  type="number"
+                  name="investments"
+                  subField="investmentsAmount"
+                  label="Investments"
+                  stepName="savings"
+                  placeholder={` 0.00`}
+                  tooltipTitle="Enter your average monthly contributions to general investments."
+                />
+                <DFSelectWithWatch
+                  name="investmentsFrequency"
+                  field="investments"
+                  label="Frequency"
+                  stepName="savings"
+                />
+              </div>
+              <BudgetDynamicFieldWithFrequency
+                stepName="savings"
+                field="dynamicInvestments"
+                addBtnTitle="Add more investments"
+                buttonInfoText="e.g., investments source."
+                dynamicFields={dynamicInvestments}
+              />
+            </div>
+
+            <BudgetDynamicFieldWithFrequency
+              stepName="savings"
+              field="dynamicMoreInvestments"
+              addBtnTitle="Add more savings"
+              dynamicFields={dynamicMoreInvestments}
+            />
+          </section>
+        </DFForm>
+      </div>
+
+      <div className="grid grid-cols-2 md:gap-10 gap-3">
+        <button
+          onClick={handleBack}
+          className="hover:bg-brand-navy hover:text-text-white border border-gray-300 active:scale-95 rounded-button px-6 py-3 transition font-bold"
+        >
+          Back
+        </button>
+        <button
+          onClick={handleNext}
+          className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}

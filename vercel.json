@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/retirement-simulator/retire-how-form",
+      "destination": "/retirement-simulator",
+      "permanent": true
+    },
+    {
+      "source": "/compound-interest-comparison-calculator",
+      "destination": "/tools",
+      "permanent": true
+    }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /rh-dashboard
+Disallow: /admin-login
+
+Sitemap: https://dollarfar.com/sitemap.xml

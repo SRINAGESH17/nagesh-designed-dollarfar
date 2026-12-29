@@ -1,0 +1,118 @@
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../../../../redux/hooks";
+import { calculateTotalLoansExpenses } from "../../../../../redux/features/BgtSlice/BgtSlice";
+import { nextStep, previousStep } from "../../../../../redux/features/stepperSlice/stepperSclie";
+import DFForm from "../../../../../components/Form/DFForm";
+import DFInputWithWatch from "../../../../../components/Form/DFInputWithWatch";
+import DFSelectWithWatch from "../../../../../components/Form/DFSelectWithWatch";
+import BudgetDynamicFieldWithFrequency from "../BudgetDynamicFieldWithFrequency";
+
+export default function BgtLoanForm() {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const handleNext = () => {
+    dispatch(calculateTotalLoansExpenses());
+    dispatch(nextStep());
+    navigate("/budget-calculator/savings");
+  };
+  const handleBack = () => {
+    dispatch(previousStep());
+    navigate(-1);
+  };
+  useEffect(() => {
+    window.scrollTo({ top: 280, behavior: "smooth" });
+  }, []);
+
+  const {
+    loans: {
+      homeLoan: { homeLoanAmount, homeLoanFrequency },
+      personalLoan: { personalLoanAmount, personalLoanFrequency },
+      studentLoan: { studentLoanAmount, studentLoanFrequency },
+      dynamicMoreLoansExpenses,
+    },
+  } = useAppSelector((state) => state.budgetCalculator);
+
+  return (
+    <div className="space-y-[2rem] flex flex-col justify-between h-full">
+      <div>
+        <h3 className="md:text-[2rem] text-[18px] font-bold mb-[1.25rem]">
+          Loans
+        </h3>
+
+        <DFForm
+          defaultValues={{
+            homeLoan: homeLoanAmount,
+            homeLoanFrequency,
+
+            personalLoan: personalLoanAmount,
+            personalLoanFrequency,
+
+            studentLoan: studentLoanAmount,
+            studentLoanFrequency,
+          }}
+        >
+          <section className="space-y-[2rem]">
+            <div className="flex md:flex-row flex-col md:items-center gap-3">
+              <DFInputWithWatch
+                type="number"
+                name="personalLoan"
+                subField="personalLoanAmount"
+                label="Personal Loan"
+                stepName="loans"
+                placeholder={` 0.00`}
+                tooltipTitle="Enter the amount you repay for your personal loan. Choose the correct frequency to ensure accurate budgeting."
+              />
+              <DFSelectWithWatch
+                name="personalLoanFrequency"
+                field="personalLoan"
+                label="Frequency"
+                stepName="loans"
+              />
+            </div>
+
+            <div className="flex md:flex-row flex-col md:items-center gap-3">
+              <DFInputWithWatch
+                type="number"
+                name="studentLoan"
+                subField="studentLoanAmount"
+                label="Student Loan"
+                stepName="loans"
+                placeholder={` 0.00`}
+                tooltipTitle="Enter your student loan repayment amount. Select how often you make payments (e.g., monthly, quarterly, or annually) for proper calculations."
+              />
+              <DFSelectWithWatch
+                name="studentLoanFrequency"
+                field="studentLoan"
+                label="Frequency"
+                stepName="loans"
+              />
+            </div>
+
+            <BudgetDynamicFieldWithFrequency
+              stepName="loans"
+              field="dynamicMoreLoansExpenses"
+              addBtnTitle="Add more loans"
+              dynamicFields={dynamicMoreLoansExpenses}
+            />
+          </section>
+        </DFForm>
+      </div>
+
+      <div className="grid grid-cols-2 md:gap-10 gap-3">
+         <button
+          onClick={handleBack}
+          className="hover:bg-brand-navy hover:text-text-white border border-gray-300 active:scale-95 rounded-button px-6 py-3 transition font-bold"
+        >
+          Back
+        </button>
+        <button
+          onClick={handleNext}
+          className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
