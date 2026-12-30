@@ -41,6 +41,8 @@ const VerifyOtpForm = lazy(() => import("../OTPVerification/Pages/VerifyOtpForm"
 const AdminLogin = lazy(() => import("../Dashboard/Pages/DF/AdminLogin"));
 const Ebook1 = lazy(() => import("../Ebook/Ebook1").then((m) => ({ default: m.Ebook1 })));
 const CostOfLivingPersonalizedCalculator = lazy(() => import("../Tools/Pages/COLC/PersonalizedCostOfLivingCalculator/CostOfLivingPersonalizedCalculator"));
+const HomeThreePage = lazy(() => import("../Landing/Pages/HomeThreePage"));
+const HomeTwoPage = lazy(() => import("../Landing/Pages/HomeTwoPage"));
 const FeedbackForm = lazy(() => import("../Ebook/BookLandingPage/FeedbackForm"));
 const PaymentSuccess = lazy(() => import("../Ebook/BookLandingPage/PaymentSuccess"));
 const PaymentCancel = lazy(() => import("../Ebook/BookLandingPage/PaymentCancel"));
@@ -318,6 +320,9 @@ const routes: RouteObject[] = [
         path: "/",
         element: <LandingPage />,
       },
+      // Second and third home pages for review. They aren't in the menu or in search.
+      { path: "/home-2", element: <HomeTwoPage /> },
+      { path: "/home-3", element: <HomeThreePage /> },
       {
         path: "/tools",
         element: <ToolsPage />,
@@ -360,7 +365,7 @@ const routes: RouteObject[] = [
       { path: "/about", element: <AboutPage /> },
       { path: "/resources", element: <ResourcesPage /> },
       { path: "/personas", element: <Navigate to="/#people" replace /> },
-      { path: "/ecosystem", element: <Navigate to="/#seasonal" replace /> },
+      { path: "/ecosystem", element: <Navigate to="/#ecosystem" replace /> },
       { path: "/listen", element: <Navigate to="/resources" replace /> },
       { path: "/accessibility", element: <AccessibilityPage /> },
       { path: "*", element: <PageNotFound /> },

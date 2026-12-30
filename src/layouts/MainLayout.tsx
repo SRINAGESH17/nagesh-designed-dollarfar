@@ -8,6 +8,7 @@ import SiteHeader from "../site/SiteHeader";
 import SiteFooter from "../site/SiteFooter";
 import ConsentBanner from "../site/ConsentBanner";
 import AskDollarFar from "../site/AskDollarFar";
+import BookCall from "../site/BookCall";
 import ToolNext from "../site/ToolNext";
 import useSeo from "../site/useSeo";
 import { SEO } from "../site/seo";
@@ -63,6 +64,7 @@ export default function MainLayout() {
         <ToolNext />
       </main>
       <SiteFooter />
+      <BookCall />
       <AskDollarFar />
       <ConsentBanner />
       <ToastContainer />

@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { MessageCircleQuestion, X } from "lucide-react";
+import { HOMES } from "./BookCall";
 import { ANSWERS, Answer, findAnswers } from "./answers";
 
 /** Question box and prepared answers. Nothing typed here is sent anywhere. */
@@ -82,7 +83,7 @@ export default function AskDollarFar() {
   }, [open]);
 
   return (
-    <div className={`q-float no-print${early && !open && pathname === "/" ? " is-early" : ""}`}>
+    <div className={`q-float no-print${early && !open && HOMES.includes(pathname) ? " is-early" : ""}`}>
       {open && (
         <section ref={box} id="ask-box" tabIndex={-1} aria-label="Ask DollarFar" className="q-box">
           <h2>Ask DollarFar</h2>

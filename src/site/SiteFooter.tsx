@@ -41,6 +41,7 @@ export default function SiteFooter() {
               <li><Link to="/about">About Rao Movva</Link></li>
               <li><Link to="/resources">Learn</Link></li>
               <li><Link to="/book-landing">Retire How? the book</Link></li>
+              <li><Link to="/how-poc-works">Proof of Concept (POC)</Link></li>
               <li><Link to="/contact">Contact</Link></li>
               <li><a href={RETIREHOW_URL}>RetireHow, for seasonal living</a></li>
             </ul>

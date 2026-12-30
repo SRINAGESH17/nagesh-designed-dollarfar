@@ -1,4 +1,4 @@
-import PageHead from "../../../site/PageHead";
+import PocHead from "../../../site/PocHead";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import RedStar from "../../../components/UI/RedStar";
@@ -122,7 +122,7 @@ export default function ReadinessChecklistPage() {
 
   return (
     <>
-      <PageHead title="Readiness Checklist" />
+      <PocHead title="Readiness Checklist" />
       {isSticky && (
         <div
           className="border rounded-xl bg-white p-4 mb-6 border-[rgba(18,48,74,0.12)] dark:bg-slate-700 dark:border-slate-600 fixed top-109"
@@ -192,7 +192,7 @@ export default function ReadinessChecklistPage() {
 
               {/* Progress */}
               <div
-                className={`border rounded-xl p-4 mb-6 border-[rgba(18,48,74,0.12)] dark:bg-slate-700 dark:border-slate-600 sticky top-10 ${isSticky && "opacity-0"}`}
+                className={`border rounded-xl p-4 mb-6 border-[rgba(18,48,74,0.12)] dark:bg-slate-700 dark:border-slate-600 sticky top-28 ${isSticky && "opacity-0"}`}
                 aria-label="Progress"
                 ref={progressBarRef}
               >

@@ -1,148 +1,164 @@
-import { useState, FormEvent, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { assets } from "../../../../assets/assets";
+import { ArrowRight } from "lucide-react";
 import useTitle from "../../../../hooks/useTitle";
 import PageHero from "../../../../components/UI/PageHero";
 import { PrintModal } from "../../../../components/UI/PrintModal";
-import { Bars, Calc, Field, Group, showResult, Stats, TalkLink, Verdict } from "../../../../site/calc";
+import Slider from "../../../../site/Slider";
+import { TalkLink } from "../../../../site/calc";
+import { COUNTRIES, Country, costEscape, Inputs, MEANINGFUL, Party, startWith } from "../../../../site/costEscape";
 
-interface Results {
-  savings: number;
-  breakeven: number | string;
-  equiv: string;
-  longevity: string;
-  /** Yearly cost of each choice, for the bars. */
-  home: number;
-  split: number;
-}
-
+const W = 640;
+const H = 280;
 const data = {
   title: "Money Stretch Calculator",
-  description:
-    "See what you could save by spending part of the year somewhere less expensive, and how much longer your savings could last.",
-  image: assets.moneyStretch,
+  description: "See how living part of the year where money goes further could help your retirement savings last longer.",
 };
 
-export default function MoneyStretch(): JSX.Element {
+/** The Cost Escape™ calculator from RetireHow, in two steps. The sums are in site/costEscape.ts. */
+export default function MoneyStretch() {
   useTitle("Dollarfar | Money Stretch Calculator");
+  const [step, setStep] = useState<1 | 2>(1);
+  const [country, setCountry] = useState<Country>("CA");
+  const [party, setParty] = useState<Party>("couple");
+  const [v, setV] = useState<Inputs>(startWith("CA", "couple"));
+  const top = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
-  const [region, setRegion] = useState<"CA" | "US" | "EU">("CA");
-  const [portfolio, setPortfolio] = useState<string>("");
-  const [withdrawal, setWithdrawal] = useState<string>("");
-  const [homeEssentials, setHomeEssentials] = useState<string>("");
-  const [destEssentials, setDestEssentials] = useState<string>("");
-  const [travelAnnual, setTravelAnnual] = useState<string>("");
-  const [monthsAway, setMonthsAway] = useState<string>("");
-  const [results, setResults] = useState<Results | null>(null);
-
-  const fmt = (n: number): string =>
-    isNaN(n) ? "—" : new Intl.NumberFormat().format(n);
-
-  const run = (): void => {
-    const p = Number(portfolio) || 0;
-    const w = (Number(withdrawal) || 0) / 100;
-    const h = Number(homeEssentials) || 0;
-    const d = Number(destEssentials) || 0;
-    const t = Number(travelAnnual) || 0;
-    const m = Number(monthsAway) || 0;
-
-    const baseAnnual = 12 * h;
-    const seasonalAnnual = (12 - m) * h + m * d + t;
-    const savings = baseAnnual - seasonalAnnual;
-
-    const monthlyDiff = h - d;
-    const breakeven: number | string =
-      monthlyDiff > 0 ? Math.ceil(t / monthlyDiff) : "—";
-
-    let equiv = "—";
-    if (p > 0 && savings > 0) equiv = ((savings / p) * 100).toFixed(2) + "%";
-    else if (p > 0 && savings <= 0) equiv = "0% (no savings)";
-
-    let longevity = "—";
-    if (p > 0 && w > 0) {
-      const annualDrawBase = p * w;
-      const annualDrawSeasonal = Math.max(
-        annualDrawBase - Math.max(savings, 0),
-        0.0001,
-      );
-      const yearsBase = p / annualDrawBase;
-      const yearsSeasonal = p / annualDrawSeasonal;
-      longevity = `${(yearsSeasonal - yearsBase).toFixed(1)} yrs`;
-    }
-
-    setResults({ savings, breakeven, equiv, longevity, home: baseAnnual, split: seasonalAnnual });
+  const c = COUNTRIES[country];
+  const range = c[party];
+  const r = costEscape(v);
+  const worth = r.saving >= MEANINGFUL;
+  const money = (n: number) => `${n < 0 ? "−" : ""}${c.sym}${Math.abs(Math.round(n)).toLocaleString("en-CA")}`;
+  const short = (n: number) => (n >= 1e6 ? `${c.sym}${(n / 1e6).toFixed(1)}M` : `${c.sym}${Math.round(n / 1000)}K`);
+  const pick = (nc: Country, np: Party) => { setCountry(nc); setParty(np); setV(startWith(nc, np)); };
+  const go = (n: 1 | 2) => {
+    setStep(n);
+    requestAnimationFrame(() => { top.current?.scrollIntoView({ block: "start" }); top.current?.focus({ preventScroll: true }); });
   };
-
-  const box = (id: string, label: string, value: string, set: (v: string) => void, example: string, before?: string, after?: string) => (
-    <Field id={id} label={label} before={before} after={after}>
-      <input id={id} type="text" inputMode="decimal" placeholder={example} value={value} onChange={(e) => set(e.target.value.replace(/[^\d.]/g, ""))} />
-    </Field>
+  const slide = (key: keyof Inputs, label: string, min: number, max: number, by: number, text: (n: number) => string) => (
+    <Slider id={`ce-${key}`} label={label} value={v[key]} min={min} max={max} step={by} text={text(v[key])} onChange={(n) => setV({ ...v, [key]: n })} />
   );
+  const cash = (key: "monthly" | "port" | "living" | "travel" | "pension" | "homecost", label: string) =>
+    slide(key, label, range[key].min, range[key].max, range[key].step, money);
+  const plain = (n: number) => String(n);
 
-  const r = results;
+  // Chart
+  const most = Math.max(...r.atHome.points, ...r.escape.points, v.port) * 1.08;
+  const x = (y: number) => (y / r.years) * W;
+  const y = (n: number) => H - (n / most) * H;
+  const line = (p: number[]) => p.map((n, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join("");
+  const back = r.atHome.points.map((n, i) => `L${x(i).toFixed(1)} ${y(n).toFixed(1)}`).reverse().join("");
+  const ages = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(r.years * f));
+  const homeOut = r.atHome.runsOut;
+  const awayOut = r.escape.runsOut;
+  const longer = homeOut !== null && awayOut !== null ? awayOut - homeOut : null;
+
+  const headline =
+    homeOut !== null && awayOut === null ? <>Your savings could last past age <strong>{v.until}</strong>, not run out at {homeOut}</>
+      : longer ? <>Your savings could last <strong>{longer} {longer === 1 ? "year" : "years"} longer</strong></>
+        : longer === 0 ? <>Your savings run out at about age <strong>{homeOut}</strong> either way</>
+          : <>You could have <strong>{money(r.escape.end - r.atHome.end)}</strong> more at age {v.until}</>;
+
   return (
     <>
       <PageHero data={data} />
-      <Calc
-        form={
-          <form onSubmit={(e: FormEvent) => { e.preventDefault(); run(); showResult(); }}>
-            <Group title="At home">
-              <Field id="field-1" label="Home country">
-                <select id="field-1" value={region} onChange={(e) => setRegion(e.target.value as "CA" | "US" | "EU")}>
-                  <option value="CA">Canada</option>
-                  <option value="US">United States</option>
-                  <option value="EU">Europe</option>
-                </select>
-              </Field>
-              {box("field-4", "What you spend each month at home", homeEssentials, setHomeEssentials, "3800", "$")}
-            </Group>
-            <Group title="Away">
-              {box("field-7", "Months away each year", monthsAway, setMonthsAway, "3")}
-              {box("field-5", "What you’d spend each month there", destEssentials, setDestEssentials, "2200", "$")}
-              {box("field-6", "Travel, insurance and visas for the year", travelAnnual, setTravelAnnual, "2400", "$")}
-              <p className="c-note">Not sure? <Link className="s-link" to="/budget-calculator">Plan a budget</Link> or <Link className="s-link" to="/cost-of-living-comparison">compare two cities</Link> first.</p>
-            </Group>
-            <Group title="Your savings" note="Optional. Add these to see how much longer they could last.">
-              {box("field-2", "Investments you can draw on", portfolio, setPortfolio, "400000", "$")}
-              {box("field-3", "Share you take out each year", withdrawal, setWithdrawal, "4", undefined, "%")}
-            </Group>
-            <button type="submit" className="s-btn s-btn-main b-wide">Show my result</button>
-          </form>
-        }
-        result={
-          !r ? (
-            <Verdict title="Compare a year at home with a year split in two">Fill in the boxes and we’ll show what each would cost you.</Verdict>
-          ) : (
-            <>
-              <Verdict good={r.savings === 0 ? undefined : r.savings > 0} title={r.savings > 0 ? <>You could keep about <strong>${fmt(r.savings)}</strong> a year</> : r.savings < 0 ? <>This plan costs about <strong>${fmt(-r.savings)}</strong> more a year</> : "Both choices cost the same"}>
-                {r.savings > 0
-                  ? "That is what’s left after travel, insurance and visas."
-                  : r.savings < 0
-                    ? "Try more months away, a less expensive place or lower travel costs."
-                    : "A small change in any box will tip it one way or the other."}
-              </Verdict>
-              <h3 className="c-h3">What a year would cost</h3>
-              <Bars items={[
-                { label: "All year at home", value: r.home, tone: "is-navy" },
-                { label: "Part of the year away", value: r.split, tone: "is-sea" },
-              ]} />
-              <Stats items={[
-                ["Money you keep each year", `${r.savings >= 0 ? "+" : "−"}$${fmt(Math.abs(r.savings))}`],
-                ["Months away until you come out ahead", r.breakeven],
-                ["Investment return this equals", r.equiv, "on the savings you entered"],
-                ["Extra years your savings could last", r.longevity === "—" ? "—" : `+${r.longevity}`, "a simple estimate, not a forecast"],
-              ]} />
-              <p className="c-line">These numbers leave out health care access, time away from family and how much you’d enjoy it. Think about those too.</p>
-              <TalkLink />
-              <div className="c-tools"><PrintModal title="Money Stretch Calculator Report" /></div>
-            </>
-          )
-        }
-      />
+      <div className="ce" ref={top} tabIndex={-1}>
+        <div className="ce-steps no-print" role="group" aria-label="Steps">
+          <button type="button" aria-current={step === 1 ? "step" : undefined} onClick={() => go(1)}>
+            <b>1</b><span><strong>Enter your numbers</strong>Your savings and your time away</span>
+          </button>
+          <button type="button" aria-current={step === 2 ? "step" : undefined} disabled={!worth} onClick={() => go(2)}>
+            <b>2</b><span><strong>See your results</strong>{worth ? "Ready. How much longer savings may last" : "Needs a saving of at least " + money(MEANINGFUL)}</span>
+          </button>
+        </div>
+
+        {step === 1 ? (
+          <>
+            <div className="ce-who">
+              <fieldset>
+                <legend>Where are you retiring from?</legend>
+                {(Object.keys(COUNTRIES) as Country[]).map((k) => (
+                  <label key={k}><input type="radio" name="ce-country" checked={country === k} onChange={() => pick(k, party)} /><span>{COUNTRIES[k].name}</span></label>
+                ))}
+              </fieldset>
+              <fieldset>
+                <legend>Who is travelling?</legend>
+                {(["couple", "solo"] as Party[]).map((k) => (
+                  <label key={k}><input type="radio" name="ce-party" checked={party === k} onChange={() => pick(country, k)} /><span>{k === "couple" ? "A couple" : "Just me"}</span></label>
+                ))}
+              </fieldset>
+            </div>
+            <div className="ce-cols">
+              <section aria-labelledby="ce-a">
+                <h2 id="ce-a">Your savings</h2>
+                {cash("monthly", "What you spend each month at home")}
+                {cash("port", "Retirement savings today")}
+                {slide("age", "Your age", 55, 75, 1, plain)}
+                {slide("until", "Plan until age", 80, 100, 1, plain)}
+                {slide("rate", "Growth each year (example)", 2, 8, 0.5, (n) => `${n}%`)}
+                {cash("pension", c.pension)}
+                <p className="c-note">{c.help}</p>
+              </section>
+              <section aria-labelledby="ce-b">
+                <h2 id="ce-b">Your time away</h2>
+                {slide("months", "Months away each year", 1, 6, 1, plain)}
+                {cash("living", "Living costs there each month")}
+                {cash("travel", "Return flights and travel insurance")}
+                {cash("homecost", "Home costs each month while away")}
+                <p className="c-note">Not sure what living there costs? <Link className="s-link" to="/cost-of-living-comparison">Compare two cities</Link></p>
+              </section>
+            </div>
+            <div className="ce-sum" aria-live="polite">
+              <p><span>Home all year<small>12 months at {money(v.monthly)}</small></span><strong>{money(r.home)}</strong></p>
+              <p><span>With Cost Escape™<small>{12 - v.months} months home, {v.months} away</small></span><strong>{money(r.split)}</strong></p>
+              {worth ? (
+                <p className="is-good"><span>Your Cost Escape™ Dividend<small>What you’d keep each year</small></span><strong>{money(r.saving)}</strong></p>
+              ) : (
+                <p className="is-low"><span>{r.saving <= 0 ? "This plan doesn’t save money yet" : `This plan saves only ${money(r.saving)} a year`}<small>Try more months away, lower costs there or less expensive travel.</small></span></p>
+              )}
+            </div>
+            <button type="button" className="s-btn s-btn-main ce-go" disabled={!worth} onClick={() => go(2)}>See how much longer my savings may last</button>
+          </>
+        ) : (
+          <div className="ce-result">
+            <div role="status">
+              <p className="c-eyebrow">Your answer</p>
+              <h2>{headline}</h2>
+              <p>That comes from spending <b>{money(r.saving)}</b> less each year. It’s your Cost Escape™ Dividend.</p>
+            </div>
+            <dl className="ce-three">
+              <div><dt>Home all year</dt><dd>{money(r.home)}</dd></div>
+              <div><dt>{12 - v.months} months home, {v.months} away</dt><dd>{money(r.split)}</dd></div>
+              <div className="is-key"><dt>It’s like having this much more saved</dt><dd>{money(r.equals)}<small>if you took out 4.5% a year</small></dd></div>
+            </dl>
+            <h3 className="c-h3">Both start with {money(v.port)}. Here is the next {r.years} years.</h3>
+            <div className="ce-chart" role="img" aria-label={`Savings from age ${v.age} to ${v.until}. Home all year: ${homeOut ? `runs out at ${homeOut}` : `lasts past ${v.until}`}. With Cost Escape: ${awayOut ? `runs out at ${awayOut}` : `lasts past ${v.until}`}.`}>
+              <ul className="ce-y">{[1, 0.5].map((f) => <li key={f} style={{ bottom: `${(f / 1.08) * 100}%` }}>{short((most / 1.08) * f)}</li>)}</ul>
+              <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+                <path className="is-between" d={`${line(r.escape.points)}${back}Z`} />
+                <path className="is-home" d={line(r.atHome.points)} vectorEffect="non-scaling-stroke" />
+                <path className="is-away" d={line(r.escape.points)} vectorEffect="non-scaling-stroke" />
+              </svg>
+              <ol>{ages.map((a) => <li key={a} style={{ left: `${(a / r.years) * 100}%` }}>{v.age + a}</li>)}</ol>
+            </div>
+            <ul className="ce-key">
+              <li className="is-home">Home all year{homeOut !== null && `: runs out at ${homeOut}`}</li>
+              <li className="is-away">With Cost Escape™{awayOut !== null && `: runs out at ${awayOut}`}</li>
+            </ul>
+            <dl className="ce-two">
+              <div><dt>Left at age {v.until}, home all year</dt><dd>{r.atHome.end > 0 ? money(r.atHome.end) : "Nothing left"}</dd></div>
+              <div><dt>Left at age {v.until}, with Cost Escape™</dt><dd>{r.escape.end > 0 ? money(r.escape.end) : "Nothing left"}</dd></div>
+            </dl>
+            <p className="s-note">A simple example, not a forecast or advice. It repeats the same time away every year and leaves out tax, inflation and health care costs.</p>
+            <TalkLink />
+            <div className="ce-foot no-print">
+              <button type="button" className="s-btn s-btn-line" onClick={() => go(1)}>Change my numbers</button>
+              <PrintModal title="Money Stretch Calculator Report" />
+            </div>
+            <p className="ce-poc no-print"><Link className="s-link" to="/how-poc-works">Want to try it first? See the Proof of Concept in Vijayawada <ArrowRight size={18} aria-hidden="true" /></Link></p>
+          </div>
+        )}
+      </div>
     </>
   );
 }

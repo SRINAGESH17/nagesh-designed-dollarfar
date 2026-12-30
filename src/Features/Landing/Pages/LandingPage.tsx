@@ -1,17 +1,21 @@
 import { Link } from "react-router-dom";
 import couple from "../../../site/img/couple-planning.webp";
-import stay from "../../../site/img/personas/trial-movers.webp";
 import { AskPanel } from "../../../site/AskDollarFar";
+import BookPromo from "../../../site/BookPromo";
+import Ecosystem from "../../../site/Ecosystem";
 import GrowingGap from "../../../site/GrowingGap";
 import GuidePath from "../../../site/GuidePath";
+import Journey from "../../../site/Journey";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
+import Personas from "../../../site/Personas";
 import PlanBuilder from "../../../site/PlanBuilder";
+import PocBanner from "../../../site/PocBanner";
 import QuickLook from "../../../site/QuickLook";
 import RaoTrust from "../../../site/RaoTrust";
+import SongSection from "../../../site/SongSection";
 import ToolCards from "../../../site/ToolCards";
 import VideoTheatre from "../../../site/VideoTheatre";
-import { RETIREHOW_URL, TOOLS, VIDEOS } from "../../../site/config";
-import { MONEY_PEOPLE, STAY_PEOPLE } from "../../../site/personas";
+import { VIDEOS } from "../../../site/config";
 
 const FAQ = [
   ["Do I have to book a meeting?", "No. You can use every tool on your own for as long as you like. A meeting is there if you want help understanding your results."],
@@ -41,16 +45,6 @@ export default function LandingPage() {
         <div className="s-wrap"><GuidePath current={1} /></div>
       </section>
 
-      <section className="s-sec">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">See your number in ten seconds</h2>
-            <p className="s-lead">Move the sliders. The chart shows your savings going down as you spend them.</p>
-          </div>
-          <QuickLook />
-        </div>
-      </section>
-
       <section className="s-sec m-soft">
         <div className="s-wrap">
           <div className="h-head">
@@ -62,6 +56,18 @@ export default function LandingPage() {
       </section>
 
       <section className="s-sec">
+        <div className="s-wrap">
+          <div className="h-head">
+            <h2 className="s-h2">See your number in ten seconds</h2>
+            <p className="s-lead">Move the sliders. The chart shows your savings going down as you spend them.</p>
+          </div>
+          <QuickLook />
+        </div>
+      </section>
+
+      <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
+
+      <section className="s-sec h-cream">
         <div className="s-wrap"><GrowingGap /></div>
       </section>
 
@@ -82,25 +88,7 @@ export default function LandingPage() {
         <div className="s-wrap"><RaoTrust /></div>
       </section>
 
-      <section id="people" className="s-sec h-cream h-less">
-        <div className="s-wrap">
-          <h2 className="s-h2 h-head">Which of these sounds like you?</h2>
-          <ul className="u-people">
-            {MONEY_PEOPLE.map((p) => {
-              const tool = TOOLS.find((t) => t.path === p.tool)!;
-              return (
-                <li key={p.name}>
-                  <img src={p.photo} alt="" loading="lazy" />
-                  <h3>“{p.thought}”</h3>
-                  <p><strong>{p.name}.</strong> {p.about}</p>
-                  <Link className="s-link" to={p.tool}>{tool.action}</Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="s-note">Example situations with illustrative pictures, not real clients.</p>
-        </div>
-      </section>
+      <section id="people" className="s-sec h-cream"><div className="s-wrap"><Personas /></div></section>
 
       <section className="s-sec h-less">
         <div className="s-wrap">
@@ -108,11 +96,13 @@ export default function LandingPage() {
             <h2 className="s-h2">Hear it from Rao</h2>
           </div>
           <VideoTheatre videos={VIDEOS.slice(0, 5)} />
-          <p className="u-more"><Link className="s-link" to="/resources">More videos and Rao’s book</Link></p>
+          <p className="u-more"><Link className="s-link" to="/resources">See all the videos</Link></p>
         </div>
       </section>
 
-      <section className="s-sec m-soft h-less">
+      <BookPromo />
+
+      <section className="s-sec h-less">
         <div className="s-wrap u-help">
           <div>
             <h2 className="s-h2">Before you decide</h2>
@@ -129,27 +119,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="seasonal" className="s-sec h-less">
-        <div className="s-wrap u-season">
-          <img src={stay} width={705} height={673} loading="lazy" alt="Two travellers being welcomed by RetireHow staff" />
-          <div>
-            <p className="u-opt">Optional, with our sister service RetireHow</p>
-            <h2 className="s-h2">Curious about a season somewhere warmer?</h2>
-            <p>
-              DollarFar looks after your numbers. RetireHow arranges supported
-              stays of a few months, for people who want to live somewhere new
-              for part of the year.
-            </p>
-            <ul className="u-faces" aria-label="People RetireHow is for">
-              {STAY_PEOPLE.map((p) => <li key={p.name}><img src={p.photo} alt="" loading="lazy" />{p.name}</li>)}
-            </ul>
-            <div className="s-row">
-              <a className="s-btn s-btn-line" href={RETIREHOW_URL}>Visit RetireHow</a>
-              <Link className="s-link" to="/money-stretch">Check what it could cost first</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Ecosystem />
+      <PocBanner />
+      <SongSection />
 
       <section className="z-end">
         <div className="s-wrap">

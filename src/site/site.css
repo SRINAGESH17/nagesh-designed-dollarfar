@@ -46,7 +46,8 @@
 .s-link:hover { color: var(--navy); }
 
 /* Header */
-.s-header { background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 60; }
+.s-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 60; }
+html:has(.s-site) { scroll-padding-top: 84px; }
 .s-header-in { display: flex; align-items: center; justify-content: space-between; min-height: 84px; }
 .s-logo img { width: auto; height: 68px; display: block; }
 .s-nav { display: flex; align-items: center; gap: .35rem; }

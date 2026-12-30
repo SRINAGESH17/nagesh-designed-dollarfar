@@ -1,4 +1,4 @@
-import PageHead from "../../../site/PageHead";
+import PocHead from "../../../site/PocHead";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import useTitle from "../../../hooks/useTitle";
@@ -10,7 +10,7 @@ export default function VijayawadaBasePage() {
   }, []);
   return (
     <>
-      <PageHead title="Why Vijayawada Works as a Base for Seasonal Living" />
+      <PocHead title="Why Vijayawada Works as a Base for Seasonal Living" />
     <div className="s-legacy min-h-screen dark:bg-[#0f1720] dark:text-gray-200 py-8 print:bg-white md:px-10 px-3 text-xl">
       <div>
         {/* Card Section */}

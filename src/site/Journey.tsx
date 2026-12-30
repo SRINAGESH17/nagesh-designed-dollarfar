@@ -1,0 +1,43 @@
+import { Link } from "react-router-dom";
+import worry from "./img/couple-planning.webp";
+import plan from "./img/net-worth.webp";
+import rao from "./img/rao-movva.webp";
+import bridge from "./img/vijayawada-bridge.webp";
+import { SESSION_PRICE } from "./config";
+
+const STEPS = [
+  { photo: worry, thought: "Will our savings last?", title: "Start with a free tool", text: "Type in a few numbers and see an age, not a guess. Nobody asks you to sign up.", to: "/retirement-simulator", link: "Check how long it could last" },
+  { photo: plan, thought: "What could we change?", title: "Plan where you can save", text: "Try a budget, or see what a few months somewhere less expensive could do for your savings.", to: "/money-stretch", link: "See how far your money stretches" },
+  { photo: rao, thought: "Can someone go through this with us?", title: "Book a call with Rao", text: `Two online sessions for ${SESSION_PRICE}. Bring your result and leave with your next steps written down.`, to: "/human-guidance", link: "See how a call works" },
+  { photo: bridge, thought: "Could we try it before we decide?", title: "Test it for a season", text: "Our Proof of Concept is a supported stay of one to three months in Vijayawada. It’s optional.", to: "/how-poc-works", link: "See the Proof of Concept" },
+];
+
+/** The visitor's own story, from the first worry to trying a season away. */
+export default function Journey() {
+  return (
+    <div className="x-journey">
+      <div className="h-head">
+        <h2 className="s-h2">Your journey, one question at a time</h2>
+        <p className="s-lead">You can stop at any step.</p>
+      </div>
+      <div className="x-road">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M14 12.5C14 26 86 24 86 37.5C86 51 14 49 14 62.5C14 76 86 74 86 87.5" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <ol>
+          {STEPS.map((s, i) => (
+            <li key={s.title}>
+              <img src={s.photo} alt="" loading="lazy" />
+              <div>
+                <p className="x-think">“{s.thought}”</p>
+                <h3><span>{i + 1}.</span> {s.title}</h3>
+                <p>{s.text}</p>
+                <Link className="s-link" to={s.to}>{s.link}</Link>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}

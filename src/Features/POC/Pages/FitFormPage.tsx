@@ -1,4 +1,4 @@
-import PageHead from "../../../site/PageHead";
+import PocHead from "../../../site/PocHead";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -145,7 +145,7 @@ export default function FitFormPage() {
 
   return (
     <>
-      <PageHead title="Proof-of-Concept — Fit Check" />
+      <PocHead title="Proof-of-Concept — Fit Check" />
     <div
       className="s-legacy min-h-screen
       dark:bg-slate-900
