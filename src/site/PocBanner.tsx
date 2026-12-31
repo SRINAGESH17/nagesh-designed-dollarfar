@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import bridge from "./img/vijayawada-bridge.webp";
 import { POC_PAGES } from "./PocHead";
 
-/** Seasonal living, for visitors who want to try it. Opens the four Proof of Concept pages. */
+/** The earlier seasonal living banner. Used only on the Home 2 and Home 3 drafts. */
 export default function PocBanner() {
   return (
     <section id="seasonal" className="x-poc">

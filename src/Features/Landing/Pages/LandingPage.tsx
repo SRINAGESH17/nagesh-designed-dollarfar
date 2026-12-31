@@ -7,8 +7,8 @@ import GuidePath from "../../../site/GuidePath";
 import Journey from "../../../site/Journey";
 import { MeetingOffer } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
-import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
+import WinterBanner from "../../../site/WinterBanner";
 import SongSection from "../../../site/SongSection";
 import ToolCards from "../../../site/ToolCards";
 import VideoTheatre from "../../../site/VideoTheatre";
@@ -90,7 +90,7 @@ export default function LandingPage() {
       </section>
 
       <Ecosystem />
-      <PocBanner />
+      <WinterBanner />
       <SongSection />
 
       <section className="z-end">
