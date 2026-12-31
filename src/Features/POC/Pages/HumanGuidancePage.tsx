@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import HumanGuidance from "../Components/HumanGuidance";
 import GuidePath from "../../../site/GuidePath";
+import { CARD_PRICE } from "../../../site/config";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
 import { TOPICS, topicFor } from "../../../site/sessions";
 import rao from "../../../site/img/rao-movva.webp";
@@ -37,7 +38,7 @@ export default function HumanGuidancePage() {
               <Link className="s-link" to="/about">Who is Rao Movva?</Link>
             </div>
             <img src={rao} width={720} height={968} alt="Rao Movva" />
-            <PriceCard to="#book" label="Choose a time" />
+            <PriceCard to="#book" price={CARD_PRICE} noun="meetings" label="Choose a time" />
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
 import GrowingGap from "../../../site/GrowingGap";
 import Journey from "../../../site/Journey";
-import { MeetingOffer } from "../../../site/MeetingPlan";
+import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
 import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
@@ -109,7 +109,15 @@ export default function HomeTwoPage() {
 
       <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
 
-      <MeetingOffer />
+      <section className="s-sec m-dark">
+        <div className="s-wrap">
+          <div className="h-head">
+            <h2 className="s-h2">Make sense of the numbers with Rao</h2>
+            <p className="s-lead">Two online meetings. One to understand your result, one to compare your choices.</p>
+          </div>
+          <div className="m-offer"><MeetingPlan /><PriceCard /></div>
+        </div>
+      </section>
 
       <section className="s-sec"><div className="s-wrap"><RaoTrust /></div></section>
 

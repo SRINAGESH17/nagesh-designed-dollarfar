@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, Minus } from "lucide-react";
 import rao from "./img/rao-movva.webp";
+import { CARD_PRICE } from "./config";
 import { PriceCard } from "./MeetingPlan";
 import { CAREER, CLIENTS, LETTERS, RAO_LINKEDIN } from "./rao";
 import { Proof } from "./RaoTrust";
@@ -117,7 +118,7 @@ export default function AboutPage() {
               investments or insurance, or give personal financial advice.
             </p>
           </div>
-          <PriceCard to="/human-guidance" label="See how meetings work" />
+          <PriceCard to="/human-guidance" price={CARD_PRICE} noun="meetings" label="See how meetings work" />
         </div>
       </section>
 

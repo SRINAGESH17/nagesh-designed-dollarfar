@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { CalendarClock, FileText, Video } from "lucide-react";
-import { SESSION_PRICE } from "./config";
+import { CARD_PRICE, SESSION_PRICE } from "./config";
 
 const SESSIONS = [
   {
@@ -29,33 +29,33 @@ export function MeetingPlan() {
 }
 
 /** The price and everything it covers, with nothing left to guess. */
-export function PriceCard({ to = "/human-guidance#book", label = "Book a meeting with Rao" }: { to?: string; label?: string }) {
+export function PriceCard({ to = "/human-guidance#book", label = "Choose a time with Rao", price = SESSION_PRICE, noun = "sessions" }: { to?: string; label?: string; price?: string; noun?: "sessions" | "meetings" }) {
   return (
     <div className="m-price">
-      <p className="m-amount"><strong>{SESSION_PRICE}</strong> <span>one payment for both meetings</span></p>
+      <p className="m-amount"><strong>{price}</strong> <span>one payment for both {noun}</span></p>
       <ul>
         <li><Video size={22} aria-hidden="true" /> Two 30-minute online meetings with Rao</li>
         <li><CalendarClock size={22} aria-hidden="true" /> 12 months to use both</li>
         <li><FileText size={22} aria-hidden="true" /> Bring any DollarFar result, or just a question</li>
       </ul>
       {to.startsWith("#") ? <a className="s-btn s-btn-main" href={to}>{label}</a> : <Link className="s-btn s-btn-main" to={to}>{label}</Link>}
-      <p>It doesn’t renew. Meetings are education, not financial advice, and no investments or insurance are sold.</p>
+      <p>It doesn’t renew. {noun === "meetings" ? "Meetings" : "Sessions"} are education, not financial advice, and no investments or insurance are sold.</p>
     </div>
   );
 }
 
-/** The paid meeting on the home pages: what Rao offers, in plain sentences, beside the price. */
+/** The paid meeting on the home page: what Rao offers, in full sentences, beside the price. */
 export function MeetingOffer() {
   return (
     <section className="s-sec m-warm">
       <div className="s-wrap m-offer">
         <div className="m-say">
-          <h2 className="s-h2">Want help making sense of your result?</h2>
-          <p className="m-lead">Meet Rao online and go through it together. He explains what your number means in plain words, and checks with you that the figures behind it are realistic.</p>
-          <p>Then you compare your main choices side by side, such as retiring later or spending less, so you can see what each one changes. You leave with a written list of what to look into next, and who to ask.</p>
-          <p>The calculators are free, and many people won’t need more than that. A meeting is there if you’d like to talk it through.</p>
+          <h2 className="s-h2">Review your retirement results with Rao</h2>
+          <p className="m-lead">You are invited to meet with Rao Movva online to review your retirement results. He will explain each figure clearly and confirm with you that the assumptions behind it reflect your circumstances.</p>
+          <p>Together, you will consider the options available to you, such as retiring later or adjusting your spending, and the effect each may have on your retirement.</p>
+          <p>Our calculators remain free for you to use at any time. Should you wish to discuss your results further, it would be our pleasure to arrange a meeting for you.</p>
         </div>
-        <PriceCard />
+        <PriceCard price={CARD_PRICE} noun="meetings" label="Book a meeting with Rao" />
       </div>
     </section>
   );

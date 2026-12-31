@@ -1,5 +1,7 @@
 /** Facts that appear in more than one place. Change them here only. */
 export const SESSION_PRICE = "C$199";
+/** The same price, as the client wants it written on the price cards. */
+export const CARD_PRICE = "CAD$199";
 export const CONTACT_EMAIL = "rao.movva@retirehow.com";
 export const CONTACT_PHONE = "+1 (289) 815-3631";
 export const CONTACT_PHONE_HREF = "tel:+12898153631";
