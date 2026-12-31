@@ -698,7 +698,7 @@
 .x-song { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--columns); align-items: center; }
 .x-song .s-lead { margin-top: var(--s2); }
 
-/* Book a call, bottom left */
+/* Book a meeting, bottom left */
 .x-call { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 54; display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .6rem 1.25rem; border-radius: 30px; background: var(--orange); color: var(--navy); font-weight: 700; border: 2px solid #fff; box-shadow: 0 6px 20px rgb(18 48 74 / .28); }
 .x-call:hover { background: #ffb469; }
 

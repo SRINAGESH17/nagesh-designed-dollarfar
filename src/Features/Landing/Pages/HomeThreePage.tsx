@@ -25,7 +25,7 @@ export default function HomeThreePage() {
             <p className="s-lead">Try it here with two sliders. Then check your own numbers for free, or go through them with Rao.</p>
             <div className="s-row">
               <Link className="s-btn s-btn-main" to="/retirement-simulator">Start my free retirement check</Link>
-              <Link className="s-btn s-btn-line" to="/human-guidance">Book a call</Link>
+              <Link className="s-btn s-btn-line" to="/human-guidance">Book a meeting</Link>
             </div>
             <p className="e-free">Free to use. No account needed. You can see and change every assumption.</p>
             <p className="y-poc"><Link className="s-link" to="/how-poc-works">Thinking of a winter in India? See our Proof of Concept <ArrowRight size={18} aria-hidden="true" /></Link></p>
@@ -93,7 +93,7 @@ export default function HomeThreePage() {
           <h2 className="s-h2">Ready to find out how long it could last?</h2>
           <div className="s-row">
             <Link className="s-btn s-btn-main" to="/retirement-simulator">Start my free retirement check</Link>
-            <Link className="s-btn s-btn-line" to="/human-guidance">Book a call</Link>
+            <Link className="s-btn s-btn-line" to="/human-guidance">Book a meeting</Link>
           </div>
         </div>
       </section>

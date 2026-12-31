@@ -18,7 +18,7 @@ export default function BookCall() {
   if (pathname === "/human-guidance" || early) return null;
   return (
     <Link className="x-call no-print" to="/human-guidance" state={{ from: pathname }}>
-      <CalendarDays size={22} aria-hidden="true" /> Book a call
+      <CalendarDays size={22} aria-hidden="true" /> Book a meeting
     </Link>
   );
 }

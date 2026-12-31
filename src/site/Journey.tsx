@@ -8,7 +8,7 @@ import { SESSION_PRICE } from "./config";
 const STEPS = [
   { photo: worry, thought: "Will our savings last?", title: "Start with a free tool", text: "Type in a few numbers and see an age, not a guess. Nobody asks you to sign up.", to: "/retirement-simulator", link: "Check how long it could last" },
   { photo: plan, thought: "What could we change?", title: "Plan where you can save", text: "Try a budget, or see what a few months somewhere less expensive could do for your savings.", to: "/money-stretch", link: "See how far your money stretches" },
-  { photo: rao, thought: "Can someone go through this with us?", title: "Book a call with Rao", text: `Two online sessions for ${SESSION_PRICE}. Bring your result and leave with your next steps written down.`, to: "/human-guidance", link: "See how a call works" },
+  { photo: rao, thought: "Can someone go through this with us?", title: "Book a meeting with Rao", text: `Two online sessions for ${SESSION_PRICE}. Bring your result and leave with your next steps written down.`, to: "/human-guidance", link: "See how a meeting works" },
   { photo: bridge, thought: "Could we try it before we decide?", title: "Test it for a season", text: "Our Proof of Concept is a supported stay of one to three months in Vijayawada. It’s optional.", to: "/how-poc-works", link: "See the Proof of Concept" },
 ];
 
