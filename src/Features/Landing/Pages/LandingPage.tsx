@@ -3,7 +3,6 @@ import couple from "../../../site/img/couple-planning.webp";
 import { AskPanel } from "../../../site/AskDollarFar";
 import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
-import GrowingGap from "../../../site/GrowingGap";
 import GuidePath from "../../../site/GuidePath";
 import Journey from "../../../site/Journey";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
@@ -66,10 +65,6 @@ export default function LandingPage() {
       </section>
 
       <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
-
-      <section className="s-sec h-cream">
-        <div className="s-wrap"><GrowingGap /></div>
-      </section>
 
       <section className="s-sec m-dark">
         <div className="s-wrap">
