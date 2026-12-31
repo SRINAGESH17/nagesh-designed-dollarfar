@@ -23,7 +23,7 @@ The finished site is written to `dist`.
 
 - `src/site`: header, footer, page styles, consent banner and shared text
 - `src/site/config.ts`: price, contact details, menu, tool list, videos and song
-- `src/site/QuickLook.tsx` and `src/site/quickLook.ts`: the savings picture on the home page. It is a simple estimate, separate from the retirement simulator
+- `src/site/quickLook.ts`: the simple savings estimate behind the sliders on Home 2, Home 3 and the Tools page. It is separate from the retirement simulator
 - `src/site/calc.tsx`: the screen parts the calculators share. It only displays figures; formulas stay in each tool
 - `src/site/MeetingPlan.tsx` and `src/site/sessions.ts`: what the paid sessions include, and the questions suggested beside each result
 - `src/site/answers.ts`: the prepared answers in Ask DollarFar. It is not a live chat or AI

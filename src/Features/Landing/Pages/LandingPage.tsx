@@ -8,7 +8,6 @@ import Journey from "../../../site/Journey";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
 import PocBanner from "../../../site/PocBanner";
-import QuickLook from "../../../site/QuickLook";
 import RaoTrust from "../../../site/RaoTrust";
 import SongSection from "../../../site/SongSection";
 import ToolCards from "../../../site/ToolCards";
@@ -50,16 +49,6 @@ export default function LandingPage() {
             <p className="s-lead">Find the right tool for your retirement planning, lifestyle and financial decisions.</p>
           </div>
           <ToolCards />
-        </div>
-      </section>
-
-      <section className="s-sec">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">See your number in ten seconds</h2>
-            <p className="s-lead">Move the sliders. The chart shows your savings going down as you spend them.</p>
-          </div>
-          <QuickLook />
         </div>
       </section>
 
