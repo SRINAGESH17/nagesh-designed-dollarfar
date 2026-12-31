@@ -145,7 +145,7 @@ export default function POCBridgePage() {
                 <Link to="/human-guidance">
                   <div className="flex justify-end">
                     <button className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold">
-                      Book A Meeting (C$199)
+                      Book A Meeting (CAD$199)
                     </button>
                   </div>
                 </Link>

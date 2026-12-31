@@ -97,7 +97,7 @@ export function TalkLink() {
   const { pathname } = useLocation();
   return (
     <Link className="c-talk no-print" to="/human-guidance" state={{ from: pathname }}>
-      <span><strong>Not sure what this means for you?</strong> Go through this result with Rao, C$199 for two sessions.</span>
+      <span><strong>Not sure what this means for you?</strong> Go through this result with Rao, CAD$199 for two meetings.</span>
       <ArrowRight aria-hidden="true" />
     </Link>
   );

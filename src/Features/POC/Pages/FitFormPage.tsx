@@ -209,7 +209,7 @@ export default function FitFormPage() {
 
               <Link to="/human-guidance">
                 <button className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold">
-                  Prefer clarity first (C$199)
+                  Prefer clarity first (CAD$199)
                 </button>
               </Link>
             </div>

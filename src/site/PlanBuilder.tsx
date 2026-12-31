@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { TOOLS } from "./config";
+import { DRAFT_PRICE, isDraftHome, SESSION_PRICE, TOOLS } from "./config";
 import { Answers, makePlan, POINTS, QUESTIONS, triedLine } from "./planner";
 
 /** Four questions, then the problem in words, the tool to open first, and what follows. */
 export default function PlanBuilder() {
+  const { pathname } = useLocation();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const heading = useRef<HTMLHeadingElement>(null);
@@ -80,7 +81,7 @@ export default function PlanBuilder() {
           </div>
           <div className="p-talk">
             <p>Would you like someone to go through it with you?</p>
-            <Link className="s-btn s-btn-line" to="/human-guidance">See meetings with Rao, C$199</Link>
+            <Link className="s-btn s-btn-line" to="/human-guidance">See meetings with Rao, {isDraftHome(pathname) ? DRAFT_PRICE : SESSION_PRICE}</Link>
           </div>
           <p className="p-then">Useful after that: {plan.slice(1).map(({ path, tool }, i) => <span key={path}>{i > 0 && " and "}<Link className="s-link" to={path}>{tool.name}</Link></span>)}</p>
         </div>

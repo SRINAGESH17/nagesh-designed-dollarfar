@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Check, Minus } from "lucide-react";
 import rao from "./img/rao-movva.webp";
-import { CARD_PRICE } from "./config";
 import { PriceCard } from "./MeetingPlan";
 import { CAREER, CLIENTS, LETTERS, RAO_LINKEDIN } from "./rao";
 import { Proof } from "./RaoTrust";
@@ -10,7 +9,7 @@ const COMPARE = [
   ["Based on what worked for them", "Based on 24 years of planning with many different families"],
   ["One idea, for everyone", "Your own numbers, looked at one by one"],
   ["You don’t know who is being paid to say it", "No investments or insurance to sell you"],
-  ["Ends when the video or the coffee does", "Two booked meetings, with a list of next steps"],
+  ["Ends when the video or the coffee does", "Two booked meetings, with time to consider your options"],
 ];
 
 export default function AboutPage() {
@@ -118,7 +117,7 @@ export default function AboutPage() {
               investments or insurance, or give personal financial advice.
             </p>
           </div>
-          <PriceCard to="/human-guidance" price={CARD_PRICE} noun="meetings" label="See how meetings work" />
+          <PriceCard to="/human-guidance" label="See how meetings work" />
         </div>
       </section>
 

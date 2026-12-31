@@ -1,8 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import HumanGuidance from "../Components/HumanGuidance";
 import GuidePath from "../../../site/GuidePath";
-import { CARD_PRICE } from "../../../site/config";
-import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
+import { MeetingMessage, PriceCard } from "../../../site/MeetingPlan";
 import { TOPICS, topicFor } from "../../../site/sessions";
 import rao from "../../../site/img/rao-movva.webp";
 
@@ -29,24 +28,26 @@ export default function HumanGuidancePage() {
           <GuidePath current={3} />
           <div className="m-head-in">
             <div>
-              <h1>Ready to make sense of your retirement numbers?</h1>
+              <h1>Review your retirement results with Rao</h1>
               <p className="s-lead">
-                In two online meetings, Rao Movva goes through your results with
-                you, in plain words, and helps you see your choices. He spent
-                24 years in Canadian banking.
+                Rao Movva will be pleased to meet with you online, in two
+                meetings of 30 minutes each. He brings 24 years of experience in
+                Canadian banking.
               </p>
               <Link className="s-link" to="/about">Who is Rao Movva?</Link>
             </div>
             <img src={rao} width={720} height={968} alt="Rao Movva" />
-            <PriceCard to="#book" price={CARD_PRICE} noun="meetings" label="Choose a time" />
+            <PriceCard to="#book" label="Choose a time" />
           </div>
         </div>
       </section>
 
       <section className="s-sec">
         <div className="s-wrap">
-          <h2 className="s-h2 h-head">What happens in each session</h2>
-          <MeetingPlan />
+          <div className="m-say">
+            <h2 className="s-h2">What the meetings offer</h2>
+            <MeetingMessage />
+          </div>
         </div>
       </section>
 
@@ -73,7 +74,7 @@ export default function HumanGuidancePage() {
             <h2 className="s-h2">Book your first meeting</h2>
             <p className="s-lead">Pick a time first, so you know it suits you before you pay.</p>
             <p className="s-note">
-              Your second session is already included. Book it when you’re ready,
+              Your second meeting is already included. Book it when you’re ready,
               with the same email address, within 12 months of paying.
             </p>
             <p className="s-note">

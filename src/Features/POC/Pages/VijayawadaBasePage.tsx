@@ -267,7 +267,7 @@ export default function VijayawadaBasePage() {
                 </Link>
                 <Link to="/human-guidance">
                   <button className="border border-gray-300 hover:bg-brand-navy hover:text-text-white active:scale-95 rounded-button px-6 py-3 transition font-bold">
-                    Book A Meeting (C$199)
+                    Book A Meeting (CAD$199)
                   </button>
                 </Link>
               </div>

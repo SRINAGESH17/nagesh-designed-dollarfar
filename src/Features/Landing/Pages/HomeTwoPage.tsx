@@ -14,7 +14,7 @@ import Runway from "../../../site/Runway";
 import SongSection from "../../../site/SongSection";
 import ToolCards from "../../../site/ToolCards";
 import VideoTheatre from "../../../site/VideoTheatre";
-import { SESSION_PRICE, VIDEOS } from "../../../site/config";
+import { DRAFT_PRICE, VIDEOS } from "../../../site/config";
 
 /**
  * Second home page for Rao to compare, at /home-2.
@@ -37,7 +37,7 @@ export default function HomeTwoPage() {
             <Link className="s-btn s-btn-main" to="/retirement-simulator">Start my free retirement check</Link>
             <p className="e-free">Free to use. No account needed. You can see and change every assumption.</p>
             <div className="e-also">
-              <Link className="s-link" to="/human-guidance">Prefer to go through it with Rao? Two sessions, {SESSION_PRICE} <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link className="s-link" to="/human-guidance">Prefer to go through it with Rao? Two sessions, {DRAFT_PRICE} <ArrowRight size={18} aria-hidden="true" /></Link>
               <a className="s-link" href="#tools">See all eight free tools <ArrowDown size={18} aria-hidden="true" /></a>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function HomeTwoPage() {
               <h3>I’d rather talk to someone</h3>
               <ol>
                 <li>Skip the calculators if you like</li>
-                <li>Choose a time and pay {SESSION_PRICE} for two sessions</li>
+                <li>Choose a time and pay {DRAFT_PRICE} for two sessions</li>
                 <li>Work through your decision with Rao</li>
               </ol>
               <Link className="s-btn s-btn-line" to="/human-guidance">See how sessions work</Link>

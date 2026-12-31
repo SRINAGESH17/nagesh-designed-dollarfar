@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 const STEPS = [
   { to: "/#start", title: "Name your question", note: "Four quick taps" },
   { to: "/tools", title: "See your number", note: "Free, no account" },
-  { to: "/human-guidance", title: "Talk it through with Rao", note: "Optional, C$199" },
+  { to: "/human-guidance", title: "Talk it through with Rao", note: "Optional, CAD$199" },
 ];
 
 /** The one path through the site. Shown wherever a visitor might ask "what now?" */

@@ -22,7 +22,7 @@ export default function ToolNext() {
             <ul className="s-ticks">{topic.ask.map((a) => <li key={a}>{a}</li>)}</ul>
           </div>
           <div className="n-deal">
-            <p><strong>{SESSION_PRICE}</strong> for two 30-minute online sessions</p>
+            <p><strong>{SESSION_PRICE}</strong> for two 30-minute online meetings</p>
             <Link className="s-btn s-btn-main" to="/human-guidance" state={{ from: pathname }}>Book a meeting</Link>
             <p>Education, not financial advice.</p>
           </div>

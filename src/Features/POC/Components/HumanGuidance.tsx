@@ -213,7 +213,7 @@ export default function HumanGuidance(): JSX.Element {
     <dl className="b-sum">
       <div><dt>Your time</dt><dd>{slot ? <>{dayOf(slot)}<br />{timeOf(slot)}, {zoneName}</> : "You’ll choose it after paying"}</dd></div>
       <div><dt>With</dt><dd>Rao Movva, online, 30 minutes</dd></div>
-      {!active && <div><dt>Total</dt><dd><strong>{SESSION_PRICE}</strong> for this session and a second one</dd></div>}
+      {!active && <div><dt>Total</dt><dd><strong>{SESSION_PRICE}</strong> for this meeting and a second one</dd></div>}
     </dl>
   );
 
@@ -332,7 +332,7 @@ export default function HumanGuidance(): JSX.Element {
             <li>A rough idea of your savings, pensions and monthly spending</li>
             <li>The one question you most want answered</li>
           </ul>
-          {left > 0 && <button type="button" className="s-btn s-btn-line b-wide" onClick={() => { setSlot(""); setDate(""); setProblem(""); go("time"); }}>Book my second session now</button>}
+          {left > 0 && <button type="button" className="s-btn s-btn-line b-wide" onClick={() => { setSlot(""); setDate(""); setProblem(""); go("time"); }}>Book my second meeting now</button>}
         </div>
       )}
     </div>

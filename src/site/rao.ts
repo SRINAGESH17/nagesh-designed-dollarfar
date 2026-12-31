@@ -20,7 +20,7 @@ export const CAREER = [
   { when: "2006 to 2011", where: "RBC Wealth Management", role: "Financial planner", did: "He looked after a $107 million book of business and ranked 73rd of 1,005 planners nationally when he left.", you: "He has turned many people’s savings, debts and goals into one plan." },
   { when: "2011 to 2012", where: "TD Waterhouse", role: "Senior private banker", did: "He gave executives, professionals and wealthy families written wealth plans, including their retirement plans.", you: "He is used to explaining hard choices in plain words." },
   { when: "2012 to 2024", where: "TD Wealth Private Wealth Management", role: "Wealth advisor", did: "He advised high-net-worth and ultra-high-net-worth clients, and brought tax, estate and trust specialists together around each of them.", you: "He knows which questions to ask, and which expert to take them to." },
-  { when: "2024 to today", where: "RetireHow and DollarFar", role: "Founder", did: "He founded both to help middle-class families retire better.", you: "You can sit down with him for C$199." },
+  { when: "2024 to today", where: "RetireHow and DollarFar", role: "Founder", did: "He founded both to help middle-class families retire better.", you: "You can sit down with him for CAD$199." },
 ];
 
 export const CLIENTS = ["Entrepreneurs", "Executives", "Professionals", "Wealthy families", "Estates and trusts", "Charities"];

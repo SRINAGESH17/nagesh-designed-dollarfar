@@ -248,7 +248,7 @@ export default function HowPOCWorksPage() {
                   <div className="flex justify-start mt-3">
                     <Link to="/human-guidance">
                       <button className="bg-brand-navy text-text-white hover:bg-brand-navyHover active:scale-95 rounded-button px-6 py-3 transition font-bold">
-                        Human Guidance (C$199)
+                        Human Guidance (CAD$199)
                       </button>
                     </Link>
                   </div>
