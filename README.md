@@ -3,7 +3,7 @@
 The public website, six free retirement tools and admin dashboard for DollarFar.com.
 Built with React, TypeScript, Vite and Tailwind CSS.
 
-## Run it
+## Run it.
 
 Use Node.js 20.19 or newer.
 
