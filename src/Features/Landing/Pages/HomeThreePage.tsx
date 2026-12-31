@@ -5,7 +5,7 @@ import { AskPanel } from "../../../site/AskDollarFar";
 import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
 import Journey from "../../../site/Journey";
-import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
+import { MeetingOffer } from "../../../site/MeetingPlan";
 import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
 import Runway from "../../../site/Runway";
@@ -53,15 +53,7 @@ export default function HomeThreePage() {
 
       <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
 
-      <section className="s-sec m-dark">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">Make sense of the numbers with Rao</h2>
-            <p className="s-lead">Two online meetings. One to understand your result, one to compare your choices.</p>
-          </div>
-          <div className="m-offer"><MeetingPlan /><PriceCard /></div>
-        </div>
-      </section>
+      <MeetingOffer />
 
       <section className="s-sec"><div className="s-wrap"><RaoTrust /></div></section>
 

@@ -5,7 +5,7 @@ import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
 import GuidePath from "../../../site/GuidePath";
 import Journey from "../../../site/Journey";
-import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
+import { MeetingOffer } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
 import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
@@ -54,18 +54,7 @@ export default function LandingPage() {
 
       <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
 
-      <section className="s-sec m-dark">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">Ready to know where you stand?</h2>
-            <p className="s-lead">Bring your number to Rao. In two online meetings, he helps you understand it and see your choices.</p>
-          </div>
-          <div className="m-offer">
-            <MeetingPlan />
-            <PriceCard />
-          </div>
-        </div>
-      </section>
+      <MeetingOffer />
 
       <section className="s-sec">
         <div className="s-wrap"><RaoTrust /></div>
