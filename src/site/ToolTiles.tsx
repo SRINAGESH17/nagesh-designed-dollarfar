@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Slider from "./Slider";
 import { TOOLS } from "./config";
+import { costEscape, startWith } from "./costEscape";
+import { project, START } from "./projection";
 import { quickLook } from "./quickLook";
 
 const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-CA")}`;
@@ -110,10 +112,45 @@ function WorthExample() {
   );
 }
 
+function LongerExample() {
+  const [months, setMonths] = useState(3);
+  const r = costEscape({ ...startWith("CA", "couple"), port: 750000, months });
+  const [stay, go] = [r.atHome.runsOut ?? 95, r.escape.runsOut ?? 95];
+  return (
+    <>
+      <div className="t-bars" aria-hidden="true">
+        <i style={{ width: `${((stay - 60) / 35) * 100}%`, background: "#7fd1cd" }}>Home</i>
+        <i style={{ width: `${((go - 60) / 35) * 100}%`, background: "#f5a04f" }}>Away</i>
+      </div>
+      <p role="status">Savings last to <strong>{r.escape.runsOut ? `age ${go}` : "95 or later"}</strong> instead of {r.atHome.runsOut ? `age ${stay}` : "95 or later"}</p>
+      <Slider id="t-longer" label="Months away each year" value={months} min={1} max={6} text={String(months)} onChange={setMonths} />
+      <small>Example: a couple aged 65 with $750,000 saved, spending $7,500 a month.</small>
+    </>
+  );
+}
+
+function ProjectionExample() {
+  const [spend, setSpend] = useState(4600);
+  const p = project({ ...START, spend });
+  const to = p.runsOut ? Math.floor(p.runsOut) : 95;
+  return (
+    <>
+      <div className="t-bars" aria-hidden="true">
+        <i style={{ width: `${((to - 60) / 35) * 100}%`, background: "#0d6464", color: "#fff" }}>Covered</i>
+      </div>
+      <p role="status">Spending {money(spend)} a month is covered <strong>{p.runsOut ? `to age ${to}` : "past age 95"}</strong></p>
+      <Slider id="t-projection" label="Monthly spending" value={spend} min={3000} max={8000} step={100} text={money(spend)} onChange={setSpend} />
+      <small>Example: a couple retiring at 65 with $480,000 saved today.</small>
+    </>
+  );
+}
+
 const EXAMPLES: Record<string, ReactNode> = {
   "/retirement-simulator": <LastExample />,
   "/cost-of-living-comparison": <CityExample />,
-  "/money-stretch": <MonthsExample />,
+  "/simple-money-stretch": <MonthsExample />,
+  "/money-stretch": <LongerExample />,
+  "/retirement-projection-tool": <ProjectionExample />,
   "/equity-access-comparison": <HomeExample />,
   "/budget-calculator": <BudgetExample />,
   "/net-worth-calculator": <WorthExample />,

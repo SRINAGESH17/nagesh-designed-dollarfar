@@ -9,8 +9,16 @@ export const TOPICS: Record<string, { from: string; ask: string[] }> = {
     ask: ["What would these prices mean for my own spending?", "Which costs stay the same wherever I live?", "How does this change how long my savings last?"],
   },
   "/money-stretch": {
-    from: "Money Stretch Calculator",
+    from: "Comprehensive Money Stretch",
     ask: ["Are my home and away costs realistic?", "What would I still pay for at home while I’m away?", "What should I check with a tax or insurance professional first?"],
+  },
+  "/simple-money-stretch": {
+    from: "Simple Money Stretch",
+    ask: ["Are my home and away costs realistic?", "Is the saving big enough to be worth the travel?", "What would I still pay for at home while I’m away?"],
+  },
+  "/retirement-projection-tool": {
+    from: "Cost Escape Retirement Projection Tool",
+    ask: ["Which assumption changes my projection most?", "When should I start CPP, OAS or my pension?", "What are my options if there is a shortfall?"],
   },
   "/equity-access-comparison": {
     from: "Home-Equity Access Tool",

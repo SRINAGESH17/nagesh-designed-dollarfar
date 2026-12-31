@@ -84,7 +84,7 @@ export default function SiteHeader() {
                       <NavLink to={i.path}><strong>{i.name}</strong><span>{i.note}</span></NavLink>
                     </li>
                   ))}
-                  {g.id === "tools" && <li className="s-drop-all"><NavLink to="/tools" end>See all six tools together</NavLink></li>}
+                  {g.id === "tools" && <li className="s-drop-all"><NavLink to="/tools" end>See all eight tools together</NavLink></li>}
                 </ul>
               </div>
             );

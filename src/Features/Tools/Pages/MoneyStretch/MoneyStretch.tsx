@@ -11,13 +11,13 @@ import { COUNTRIES, Country, costEscape, Inputs, MEANINGFUL, Party, startWith } 
 const W = 640;
 const H = 280;
 const data = {
-  title: "Money Stretch Calculator",
+  title: "Comprehensive Money Stretch",
   description: "See how living part of the year where money goes further could help your retirement savings last longer.",
 };
 
 /** The Cost Escape™ calculator from RetireHow, in two steps. The sums are in site/costEscape.ts. */
 export default function MoneyStretch() {
-  useTitle("Dollarfar | Money Stretch Calculator");
+  useTitle("Dollarfar | Comprehensive Money Stretch");
   const [step, setStep] = useState<1 | 2>(1);
   const [country, setCountry] = useState<Country>("CA");
   const [party, setParty] = useState<Party>("couple");
@@ -153,7 +153,7 @@ export default function MoneyStretch() {
             <TalkLink />
             <div className="ce-foot no-print">
               <button type="button" className="s-btn s-btn-line" onClick={() => go(1)}>Change my numbers</button>
-              <PrintModal title="Money Stretch Calculator Report" />
+              <PrintModal title="Comprehensive Money Stretch Report" />
             </div>
             <p className="ce-poc no-print"><Link className="s-link" to="/how-poc-works">Want to try it first? See the Proof of Concept in Vijayawada <ArrowRight size={18} aria-hidden="true" /></Link></p>
           </div>

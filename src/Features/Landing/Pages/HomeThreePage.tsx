@@ -6,7 +6,6 @@ import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
 import Journey from "../../../site/Journey";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
-import Personas from "../../../site/Personas";
 import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
 import Runway from "../../../site/Runway";
@@ -45,16 +44,14 @@ export default function HomeThreePage() {
       <section id="tools" className="s-sec m-soft">
         <div className="s-wrap">
           <div className="h-head">
-            <h2 className="s-h2">Six questions, six free calculators</h2>
-            <p className="s-lead">Open the one that sounds like you.</p>
+            <h2 className="s-h2">Eight questions, eight free calculators</h2>
+            <p className="s-lead">Find the right tool for your retirement planning, lifestyle and financial decisions.</p>
           </div>
           <ToolCards />
         </div>
       </section>
 
       <section className="s-sec"><div className="s-wrap"><Journey /></div></section>
-
-      <section id="people" className="s-sec"><div className="s-wrap"><Personas /></div></section>
 
       <section className="s-sec m-dark">
         <div className="s-wrap">

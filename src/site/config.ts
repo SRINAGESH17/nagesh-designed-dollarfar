@@ -9,59 +9,78 @@ export const SITE_URL = "https://dollarfar.com";
 export type Tool = {
   path: string;
   name: string;
+  /** Shorter name for the tabs above each tool. */
+  tab: string;
   question: string;
   summary: string;
   action: string;
 };
 
-/** The six free tools, in the order Rao recommends using them. */
+/** The eight free tools. The menu, tabs, cards and footer all use this order. */
 export const TOOLS: Tool[] = [
   {
     path: "/retirement-simulator",
     name: "60-Second Retirement Simulator",
-    question: "How long could my retirement money last?",
-    summary:
-      "Enter your savings, income and retirement age to see a year-by-year estimate.",
+    tab: "Retirement Simulator",
+    question: "How long could my retirement savings last?",
+    summary: "Enter your savings, income and retirement age to see how long your money could support your retirement.",
     action: "Start my free check",
   },
   {
     path: "/cost-of-living-comparison",
     name: "Cost-of-Living Comparison",
+    tab: "Cost of Living",
     question: "Would my income go further in another city?",
-    summary:
-      "Compare everyday prices, rent and utilities between more than 9,000 cities.",
+    summary: "Compare everyday expenses, rent and utilities across more than 9,000 cities to explore where your money could go further.",
     action: "Compare living costs",
   },
   {
-    path: "/money-stretch",
-    name: "Money Stretch Calculator",
+    path: "/simple-money-stretch",
+    name: "Simple Money Stretch",
+    tab: "Simple Money Stretch",
     question: "Could spending part of the year away lower my costs?",
-    summary:
-      "Compare your costs at home with a few months somewhere less expensive.",
-    action: "Calculate my money stretch",
+    summary: "Compare your everyday expenses at home with the cost of spending a few months somewhere less expensive.",
+    action: "Try the simple version",
   },
   {
     path: "/equity-access-comparison",
     name: "Home-Equity Access Tool",
+    tab: "Home Equity",
     question: "Could my home help support my retirement?",
-    summary:
-      "See a home equity line of credit and a reverse mortgage side by side.",
+    summary: "Explore how a home equity line of credit and a reverse mortgage could help you access your home’s value.",
     action: "Explore home equity",
   },
   {
     path: "/budget-calculator",
     name: "Budget Planner",
+    tab: "Budget Planner",
     question: "Will my income cover my living costs?",
-    summary: "Add up what comes in and what goes out, monthly and yearly.",
+    summary: "Track your income and expenses to understand your monthly and yearly budget.",
     action: "Plan my budget",
   },
   {
     path: "/net-worth-calculator",
     name: "Net Worth Calculator",
+    tab: "Net Worth",
     question: "What do I own, and what do I owe?",
-    summary:
-      "List your assets and debts to see where you stand today.",
+    summary: "Add up your assets and debts to calculate your net worth and understand your financial position.",
     action: "Calculate my net worth",
+  },
+  {
+    path: "/money-stretch",
+    name: "Comprehensive Money Stretch",
+    tab: "Comprehensive Money Stretch",
+    question: "Could my retirement savings go further somewhere else?",
+    summary: "Explore how different living costs and location choices could affect your retirement finances.",
+    action: "Try the detailed version",
+  },
+  {
+    path: "/retirement-projection-tool",
+    name: "Cost Escape Retirement Projection Tool",
+    tab: "Retirement Projection",
+    question: "How could lower living costs change my retirement outlook?",
+    summary: "See how a lower-cost lifestyle could affect your projected retirement finances over time.",
+    action: "Build my projection",
   },
 ];
 

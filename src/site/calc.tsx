@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Info } from "lucide-react";
 import { Tooltip } from "antd";
 
-/** Screen parts shared by all six calculators. They display figures and never work any out. */
+/** Screen parts shared by the calculators. They display figures and never work any out. */
 export const dollars = (n: number) =>
   Number.isFinite(n) ? `${n < 0 ? "−" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-CA")}` : "—";
 

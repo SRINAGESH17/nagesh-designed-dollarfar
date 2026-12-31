@@ -1,11 +1,13 @@
 type Page = { title: string; description: string };
 /** Search titles and descriptions. Pages not listed here are kept out of search. */
 export const SEO: Record<string, Page> = {
-  "/": { title: "DollarFar | Free Canadian retirement tools", description: "See how long your retirement money could last. Six free tools for savings, budget, home equity and cost of living, with personal help if you want it." },
-  "/tools": { title: "Free retirement tools | DollarFar", description: "Six free tools for retirement savings, living costs, budgeting, home equity and net worth. See your results without signing up." },
+  "/": { title: "DollarFar | Free Canadian retirement tools", description: "See how long your retirement money could last. Eight free tools for savings, budget, home equity and cost of living, with personal help if you want it." },
+  "/tools": { title: "Free retirement tools | DollarFar", description: "Eight free tools for retirement savings, living costs, budgeting, home equity and net worth. See your results without signing up." },
   "/retirement-simulator": { title: "How long could my retirement money last? | DollarFar", description: "Enter your savings, income and retirement age to see a free year-by-year estimate of how long your retirement money could last." },
   "/cost-of-living-comparison": { title: "Compare the cost of living between cities | DollarFar", description: "Compare everyday prices, rent and utilities between more than 9,000 cities around the world." },
-  "/money-stretch": { title: "Money Stretch Calculator | DollarFar", description: "Compare your living costs at home with spending part of the year somewhere less expensive." },
+  "/simple-money-stretch": { title: "Simple Money Stretch | DollarFar", description: "Compare your living costs at home with spending part of the year somewhere less expensive." },
+  "/money-stretch": { title: "Comprehensive Money Stretch | DollarFar", description: "See how living part of the year where money goes further could help your retirement savings last longer." },
+  "/retirement-projection-tool": { title: "Cost Escape Retirement Projection Tool | DollarFar", description: "See how government benefits, pensions and savings could cover your cost of living, year by year." },
   "/equity-access-comparison": { title: "HELOC and reverse mortgage comparison | DollarFar", description: "Compare the long-term cost of a home equity line of credit and a reverse mortgage side by side." },
   "/budget-calculator": { title: "Budget planner | DollarFar", description: "Add up your income and expenses to see whether your money covers your living costs." },
   "/net-worth-calculator": { title: "Net worth calculator | DollarFar", description: "List what you own and what you owe to see your net worth today." },

@@ -20,7 +20,7 @@ export default function Ecosystem() {
           <li>
             <img src={clarity} alt="" loading="lazy" />
             <h3>Clarity</h3><p className="x-who">DollarFar.com</p>
-            <p>Understand your numbers with six free tools, before you change anything.</p>
+            <p>Understand your numbers with eight free tools, before you change anything.</p>
             <Link className="s-btn s-btn-main" to="/tools">Open the free tools</Link>
           </li>
           <li>

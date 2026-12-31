@@ -28,7 +28,7 @@ export default function PageHero({ data }: { data: TPageHeroProps }) {
         <p className="s-lead">{data.description}</p>
         <nav ref={tabs} className="s-toolnav no-print" aria-label="Switch tool">
           {TOOLS.map((t) => (
-            <NavLink key={t.path} to={t.path}>{t.name.replace(" Calculator", "").replace("60-Second ", "")}</NavLink>
+            <NavLink key={t.path} to={t.path}>{t.tab}</NavLink>
           ))}
         </nav>
       </div>

@@ -36,7 +36,7 @@ const REASONS: Record<string, (a: Answers) => string> = {
     : "Work out what a month of your life costs. Every other answer depends on it.",
   "/cost-of-living-comparison": () => "Compare prices where you live with a city you’re curious about.",
   "/equity-access-comparison": () => "You own a home, so compare two ways it could provide income.",
-  "/money-stretch": () => "Test what a few months away each year would save after travel.",
+  "/simple-money-stretch": () => "Test what a few months away each year would save after travel.",
   "/net-worth-calculator": () => "List what you own and owe to find your starting point.",
 };
 
@@ -64,7 +64,7 @@ export function makePlan(a: Answers) {
   const order = [
     first,
     "/retirement-simulator",
-    ...(a.worry === "prices" ? ["/money-stretch"] : []),
+    ...(a.worry === "prices" ? ["/simple-money-stretch"] : []),
     ...(a.home === "yes" && a.stage !== "far" ? ["/equity-access-comparison"] : []),
     "/budget-calculator",
     "/net-worth-calculator",

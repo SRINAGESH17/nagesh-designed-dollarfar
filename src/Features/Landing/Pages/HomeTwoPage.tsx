@@ -7,7 +7,6 @@ import Ecosystem from "../../../site/Ecosystem";
 import GrowingGap from "../../../site/GrowingGap";
 import Journey from "../../../site/Journey";
 import { MeetingPlan, PriceCard } from "../../../site/MeetingPlan";
-import Personas from "../../../site/Personas";
 import PlanBuilder from "../../../site/PlanBuilder";
 import PocBanner from "../../../site/PocBanner";
 import RaoTrust from "../../../site/RaoTrust";
@@ -39,7 +38,7 @@ export default function HomeTwoPage() {
             <p className="e-free">Free to use. No account needed. You can see and change every assumption.</p>
             <div className="e-also">
               <Link className="s-link" to="/human-guidance">Prefer to go through it with Rao? Two sessions, {SESSION_PRICE} <ArrowRight size={18} aria-hidden="true" /></Link>
-              <a className="s-link" href="#tools">See all six free tools <ArrowDown size={18} aria-hidden="true" /></a>
+              <a className="s-link" href="#tools">See all eight free tools <ArrowDown size={18} aria-hidden="true" /></a>
             </div>
           </div>
           <Runway />
@@ -88,7 +87,7 @@ export default function HomeTwoPage() {
         <div className="s-wrap">
           <div className="h-head">
             <h2 className="s-h2">What would you like to understand?</h2>
-            <p className="s-lead">Six questions, each with its own free tool.</p>
+            <p className="s-lead">Eight questions, each with its own free tool.</p>
           </div>
           <ToolCards />
         </div>
@@ -141,8 +140,6 @@ export default function HomeTwoPage() {
       </section>
 
       <BookPromo />
-
-      <section id="people" className="s-sec"><div className="s-wrap"><Personas /></div></section>
 
       <Ecosystem />
       <PocBanner />

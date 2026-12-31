@@ -9,6 +9,8 @@ import LandingPage from "../Landing/Pages/LandingPage";
 const BC = lazy(() => import("../Tools/Pages/BC/BC"));
 const EquityAccessComparison = lazy(() => import("../Tools/Pages/EquityAccessComparison/EquityAccessComparison"));
 const MoneyStretch = lazy(() => import("../Tools/Pages/MoneyStretch/MoneyStretch"));
+const SimpleMoneyStretch = lazy(() => import("../Tools/Pages/MoneyStretch/SimpleMoneyStretch"));
+const RetirementProjection = lazy(() => import("../Tools/Pages/RetirementProjection/RetirementProjection"));
 const NetWorthSecondVersion = lazy(() => import("../Tools/Pages/NetWorthSecondVersion/NetWorthSecondVersion"));
 const RetirementSimulator = lazy(() => import("../Tools/Pages/RetirementCalculator/RetirementSimulator"));
 const BgtEduForm = lazy(() => import("../Tools/Pages/BC/BudgetIncomeForms/BgtEduForm"));
@@ -220,6 +222,14 @@ const routes: RouteObject[] = [
         element: <MoneyStretch />,
       },
       {
+        path: "simple-money-stretch",
+        element: <SimpleMoneyStretch />,
+      },
+      {
+        path: "retirement-projection-tool",
+        element: <RetirementProjection />,
+      },
+      {
         path: "equity-access-comparison",
         element: <EquityAccessComparison />,
       },
@@ -364,7 +374,7 @@ const routes: RouteObject[] = [
       },
       { path: "/about", element: <AboutPage /> },
       { path: "/resources", element: <ResourcesPage /> },
-      { path: "/personas", element: <Navigate to="/#people" replace /> },
+      { path: "/personas", element: <Navigate to="/tools" replace /> },
       { path: "/ecosystem", element: <Navigate to="/#ecosystem" replace /> },
       { path: "/listen", element: <Navigate to="/resources" replace /> },
       { path: "/accessibility", element: <AccessibilityPage /> },

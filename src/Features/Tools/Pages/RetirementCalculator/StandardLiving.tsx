@@ -480,7 +480,7 @@ export default function StandardLiving(): JSX.Element {
                   "Money Stretch Calculator (Cost Escape™ Dividend)",
                   null,
                   "Measure how much longer your money could last — without market risk or saving more.",
-                  "/money-stretch",
+                  "/simple-money-stretch",
                 ],
                 [
                   4,
