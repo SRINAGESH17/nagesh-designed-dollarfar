@@ -7,7 +7,7 @@ import comfort from "./img/retirehow-welcome.webp";
 import bridge from "./img/vijayawada-bridge.webp";
 import { isDraftHome, RETIREHOW_URL } from "./config";
 
-/** DollarFar, Cost Escape and RetireHow: how the three fit together. Home 2 and Home 3 keep the earlier colours and photo. */
+/** DollarFar, Cost Escape and RetireHow: how the three fit together. Home 2 and Home 3 keep the earlier colours, photo and PDF link. */
 export default function Ecosystem() {
   const draft = isDraftHome(useLocation().pathname);
   return (
@@ -38,7 +38,7 @@ export default function Ecosystem() {
             <a className="s-btn x-ghost" href={RETIREHOW_URL}>Visit RetireHow.com</a>
           </li>
         </ol>
-        <a className="x-pdf" href={guide} target="_blank" rel="noreferrer"><FileText size={20} aria-hidden="true" /> Read the full ecosystem guide (PDF)</a>
+        {draft && <a className="x-pdf" href={guide} target="_blank" rel="noreferrer"><FileText size={20} aria-hidden="true" /> Read the full ecosystem guide (PDF)</a>}
       </div>
     </section>
   );

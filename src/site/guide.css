@@ -947,5 +947,4 @@
 .ec-light li img { box-shadow: 0 6px 20px rgb(18 48 74 / .14); }
 .ec-light .x-ghost { border-color: var(--navy); color: var(--navy); background: #fff; }
 .ec-light .x-ghost:hover { background: #d3e8ee; }
-.ec-light .x-pdf { color: var(--teal); }
 .ec-light :focus-visible { outline-color: var(--navy); }
