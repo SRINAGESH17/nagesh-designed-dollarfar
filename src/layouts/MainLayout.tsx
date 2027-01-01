@@ -37,7 +37,7 @@ export default function MainLayout() {
   useEffect(() => {
     if (previous.current === area(path)) return;
     previous.current = area(path);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     content.current?.focus({ preventScroll: true });
   }, [path]);
 
