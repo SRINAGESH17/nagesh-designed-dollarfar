@@ -12,7 +12,7 @@ export const SEO: Record<string, Page> = {
   "/budget-calculator": { title: "Budget planner | DollarFar", description: "Add up your income and expenses to see whether your money covers your living costs." },
   "/net-worth-calculator": { title: "Net worth calculator | DollarFar", description: "List what you own and what you owe to see your net worth today." },
   "/human-guidance": { title: "Retirement meetings with Rao Movva | DollarFar", description: "Two 30-minute online meetings to review your DollarFar results. CAD$199 for both. Education, not financial advice." },
-  "/about": { title: "About Rao Movva | DollarFar", description: "Rao Movva spent 24 years at Scotiabank, RBC and TD, advising entrepreneurs, executives and wealthy families. Now he helps you understand your retirement numbers." },
+  "/about": { title: "About Rao Movva | DollarFar", description: "Meet Rao Movva, founder of RetireHow and DollarFar. Shrink the cost of living, not your retirement." },
   "/resources": { title: "Learn with Rao: retirement videos and book | DollarFar", description: "Short videos about retirement money, and Rao Movva’s book Retire How? about Canadian and U.S. retirement benefits." },
   "/book-landing": { title: "Retire How? The book by Rao Movva | DollarFar", description: "A plain-English guide to retirement benefits in Canada and the United States." },
   "/how-poc-works": { title: "How the Proof of Concept works | DollarFar", description: "The scope, limits and aim of the seasonal living Proof of Concept." },

@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 import rao from "./img/rao-movva.webp";
-
-/** The interview linked from Rao's approved founder bio. */
-const INTERVIEW = "https://www.youtube.com/watch?v=ne5yfiHwb9M";
+import { RAO_INTERVIEW } from "./rao";
 
 /** Rao in brief, for the main home page. From the founder bio he approved. The full story is on /about. */
 export default function RaoIntro() {
@@ -25,7 +23,7 @@ export default function RaoIntro() {
           <p>Most retirement planning looks only at income. Rao’s work looks at the other half: what life costs, and how to lower it without living less.</p>
           <div className="ri-go">
             <Link className="s-btn s-btn-main" to="/about">Read Rao’s full story <ArrowRight size={20} aria-hidden="true" /></Link>
-            <a className="s-link" href={INTERVIEW} target="_blank" rel="noopener"><Play size={18} fill="currentColor" aria-hidden="true" /> Watch the founder’s interview<span className="w-tab"> (opens YouTube in a new tab)</span></a>
+            <a className="s-link" href={RAO_INTERVIEW} target="_blank" rel="noopener"><Play size={18} fill="currentColor" aria-hidden="true" /> Watch the founder’s interview<span className="w-tab"> (opens YouTube in a new tab)</span></a>
           </div>
         </div>
       </div>

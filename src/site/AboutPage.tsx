@@ -1,135 +1,105 @@
 import { Link } from "react-router-dom";
-import { Check, Minus } from "lucide-react";
+import { House, PiggyBank, Plane, Play } from "lucide-react";
 import rao from "./img/rao-movva.webp";
-import { PriceCard } from "./MeetingPlan";
-import { CAREER, CLIENTS, LETTERS, RAO_LINKEDIN } from "./rao";
-import { Proof } from "./RaoTrust";
+import { RETIREHOW_URL } from "./config";
+import { LETTERS, RAO_INTERVIEW, RAO_LINKEDIN } from "./rao";
 
-const COMPARE = [
-  ["Based on what worked for them", "Based on 24 years of planning with many different families"],
-  ["One idea, for everyone", "Your own numbers, looked at one by one"],
-  ["You don’t know who is being paid to say it", "No investments or insurance to sell you"],
-  ["Ends when the video or the coffee does", "Two booked meetings, with time to consider your options"],
+const STEPS = [
+  { Icon: House, title: "Keep your home and your life here", text: "You live at home for most of the year, as you do today." },
+  { Icon: Plane, title: "Spend part of the year where costs are lower", text: "Everyday living costs less there, so you spend less without living less." },
+  { Icon: PiggyBank, title: "Your savings last longer", text: "You withdraw less each year, and your retirement gains travel and warmer winters." },
 ];
+const NewTab = () => <span className="w-tab"> (opens in a new tab)</span>;
 
+/** Rao's full story, from the founder bio he approved. */
 export default function AboutPage() {
   return (
-    <>
-      <section className="k-head">
-        <div className="s-wrap k-head-in">
+    <div className="a-page">
+      <section className="a-hero">
+        <div className="s-wrap">
           <div>
-            <p className="k-name">Rao Movva, founder of DollarFar</p>
-            <h1>He advised multimillionaires. Now he’ll go through your numbers.</h1>
-            <p className="s-lead">
-              Rao spent 24 years at Scotiabank, RBC and TD. His clients included
-              entrepreneurs, executives and ultra-high-net-worth families. He
-              started DollarFar for people who never had a private banker.
-            </p>
-            <div className="s-row">
-              <Link className="s-btn s-btn-main" to="/human-guidance">Book a meeting with Rao</Link>
-              <a className="s-link" href={RAO_LINKEDIN}>See his LinkedIn profile</a>
+            <p className="a-name"><strong>Rao Movva</strong>, {LETTERS.map(([a]) => a).join(", ")}</p>
+            <p>Founder, RetireHow Inc., Canada</p>
+            <h1>Shrink the cost of living, not your retirement</h1>
+            <p className="a-tag">Indian-born. Canadian-made. Globally minded.</p>
+            <div className="a-go">
+              <a className="s-btn s-btn-main" href={RAO_INTERVIEW} target="_blank" rel="noopener"><Play size={18} fill="currentColor" aria-hidden="true" /> Watch the founder’s interview<NewTab /></a>
+              <a className="s-link" href={RAO_LINKEDIN} target="_blank" rel="noopener">LinkedIn profile<NewTab /></a>
             </div>
           </div>
           <img src={rao} width={720} height={968} alt="Rao Movva" />
         </div>
       </section>
 
-      <section className="k-proof"><div className="s-wrap"><h2 className="k-hide">Rao’s record in figures</h2><Proof /></div></section>
-
       <section className="s-sec">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">Everyone has an opinion about your retirement</h2>
-            <p className="s-lead">A neighbour, a video, a forum. They may mean well, but it’s your savings on the line.</p>
-          </div>
-          <div className="k-compare">
-            <div>
-              <h3>A tip from someone</h3>
-              <ul>{COMPARE.map(([a]) => <li key={a}><Minus size={22} aria-hidden="true" />{a}</li>)}</ul>
-            </div>
-            <div className="is-rao">
-              <h3>A meeting with Rao</h3>
-              <ul>{COMPARE.map(([, b]) => <li key={b}><Check size={22} aria-hidden="true" />{b}</li>)}</ul>
-            </div>
+        <div className="s-wrap a-two">
+          <h2 className="a-ask">“Will my money support the life I planned?”</h2>
+          <div>
+            <p className="a-lead">Rao Movva heard that question for 24 years across Scotiabank, RBC and TD, most often from clients who had done everything right.</p>
+            <p className="ri-fact">
+              <b aria-hidden="true">61%</b>
+              <span>He was not alone in hearing it. 61% of Canadians under 65 fear running out of money in retirement. <small>2026 CPP Investments Retirement Survey</small></span>
+            </p>
           </div>
         </div>
       </section>
 
       <section className="s-sec m-soft">
-        <div className="s-wrap">
-          <div className="h-head">
-            <h2 className="s-h2">Where his experience comes from</h2>
-            <p className="s-lead">Each step, and what it means when you sit down with him.</p>
+        <div className="s-wrap a-two">
+          <div>
+            <h2 className="s-h2">The fear has a cause</h2>
+            <p>Retirement planning is built around income: how much you will have, and how to make it last.</p>
+            <p>The other half of the equation, what life costs, is left to retirees. As prices rise year after year, savings are asked to give a little more.</p>
           </div>
-          <ol className="k-career">
-            {CAREER.map((c) => (
-              <li key={c.when}>
-                <p className="k-when">{c.when}</p>
-                <div>
-                  <h3>{c.where}</h3>
-                  <p className="k-role">{c.role}</p>
-                  <p>{c.did}</p>
-                </div>
-                <p className="k-you"><strong>For you</strong>{c.you}</p>
-              </li>
-            ))}
-          </ol>
+          <dl className="a-half">
+            <div><dt>Your income</dt><dd>How much you will have, and how to make it last</dd><dd><strong>Planned</strong></dd></div>
+            <div><dt>What life costs</dt><dd>Everyday prices, rising year after year</dd><dd><strong>Left to you</strong></dd></div>
+          </dl>
         </div>
       </section>
 
       <section className="s-sec">
-        <div className="s-wrap k-two">
-          <div>
-            <h2 className="s-h2">Who he has worked with</h2>
-            <ul className="k-clients">{CLIENTS.map((c) => <li key={c}>{c}</li>)}</ul>
-            <p>
-              Some of them were ultra-high-net-worth clients, a term banks
-              usually use for people with US$30 million or more. Their names
-              stay private, and so will yours.
-            </p>
-          </div>
-          <div>
-            <h2 className="s-h2">What he is qualified in</h2>
-            <dl className="k-letters">
-              {LETTERS.map(([a, b, c]) => <div key={a}><dt>{a}</dt><dd><strong>{b}</strong>{c}</dd></div>)}
-            </dl>
-            <p>All four come from the Canadian Securities Institute.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="s-sec m-dark">
-        <div className="s-wrap m-offer">
-          <div className="k-why">
-            <h2 className="s-h2">Why he started DollarFar</h2>
-            <p>
-              Rao describes the mission as “empowering the middle class with
-              financial know-how”. Private clients have someone to look at the
-              whole picture with them. Most people don’t.
-            </p>
-            <p>
-              So the calculators are free, the meetings have one simple price,
-              and his book, <Link to="/book-landing"><em>Retire How?</em></Link>,
-              explains Canadian and U.S. benefits in plain English.
-            </p>
-            <p>
-              DollarFar is for education. It doesn’t manage money, sell
-              investments or insurance, or give personal financial advice.
-            </p>
-          </div>
-          <PriceCard to="/human-guidance" label="See how meetings work" />
-        </div>
-      </section>
-
-      <section className="k-source">
         <div className="s-wrap">
-          <p className="s-note">
-            Career details come from Rao’s <a className="s-link" href={RAO_LINKEDIN}>LinkedIn profile</a> and
-            his TD Wealth biography. Rankings and amounts are as he reports them, in Canadian dollars, for the years shown.
-            Scotiabank, RBC and TD are not connected with DollarFar and don’t endorse it.
-          </p>
+          <h2 className="s-h2">Cost Escape™ is Rao’s answer to the missing half</h2>
+          <p className="a-lead">It is the snowbird idea, applied where your money goes further.</p>
+          <ol className="a-steps">
+            {STEPS.map(({ Icon, title, text }) => <li key={title}><span><Icon size={34} strokeWidth={1.8} aria-hidden="true" /></span><h3>{title}</h3><p>{text}</p></li>)}
+          </ol>
         </div>
       </section>
-    </>
+
+      <section className="a-band"><div className="s-wrap"><p>Every dollar you don’t spend is a dollar you don’t withdraw.</p></div></section>
+
+      <section className="s-sec">
+        <div className="s-wrap a-two is-top">
+          <div>
+            <h2 className="s-h2">An idea Rao has lived</h2>
+            <p>Vijayawada, India, where Rao was born and raised, is RetireHow’s first destination. It hosts RetireHow’s first seasonal stay this winter.</p>
+            <p><a className="s-link" href={RETIREHOW_URL} target="_blank" rel="noopener">Visit RetireHow.com<NewTab /></a></p>
+          </div>
+          <div>
+            <h2 className="s-h2">Professional qualifications</h2>
+            <dl className="a-letters">{LETTERS.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="a-end">
+        <div className="s-wrap">
+          <div>
+            <h2 className="s-h2">Will your money last?</h2>
+            <p>Find out in 60 seconds with our free calculator. Should you wish to discuss your result, it would be our pleasure to arrange a meeting with Rao.</p>
+          </div>
+          <div className="a-go">
+            <Link className="s-btn s-btn-main" to="/retirement-simulator">Start the free check</Link>
+            <Link className="s-btn s-btn-line" to="/human-guidance">Book a meeting with Rao</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="a-note">
+        <div className="s-wrap"><p className="s-note">DollarFar is for education and does not give personal financial advice. Scotiabank, RBC and TD are not connected with DollarFar and do not endorse it.</p></div>
+      </section>
+    </div>
   );
 }
