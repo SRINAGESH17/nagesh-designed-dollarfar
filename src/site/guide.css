@@ -938,9 +938,3 @@
 .bk-light .s-lead em { margin-right: .18em; }
 .bk-light li svg, .bk-light .s-link { color: var(--teal); }
 .bk-light :focus-visible { outline-color: var(--navy); }
-
-/* Ask DollarFar on the main home page: heading beside the question box */
-.ak-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--s3) var(--columns); align-items: center; }
-.ak-wrap .s-lead { margin-top: var(--s2); }
-.ak-wrap .u-ask { padding: 0; }
-@media (max-width: 860px) { .ak-wrap { grid-template-columns: minmax(0, 1fr); } }

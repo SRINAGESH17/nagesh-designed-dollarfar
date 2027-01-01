@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import couple from "../../../site/img/couple-planning.webp";
-import { AskPanel } from "../../../site/AskDollarFar";
 import BookPromo from "../../../site/BookPromo";
 import Ecosystem from "../../../site/Ecosystem";
 import GuidePath from "../../../site/GuidePath";
@@ -61,16 +60,6 @@ export default function LandingPage() {
       </section>
 
       <BookPromo />
-
-      <section className="s-sec h-less">
-        <div className="s-wrap ak-wrap">
-          <div>
-            <h2 className="s-h2">Ask DollarFar</h2>
-            <p className="s-lead">Ask about the calculators, your results or a meeting with Rao.</p>
-          </div>
-          <div className="u-ask"><AskPanel /></div>
-        </div>
-      </section>
 
       <Ecosystem />
       <WinterBanner />

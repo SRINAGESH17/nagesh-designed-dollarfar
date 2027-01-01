@@ -10,6 +10,7 @@ import ConsentBanner from "../site/ConsentBanner";
 import AskDollarFar from "../site/AskDollarFar";
 import BookCall from "../site/BookCall";
 import ToolNext from "../site/ToolNext";
+import { isDraftHome } from "../site/config";
 import useSeo from "../site/useSeo";
 import { SEO } from "../site/seo";
 
@@ -65,7 +66,8 @@ export default function MainLayout() {
       </main>
       <SiteFooter />
       <BookCall />
-      <AskDollarFar />
+      {/* Only the Home 2 and Home 3 drafts keep this. Tawk chat will take its place on the main site. */}
+      {isDraftHome(path) && <AskDollarFar />}
       <ConsentBanner />
       <ToastContainer />
     </div>

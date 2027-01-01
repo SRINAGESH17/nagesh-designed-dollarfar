@@ -4,7 +4,7 @@ import { CalendarDays } from "lucide-react";
 
 export const HOMES = ["/", "/home-2", "/home-3"];
 
-/** Floating button on the left. The right side is for Ask DollarFar, and later Tawk. */
+/** Floating button on the left. The right side is kept free for Tawk chat. */
 export default function BookCall() {
   const { pathname } = useLocation();
   const [early, setEarly] = useState(true);
