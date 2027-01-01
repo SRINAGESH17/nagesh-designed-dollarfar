@@ -14,14 +14,6 @@ import ToolCards from "../../../site/ToolCards";
 import VideoTheatre from "../../../site/VideoTheatre";
 import { VIDEOS } from "../../../site/config";
 
-const FAQ = [
-  ["Do I have to book a meeting?", "No. You can use every tool on your own for as long as you like. A meeting is there if you want help understanding your results."],
-  ["What if I don’t have any results yet?", "You can still book. Bring your question and a rough idea of your savings, pensions and spending."],
-  ["Is a meeting financial advice?", "No. The tools and sessions are for education. For advice about your own situation, speak with a licensed professional."],
-  ["Are the tools really free?", "Yes, all eight. Your results show on the page without an account. We ask for your name, email and phone number only if you choose to print or save a report."],
-  ["Can I use DollarFar outside Canada?", "Yes. The calculators work with any dollar amounts, and the cost-of-living comparison covers cities around the world."],
-];
-
 export default function LandingPage() {
   return (
     <div className="h-home">
@@ -71,19 +63,12 @@ export default function LandingPage() {
       <BookPromo />
 
       <section className="s-sec h-less">
-        <div className="s-wrap u-help">
+        <div className="s-wrap ak-wrap">
           <div>
-            <h2 className="s-h2">Before you decide</h2>
-            <div className="s-faq">
-              {FAQ.map(([q, a]) => (
-                <details key={q}><summary>{q}</summary><p>{a}</p></details>
-              ))}
-            </div>
+            <h2 className="s-h2">Ask DollarFar</h2>
+            <p className="s-lead">Ask about the calculators, your results or a meeting with Rao.</p>
           </div>
-          <div className="u-ask">
-            <h2>Ask DollarFar</h2>
-            <AskPanel />
-          </div>
+          <div className="u-ask"><AskPanel /></div>
         </div>
       </section>
 
