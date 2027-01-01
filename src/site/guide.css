@@ -856,11 +856,10 @@
 }
 
 /* Rao in brief, on the main home page */
-.r-intro { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.r-intro { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 21fr); gap: 2rem clamp(3rem, 13vw, 12rem); align-items: center; }
 .r-intro img { display: block; width: 100%; height: auto; border-radius: 24px; }
 .r-intro figcaption { margin-top: 1rem; }
 .r-intro figcaption strong { display: block; font-size: var(--t3); color: var(--navy); }
-.r-intro > div > * { max-width: 36rem; }
 .r-intro .s-h2 { text-wrap: balance; }
 .r-intro .ri-ask { margin-top: var(--s3); font-size: var(--t3); line-height: 1.35; font-style: italic; font-weight: 600; color: var(--teal); }
 .ri-heard { margin-top: .6rem; font-size: 1.2rem; line-height: 1.55; }
