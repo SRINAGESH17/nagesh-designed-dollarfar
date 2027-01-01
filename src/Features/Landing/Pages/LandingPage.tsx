@@ -7,7 +7,7 @@ import GuidePath from "../../../site/GuidePath";
 import Journey from "../../../site/Journey";
 import { MeetingOffer } from "../../../site/MeetingPlan";
 import PlanBuilder from "../../../site/PlanBuilder";
-import RaoTrust from "../../../site/RaoTrust";
+import RaoIntro from "../../../site/RaoIntro";
 import WinterBanner from "../../../site/WinterBanner";
 import SongSection from "../../../site/SongSection";
 import ToolCards from "../../../site/ToolCards";
@@ -56,9 +56,7 @@ export default function LandingPage() {
 
       <MeetingOffer />
 
-      <section className="s-sec">
-        <div className="s-wrap"><RaoTrust /></div>
-      </section>
+      <RaoIntro />
 
       <section className="s-sec h-less">
         <div className="s-wrap">

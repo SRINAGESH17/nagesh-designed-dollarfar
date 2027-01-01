@@ -902,3 +902,30 @@
   .w-facts h3 { margin-top: 0; }
   .w-facts .s-btn { width: 100%; }
 }
+
+/* Rao in brief, on the main home page */
+.r-intro { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.r-intro img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.r-intro figcaption { margin-top: 1rem; }
+.r-intro figcaption strong { display: block; font-size: var(--t3); color: var(--navy); }
+.r-intro > div > * { max-width: 36rem; }
+.r-intro .s-h2 { text-wrap: balance; }
+.r-intro .ri-ask { margin-top: var(--s3); font-size: var(--t3); line-height: 1.35; font-style: italic; font-weight: 600; color: var(--teal); }
+.ri-heard { margin-top: .6rem; font-size: 1.2rem; line-height: 1.55; }
+.r-intro .ri-fact { display: flex; align-items: center; gap: 1.5rem; margin-block: 1.5rem; padding: 1.1rem 1.75rem; border-radius: 18px; background: #fff1e0; color: var(--navy); font-weight: 600; line-height: 1.45; }
+.ri-fact b { font-size: 3.4rem; line-height: 1; letter-spacing: -.05em; color: #b8500a; }
+.ri-fact small { display: block; margin-top: .2rem; font-size: .95rem; font-weight: 400; color: #565c64; }
+.r-intro .ri-go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+.r-intro .ri-go > * { margin: 0; }
+.r-intro p { text-wrap: pretty; }
+.ri-go svg { display: inline; vertical-align: -.15em; }
+.ri-go .s-btn { gap: .6rem; }
+@media (max-width: 800px) {
+  .r-intro { grid-template-columns: minmax(0, 1fr); }
+  .r-intro img { max-width: 16rem; }
+}
+@media (max-width: 480px) {
+  .r-intro .ri-fact { gap: 1rem; padding: 1rem 1.25rem; }
+  .ri-fact b { font-size: 2.7rem; }
+  .ri-go .s-btn { width: 100%; }
+}

@@ -7,7 +7,7 @@ export function Proof() {
   return <dl className="w-proof">{PROOF.map((p) => <div key={p.big}><dt>{p.small}</dt><dd>{p.big}</dd></div>)}</dl>;
 }
 
-/** The short version, for the home page. The full story is on /about. */
+/** The earlier introduction to Rao. Used only on the Home 2 and Home 3 drafts. */
 export default function RaoTrust() {
   return (
     <div className="w-rao">
