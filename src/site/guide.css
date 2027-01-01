@@ -938,3 +938,14 @@
 .bk-light .s-lead em { margin-right: .18em; }
 .bk-light li svg, .bk-light .s-link { color: var(--teal); }
 .bk-light :focus-visible { outline-color: var(--navy); }
+
+/* Ecosystem section, light version: main home page */
+.ec-light { background: #eaf5f6; color: var(--ink); }
+.ec-light .x-eco-head .s-h2, .ec-light h3, .ec-light .x-who { color: var(--navy); }
+.ec-light li:nth-child(1) h3 { color: #b34a00; }
+.ec-light .x-eco-line path { stroke: #2f9a9f; }
+.ec-light li img { box-shadow: 0 6px 20px rgb(18 48 74 / .14); }
+.ec-light .x-ghost { border-color: var(--navy); color: var(--navy); background: #fff; }
+.ec-light .x-ghost:hover { background: #d3e8ee; }
+.ec-light .x-pdf { color: var(--teal); }
+.ec-light :focus-visible { outline-color: var(--navy); }

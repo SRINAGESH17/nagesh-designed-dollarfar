@@ -1,15 +1,17 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FileText } from "lucide-react";
 import guide from "../presentations/Retirehow & Dollarfar Ecosystem.pdf";
 import clarity from "./img/net-worth.webp";
 import strategy from "./img/couple-planning.webp";
-import comfort from "./img/vijayawada-bridge.webp";
-import { RETIREHOW_URL } from "./config";
+import comfort from "./img/retirehow-welcome.webp";
+import bridge from "./img/vijayawada-bridge.webp";
+import { isDraftHome, RETIREHOW_URL } from "./config";
 
-/** DollarFar, Cost Escape and RetireHow: how the three fit together. */
+/** DollarFar, Cost Escape and RetireHow: how the three fit together. Home 2 and Home 3 keep the earlier colours and photo. */
 export default function Ecosystem() {
+  const draft = isDraftHome(useLocation().pathname);
   return (
-    <section id="ecosystem" className="x-eco">
+    <section id="ecosystem" className={draft ? "x-eco" : "x-eco ec-light"}>
       <div className="s-wrap">
         <div className="x-eco-head">
           <h2 className="s-h2">The DollarFar ecosystem: three parts, one journey</h2>
@@ -30,7 +32,7 @@ export default function Ecosystem() {
             <a className="s-btn x-ghost" href="https://www.youtube.com/watch?v=cQMDwx_KuOk">Watch it explained</a>
           </li>
           <li>
-            <img src={comfort} alt="" loading="lazy" />
+            <img src={draft ? bridge : comfort} alt="" loading="lazy" />
             <h3>Comfort</h3><p className="x-who">RetireHow.com</p>
             <p>Live it for a season, with checked housing, help when you arrive and support when you ask.</p>
             <a className="s-btn x-ghost" href={RETIREHOW_URL}>Visit RetireHow.com</a>
