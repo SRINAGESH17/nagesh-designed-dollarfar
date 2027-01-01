@@ -948,3 +948,32 @@
 .ec-light .x-ghost { border-color: var(--navy); color: var(--navy); background: #fff; }
 .ec-light .x-ghost:hover { background: #d3e8ee; }
 .ec-light :focus-visible { outline-color: var(--navy); }
+
+/* Footer on the main site */
+.ft { background: #0b7a75; color: #fff; padding-block: clamp(3rem, 5vw, 4.5rem) 6.25rem; font-size: var(--t2); }
+.ft-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) auto auto auto; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+.ft-brand { max-width: 22rem; }
+.ft-brand img { display: block; margin-bottom: 1.25rem; }
+.ft h2 { font-weight: 700; font-size: var(--t3); line-height: 1.3; color: #fff; margin-bottom: .6rem; }
+.ft li a, .ft li button { display: inline-block; padding-block: .4rem; text-align: left; }
+.ft li a:hover, .ft li button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ft-all, .ft-talk li a, .ft-small a { text-decoration: underline; text-underline-offset: 4px; }
+.ft-all { font-weight: 700; }
+.ft-talk .s-btn { margin-top: .9rem; gap: .6rem; }
+.ft-social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.ft .ft-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; background: #ffc96b; color: var(--navy); }
+.ft .ft-social a:hover { background: #fff; }
+.ft-rules { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .75); }
+.ft-rules ul { display: flex; flex-wrap: wrap; gap: .1rem 1.75rem; font-weight: 600; }
+.ft-small { max-width: 62rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.55; }
+.ft :focus-visible { outline-color: #fff; }
+@media (max-width: 1080px) {
+  .ft-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .ft-brand { grid-column: 1 / -1; max-width: 34rem; }
+}
+@media (max-width: 760px) {
+  .ft-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 1.5rem; }
+  .ft-talk { grid-column: 1 / -1; order: -1; }
+  .ft-brand { order: -2; }
+  .ft-talk .s-btn { width: 100%; }
+}
