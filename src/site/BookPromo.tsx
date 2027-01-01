@@ -3,11 +3,11 @@ import { Check } from "lucide-react";
 import book from "./img/retire-how-book.webp";
 import { isDraftHome } from "./config";
 
-/** Rao's free book. It has its own section, below the videos. Home 2 and Home 3 keep the earlier wording and colours. */
+/** Rao's free book. It has its own section, below the videos. Home 2 and Home 3 keep the earlier wording. */
 export default function BookPromo() {
   const draft = isDraftHome(useLocation().pathname);
   return (
-    <section id="book-guide" className={draft ? "x-book" : "x-book bk-light"}>
+    <section id="book-guide" className={draft ? "x-book" : "x-book bk-main"}>
       <div className="s-wrap">
         <div className="x-book-pic"><img src={book} width={420} height={347} loading="lazy" alt="Cover of the book Retire How? by Rao Movva" /></div>
         <div>
