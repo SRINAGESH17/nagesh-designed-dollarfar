@@ -13,9 +13,7 @@ export default function BookPromo() {
         <div>
           <p className="x-free">Free for the first 1,000 readers</p>
           <h2 className="s-h2">{draft ? "Retiring in Canada, the U.S. or both? Read this first." : "Understand your retirement benefits in Canada and the U.S."}</h2>
-          {draft
-            ? <p className="s-lead"><em>Retire How?</em> is Rao’s guide to retirement benefits on both sides of the border, in plain English.</p>
-            : <p className="s-lead"><em>Retire How?</em> is Rao’s plain-English guide for anyone who has worked, or plans to retire, in either country.</p>}
+          <p className="s-lead"><em>Retire How?</em> is Rao’s guide to retirement benefits on both sides of the border, in plain English.</p>
           <ul>
             {["CPP, OAS and GIS beside U.S. Social Security", "Retirement ages, taxes and how benefits are worked out", "Health care for retirees in both countries"].map((t) => <li key={t}><Check size={22} aria-hidden="true" />{t}</li>)}
           </ul>
